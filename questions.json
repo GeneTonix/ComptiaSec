@@ -1,346 +1,406 @@
 {
   "cards": [
     {
-      "card_id": "gc_281",
-      "topic": "Threat Actors and Attack Vectors",
+      "card_id": "gc_301",
+      "topic": "Vulnerability Scanning and Penetration Testing",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What distinguishes an APT (Advanced Persistent Threat) from a typical opportunistic attacker?",
+      "question_text": "What is the key difference between a vulnerability scan and a penetration test?",
       "choices": [
-        "An APT uses only automated tools and strikes randomly",
-        "An APT is a well-resourced, highly skilled adversary (often nation-state or organized crime) that maintains long-term, stealthy persistence in a target network, typically for espionage or data exfiltration rather than immediate disruption",
-        "An APT always uses ransomware as its primary weapon",
-        "An APT only targets individual home users, not organizations"
-      ],
-      "answer": "An APT is a well-resourced, highly skilled adversary (often nation-state or organized crime) that maintains long-term, stealthy persistence in a target network, typically for espionage or data exfiltration rather than immediate disruption",
-      "explanation_correct": "APTs are characterized by sophistication, resources, and persistence. They establish and maintain covert access over extended periods, often using custom malware, zero-day exploits, and living-off-the-land techniques to avoid detection. Their goals are typically data theft, intellectual property exfiltration, or establishing a foothold for future operations, not immediate destruction. Attribution is difficult due to false-flag techniques.",
-      "explanation_wrong_common": "Confusing APTs with opportunistic or automated attackers. APTs are not defined by a specific tool (like ransomware) but by their persistent, stealthy, well-funded nature. They target organizations and governments, not individual home users."
-    },
-    {
-      "card_id": "gc_282",
-      "topic": "Threat Actors and Attack Vectors",
-      "difficulty": "easy",
-      "question_type": "definition",
-      "question_text": "What is the difference between a hacktivist and a state-sponsored threat actor in terms of motivation?",
-      "choices": [
-        "Both are motivated purely by financial gain",
-        "A hacktivist is driven by political, social, or ideological causes and typically seeks disruption or publicity, while a state-sponsored actor operates on behalf of a government to advance national interests through espionage, sabotage, or cyber warfare",
-        "A hacktivist works for a government; a state-sponsored actor works alone",
+        "A vulnerability scan actively exploits weaknesses, while a penetration test only lists them",
+        "A vulnerability scan identifies and catalogs potential weaknesses in systems, while a penetration test goes further by actively attempting to exploit those weaknesses to determine real impact",
+        "A vulnerability scan is manual and a penetration test is always automated",
         "There is no difference; the terms are interchangeable"
       ],
-      "answer": "A hacktivist is driven by political, social, or ideological causes and typically seeks disruption or publicity, while a state-sponsored actor operates on behalf of a government to advance national interests through espionage, sabotage, or cyber warfare",
-      "explanation_correct": "Hacktivists (e.g., Anonymous) use hacking to promote political or social agendas — their goals include defacement, DDoS, data dumps for publicity, and embarrassment of targets. State-sponsored actors have the backing of a nation-state, operate with significant resources, and pursue strategic objectives like intelligence gathering, critical infrastructure disruption, or influencing foreign policy. Understanding motive helps predict targets and methods.",
-      "explanation_wrong_common": "Treating all threat actors as financially motivated. While some hacktivists and state actors do cause financial damage, their primary motivations are ideological and strategic respectively, not direct monetary gain."
+      "answer": "A vulnerability scan identifies and catalogs potential weaknesses in systems, while a penetration test goes further by actively attempting to exploit those weaknesses to determine real impact",
+      "explanation_correct": "Scanning is a broad, often automated, signature-based inventory of potential weaknesses (CVEs, misconfigurations, missing patches). Penetration testing takes the highest-risk findings and manually attempts exploitation to prove whether an attacker could actually compromise the system and how far they could go. A scan finds the cracks; a pentest kicks the door in.",
+      "explanation_wrong_common": "The common mistake is reversing the two or treating them as identical. Scanning never actively exploits by design; that is exactly what distinguishes a pentest. Another error is assuming automation vs manual is the dividing line — both can use either, and that is not the defining difference."
     },
     {
-      "card_id": "gc_283",
-      "topic": "Threat Actors and Attack Vectors",
+      "card_id": "gc_302",
+      "topic": "Vulnerability Scanning and Penetration Testing",
+      "difficulty": "easy",
+      "question_type": "definition",
+      "question_text": "What does a CVE (Common Vulnerabilities and Exposures) identifier represent?",
+      "choices": [
+        "A proprietary score from 0 to 10 rating exploit severity",
+        "A standardized, publicly known identifier for a specific, disclosed software vulnerability that allows tools and teams to reference it consistently",
+        "A confidential internal ticket number used only by one vendor",
+        "A type of encryption algorithm used to protect patch files"
+      ],
+      "answer": "A standardized, publicly known identifier for a specific, disclosed software vulnerability that allows tools and teams to reference it consistently",
+      "explanation_correct": "CVE is a dictionary of publicly disclosed vulnerabilities, each given a unique ID like CVE-2024-12345. It gives everyone a common reference. The severity score (0–10) is a separate thing called CVSS, not CVE. CVE identifiers are public, not proprietary or confidential.",
+      "explanation_wrong_common": "The most frequent confusion is mixing up CVE with CVSS. CVE is the name/ID; CVSS is the numeric severity score. Some also wrongly think CVE is a vendor-internal ticket or an encryption method."
+    },
+    {
+      "card_id": "gc_303",
+      "topic": "Vulnerability Scanning and Penetration Testing",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A security team notices that an attacker is systematically scanning their public-facing web servers, trying commonly exploited vulnerabilities without targeting any specific organization. The attacker appears to be using automated tools and will exploit whatever they find. Which type of threat actor best describes this?",
+      "question_text": "A security team runs a network vulnerability scanner against a fleet of Linux servers but finds it misses many unpatched packages because it only checks versions exposed over the network. Which scan configuration should they enable to find the missing local package flaws?",
       "choices": [
-        "Nation-state APT conducting targeted espionage",
-        "Script kiddie or opportunistic attacker using automated tools to scan and exploit any vulnerable target they find, without a specific organizational goal",
-        "Insider threat with legitimate credentials",
-        "A competitor conducting corporate espionage"
+        "Increase the scan intensity to 'aggressive'",
+        "Enable credentialed scanning so the scanner logs in and inspects installed software and patch levels directly on each host",
+        "Switch from TCP to UDP scanning",
+        "Scan from outside the firewall instead of inside"
       ],
-      "answer": "Script kiddie or opportunistic attacker using automated tools to scan and exploit any vulnerable target they find, without a specific organizational goal",
-      "explanation_correct": "Script kiddies and opportunistic attackers use pre-built tools and exploits created by others. They scan broadly, looking for low-hanging fruit — unpatched systems, default credentials, known vulnerabilities — rather than conducting targeted reconnaissance against a specific organization. While individually less sophisticated, they can still cause significant damage by exploiting neglected systems. Defense focuses on patching, hardening, and basic hygiene.",
-      "explanation_wrong_common": "Assuming all attacks are targeted or sophisticated. Many attacks are opportunistic — the attacker found you, not chose you. This distinction matters because it changes the defense strategy: for opportunistic attacks, basic hygiene (patching, strong passwords, closing unnecessary ports) is often sufficient."
+      "answer": "Enable credentialed scanning so the scanner logs in and inspects installed software and patch levels directly on each host",
+      "explanation_correct": "Non-credentialed scans can only infer vulnerabilities from banner versions and open services — they miss locally installed packages, registry settings, and file configurations. Credentialed scanning authenticates to each host and reads the actual installed software/patch inventory, giving far more accurate and complete results.",
+      "explanation_wrong_common": "A common wrong instinct is to crank up scan 'intensity,' but that still only sees network-exposed data and adds noise/risk. Changing transport (TCP/UDP) or scan location does not let the scanner see locally installed packages — only authentication does."
     },
     {
-      "card_id": "gc_284",
-      "topic": "Threat Actors and Attack Vectors",
+      "card_id": "gc_304",
+      "topic": "Vulnerability Scanning and Penetration Testing",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "An organization discovers that a former sysadmin who was terminated last month is still accessing internal systems using a backdoor account they created before leaving. The ex-employee is downloading customer data. What type of threat is this, and what should be the immediate response?",
+      "question_text": "Before authorizing a penetration test against a production environment, which document must define scope, timing, authorization, and the techniques that are explicitly off-limits?",
       "choices": [
-        "External APT — deploy new firewalls immediately",
-        "Insider threat (malicious) — immediately disable all accounts and access belonging to the former employee, revoke any credentials/certificates, remove the backdoor account, and begin forensic investigation of what was accessed",
-        "Script kiddie — ignore it since the attacker is already gone",
-        "Hacktivist — negotiate with the former employee"
+        "The service-level agreement (SLA)",
+        "The rules of engagement (ROE) / scope-of-work agreement signed by authorized management",
+        "The acceptable use policy (AUP)",
+        "The data retention policy"
       ],
-      "answer": "Insider threat (malicious) — immediately disable all accounts and access belonging to the former employee, revoke any credentials/certificates, remove the backdoor account, and begin forensic investigation of what was accessed",
-      "explanation_correct": "A malicious insider threat involves someone with legitimate inside knowledge and access who uses it maliciously. Former employees are a classic insider threat vector — they may have created backdoor accounts, retained credentials, or left logic bombs. The immediate response is to cut all access (accounts, VPN, SSH keys, API tokens), remove any unauthorized accounts, and investigate the scope of data access. Offboarding procedures should always include comprehensive access revocation.",
-      "explanation_wrong_common": "Treating this as an external attack. The key indicator is that the attacker had prior legitimate access and inside knowledge. Deploying firewalls won't help if the attacker has valid credentials. Prevention requires robust offboarding processes and monitoring for unauthorized account creation."
+      "answer": "The rules of engagement (ROE) / scope-of-work agreement signed by authorized management",
+      "explanation_correct": "Pentesting without explicit, written authorization is illegal. The rules of engagement (ROE) defines exactly what systems and IP ranges are in scope, the time windows, who authorizes it, and which techniques (e.g., social engineering, DoS) are prohibited. Without it the tester and the organization face legal liability.",
+      "explanation_wrong_common": "People often reach for SLA or AUP. An SLA governs service uptime/response commitments, and an AUP governs how employees may use systems — neither authorizes or scopes a pentest. A data retention policy is about how long data is kept, unrelated to test authorization."
     },
     {
-      "card_id": "gc_285",
-      "topic": "Threat Actors and Attack Vectors",
+      "card_id": "gc_305",
+      "topic": "Vulnerability Scanning and Penetration Testing",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "A scan flags a 'critical' CVE on a server, but the vulnerable service is firewalled off, listening only on localhost, and not reachable by any user. The team treats it as a false positive for risk purposes. Which principle justifies downgrading it?",
+      "choices": [
+        "CVSS base score overrides all context",
+        "Risk depends on exploitability in the actual environment, not just the theoretical vulnerability — if there is no reachable attack path, real risk is lower",
+        "All critical CVEs must be patched within 24 hours regardless of context",
+        "Firewalls never affect vulnerability severity"
+      ],
+      "answer": "Risk depends on exploitability in the actual environment, not just the theoretical vulnerability — if there is no reachable attack path, real risk is lower",
+      "explanation_correct": "CVSS base score rates inherent severity, but operational risk = threat × vulnerability × exploitability in context. A service bound to localhost behind a firewall has no reachable attack path, so the practical risk is far lower. Contextual/adjusted scoring (CVSS temporal/environmental modifiers) captures this. It is not a scanner false positive in the literal sense, but a risk-rating adjustment.",
+      "explanation_wrong_common": "The trap is treating the CVSS base number as absolute. Critical CVSS is a starting point, not a final verdict. Blindly patching every critical CVE in 24h ignores context; firewalls and binding absolutely change reachability and therefore real risk."
+    },
+    {
+      "card_id": "gc_306",
+      "topic": "Threat Intelligence and Indicators of Compromise",
+      "difficulty": "easy",
+      "question_type": "definition",
+      "question_text": "What is an indicator of compromise (IOC)?",
+      "choices": [
+        "A policy stating how long logs must be kept",
+        "An observable artifact — such as a malicious IP, hash, domain, or registry key — that with high confidence indicates an intrusion or malicious activity has occurred",
+        "A type of firewall rule that blocks all outbound traffic",
+        "A user's password complexity requirement"
+      ],
+      "answer": "An observable artifact — such as a malicious IP, hash, domain, or registry key — that with high confidence indicates an intrusion or malicious activity has occurred",
+      "explanation_correct": "IOCs are forensic breadcrumbs: bad IPs, file hashes, suspicious domains, mutex names, registry values, or unusual user-agent strings. Detecting them in your environment suggests a compromise. They are tactical and specific, unlike broader behavioral indicators (IOBs).",
+      "explanation_wrong_common": "IOCs are often confused with policies or controls. A log-retention policy or password rule is a control/policy, not evidence of compromise. IOCs are observable artifacts of attacker activity."
+    },
+    {
+      "card_id": "gc_307",
+      "topic": "Threat Intelligence and Indicators of Compromise",
+      "difficulty": "easy",
+      "question_type": "definition",
+      "question_text": "What is OSINT (Open-Source Intelligence) in the context of threat intelligence?",
+      "choices": [
+        "Intelligence gathered only from open network ports",
+        "Intelligence collected from publicly available sources — such as websites, social media, public records, DNS, and news — used for reconnaissance or threat analysis",
+        "Intelligence sold commercially by a single vendor",
+        "Intelligence obtained by exploiting a vulnerability"
+      ],
+      "answer": "Intelligence collected from publicly available sources — such as websites, social media, public records, DNS, and news — used for reconnaissance or threat analysis",
+      "explanation_correct": "OSINT is intelligence derived from publicly available information: search engines, social media, job postings, public registries, DNS/WHOIS, breach databases, etc. Both attackers (recon) and defenders (threat research) use it. The 'open' refers to public sources, not open ports.",
+      "explanation_wrong_common": "The name misleads some into thinking 'open' means open ports or open source software. It means publicly available information. It is not a commercial product, and it is not obtained via exploitation."
+    },
+    {
+      "card_id": "gc_308",
+      "topic": "Threat Intelligence and Indicators of Compromise",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "An analyst maps an attack to specific adversary behaviors such as 'initial access via spearphishing, then credential dumping with Mimikatz.' Which framework best catalogs these tactics, techniques, and procedures (TTPs)?",
+      "choices": [
+        "MITRE ATT&CK",
+        "ISO 27001",
+        "ITIL",
+        "COBIT"
+      ],
+      "answer": "MITRE ATT&CK",
+      "explanation_correct": "MITRE ATT&CK is a globally accessible knowledge base of adversary tactics and techniques observed in real attacks, organized into a matrix (e.g., Initial Access, Execution, Credential Access). It lets defenders map detections and adversary behavior to known TTPs. ISO 27001, ITIL, and COBIT are governance/management frameworks, not attacker-behavior catalogs.",
+      "explanation_wrong_common": "Some pick ISO 27001 or COBIT, but those are IT governance/compliance/management frameworks — they do not describe adversary techniques. ATT&CK is specifically the TTP catalog."
+    },
+    {
+      "card_id": "gc_309",
+      "topic": "Threat Intelligence and Indicators of Compromise",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "A threat intel report describes an incident using the diamond model. Which four core elements does the diamond model link together?",
+      "choices": [
+        "Confidentiality, Integrity, Availability, and Non-repudiation",
+        "Adversary, Infrastructure, Capability, and Victim",
+        "Preparation, Identification, Containment, and Eradication",
+        "People, Process, Technology, and Policy"
+      ],
+      "answer": "Adversary, Infrastructure, Capability, and Victim",
+      "explanation_correct": "The Diamond Model of Intrusion Analysis links four vertices: Adversary (who), Infrastructure (what communication paths), Capability (tools/techniques), and Victim (target). Analyzing the relationships between these helps attribute and understand campaigns. CIA/AAA are security principles, not the diamond model; the IR phases and People/Process/Technology are unrelated frameworks.",
+      "explanation_wrong_common": "It is easy to grab CIA triad or IR phases from memory, but those are different models. The diamond model's four vertices are specifically Adversary, Infrastructure, Capability, Victim."
+    },
+    {
+      "card_id": "gc_310",
+      "topic": "Threat Intelligence and Indicators of Compromise",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "A defense contractor detects unusual outbound DNS traffic to an unfamiliar domain. Investigation reveals a sophisticated implant that uses DNS tunneling for command-and-control, has been active for 6 months, and exfiltrates small amounts of design data nightly. The malware uses legitimate administrative tools (PowerShell, WMI) to move laterally and shows no signs in traditional AV scans. Which threat actor profile and attack characteristics best describe this scenario?",
+      "question_text": "Your SIEM alerts on a workstation making repeated DNS requests to a known-bad domain from a threat feed. The host also shows a new scheduled task, a beaconing pattern every 60 seconds, and a previously-unseen unsigned executable in AppData. Which conclusion is best supported, and what is the highest-value next action?",
       "choices": [
-        "Script kiddie using a publicly available RAT — deploy AV updates and block the domain",
-        "Nation-state APT using living-off-the-land techniques, custom malware with DNS-based C2, and long-term persistence for industrial espionage — requires coordinated incident response, threat hunting, and likely government notification",
-        "Opportunistic ransomware gang — pay the ransom and restore from backups",
-        "Insider threat using their daily administrative access — revoke the admin's credentials"
+        "Likely a false positive; disable the threat feed and ignore it",
+        "This pattern is consistent with a command-and-control (C2) implant; the highest-value action is to isolate the host from the network and preserve memory/volatile evidence before full eradication",
+        "It is just adware; run a quick antivirus scan and leave the host online",
+        "Block the one domain at the firewall and take no further action, since blocking stops the threat"
       ],
-      "answer": "Nation-state APT using living-off-the-land techniques, custom malware with DNS-based C2, and long-term persistence for industrial espionage — requires coordinated incident response, threat hunting, and likely government notification",
-      "explanation_correct": "This scenario has all the hallmarks of an APT: 6-month persistence (advanced and persistent), DNS tunneling for covert C2 (sophisticated evasion), exfiltration of design data (targeted espionage, not opportunistic), living-off-the-land via PowerShell/WMI (evasion of traditional AV), and targeting a defense contractor (high-value strategic target). The response must go beyond basic remediation: engage threat hunting teams, preserve forensic evidence, notify relevant government/industry partners (e.g., CISA, law enforcement), and conduct a comprehensive sweep for additional implants.",
-      "explanation_wrong_common": "Underestimating the threat. AV updates and domain blocking are insufficient — the attacker has already established multiple footholds using legitimate tools that AV cannot detect. Paying ransom is irrelevant (this is espionage, not ransomware). This is not an insider threat despite the use of admin tools — the tools are being used by external malware, not a legitimate admin."
+      "answer": "This pattern is consistent with a command-and-control (C2) implant; the highest-value action is to isolate the host from the network and preserve memory/volatile evidence before full eradication",
+      "explanation_correct": "IOC-matched DNS, a 60s beaconing cadence, persistence via a scheduled task, and an unsigned executable in AppData together strongly indicate a C2 implant. The priority is containment (isolate) and evidence preservation (memory capture) so the IR team can scope the intrusion before the attacker is alerted and cleans up. Blocking one domain is insufficient — the malware often has fallback channels — and taking no containment risks lateral movement.",
+      "explanation_wrong_common": "Two common errors: writing it off as a false positive/adware because 'only DNS alerted,' or assuming blocking a single domain neutralizes the threat. Beaconing + persistence + unsigned binary in AppData is not adware. C2 frequently rotates domains, so blocking one does not stop the implant; isolation and evidence preservation come first."
     },
     {
-      "card_id": "gc_286",
-      "topic": "Social Engineering Attacks",
+      "card_id": "gc_311",
+      "topic": "Incident Response",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is pretexting in the context of social engineering, and how does it differ from simple phishing?",
+      "question_text": "Which ordered set correctly lists the phases of the standard incident response process (NIST SP 800-61)?",
       "choices": [
-        "Pretexting and phishing are identical techniques",
-        "Pretexting involves creating a fabricated scenario or identity (the pretext) to establish trust and manipulate the victim into divulging information, whereas phishing is a broader term for fraudulent communications (often email) that attempt to steal credentials or install malware",
-        "Pretexting only works on technical systems, not humans",
-        "Phishing is more sophisticated than pretexting"
+        "Detection, Destruction, Deletion, Documentation",
+        "Preparation; Identification/Detection; Containment; Eradication; Recovery; Lessons Learned",
+        "Plan, Do, Check, Act",
+        "Scan, Exploit, Report, Repeat"
       ],
-      "answer": "Pretexting involves creating a fabricated scenario or identity (the pretext) to establish trust and manipulate the victim into divulging information, whereas phishing is a broader term for fraudulent communications (often email) that attempt to steal credentials or install malware",
-      "explanation_correct": "Pretexting is a form of social engineering where the attacker creates a convincing false narrative — pretending to be an IT auditor, a bank fraud investigator, a delivery driver, etc. — to build trust and justify their request for sensitive information. Phishing is the delivery mechanism (fraudulent emails/messages); pretexting is the psychological manipulation technique. Pretexting can occur over phone (vishing), in person, or via email, and is often a component of spear-phishing campaigns.",
-      "explanation_wrong_common": "Confusing the two terms or thinking they are mutually exclusive. Pretexting is often used within phishing attacks — a phishing email might contain a pretext (e.g., 'Your account will be locked unless you verify your identity'). Pretexting focuses on the story/scenario; phishing focuses on the fraudulent communication channel."
+      "answer": "Preparation; Identification/Detection; Containment; Eradication; Recovery; Lessons Learned",
+      "explanation_correct": "NIST SP 800-61 defines four broad phases (Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-Incident Activity), commonly taught as six steps: Preparation, Identification, Containment, Eradication, Recovery, and Lessons Learned. PDCA is the Deming cycle for management systems; Scan/Exploit is pentesting, not IR.",
+      "explanation_wrong_common": "Some pick PDCA (Plan-Do-Check-Act), but that is a quality/management cycle, not the IR lifecycle. Others invent mnemonic phases like 'Detection-Destruction-Deletion,' which are not real IR phases."
     },
     {
-      "card_id": "gc_287",
-      "topic": "Social Engineering Attacks",
+      "card_id": "gc_312",
+      "topic": "Incident Response",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is tailgating (piggybacking) and how does it exploit physical security controls?",
+      "question_text": "What is the chain of custody, and why does it matter during incident response?",
       "choices": [
-        "Tailgating is a network attack that follows a legitimate data packet",
-        "Tailgating is a physical social engineering technique where an unauthorized person follows closely behind an authorized person through a secure door, exploiting the authorized person's courtesy or reluctance to confront them, bypassing badge/card reader controls",
-        "Tailgating is a type of phishing that targets executives specifically",
-        "Tailgating is an automated tool that scans for open doors"
+        "It is the order in which attackers chained exploits together",
+        "It is the documented, unbroken record of who handled, moved, and stored each piece of evidence, preserving its integrity and admissibility in legal proceedings",
+        "It is a password chain used for privilege escalation",
+        "It is the sequence of patch installations"
       ],
-      "answer": "Tailgating is a physical social engineering technique where an unauthorized person follows closely behind an authorized person through a secure door, exploiting the authorized person's courtesy or reluctance to confront them, bypassing badge/card reader controls",
-      "explanation_correct": "Tailgating (also called piggybacking) exploits human behavior — politeness, social norms, or the desire to avoid confrontation. An attacker waits near a secured entrance and follows an authorized person through the door before it closes, avoiding the need to badge in. Some distinguish piggybacking (the authorized person knowingly allows it) from tailgating (done without explicit consent), but the terms are often used interchangeably. Controls include mantraps, security guards, anti-passback systems, and security awareness training.",
-      "explanation_wrong_common": "Confusing tailgating with a cyber-only attack. Tailgating is a physical security breach enabled by social engineering. Also, thinking technical controls alone solve it — the human element (courtesy, avoiding awkwardness) is the core vulnerability, so training and culture are essential mitigations."
+      "answer": "It is the documented, unbroken record of who handled, moved, and stored each piece of evidence, preserving its integrity and admissibility in legal proceedings",
+      "explanation_correct": "Chain of custody documents every transfer of evidence: who collected it, when, where it was stored, who accessed it, and how it was protected. Gaps let opposing counsel challenge whether evidence was tampered with, potentially making it inadmissible. Hashing evidence at collection (integrity) plus the custody log together protect it.",
+      "explanation_wrong_common": "The term 'chain' misleads people toward exploit chains or privilege-escalation chains. Chain of custody is purely an evidence-handling/legal concept — about accountability and integrity of forensic evidence."
     },
     {
-      "card_id": "gc_288",
-      "topic": "Social Engineering Attacks",
+      "card_id": "gc_313",
+      "topic": "Incident Response",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "An employee in the finance department receives a phone call from someone claiming to be from the CEO's office, saying the CEO is in an urgent meeting and needs the employee to immediately wire $50,000 to a new vendor account. The caller knows the CEO's name, the employee's name, and mentions a recent company project. The caller insists on urgency and secrecy. What attack is this and what is the best defense?",
+      "question_text": "A ransomware outbreak is detected on several file servers and is actively encrypting shares. The CISO wants to stop the spread immediately while preserving evidence. Which containment action is most appropriate first?",
       "choices": [
-        "Generic phishing — train employees to check spam folders",
-        "Business Email Compromise (BEC) / whaling via voice (vishing) — a spear-phishing variant targeting specific individuals with authority-impersonation; defense requires verification procedures (call back the CEO via known number), dual-authorization for wire transfers, and employee training on urgency-based social engineering",
-        "Tailgating — install a mantrap at the finance office",
-        "Ransomware — disconnect the finance computer from the network"
+        "Reboot all affected servers to kill the ransomware process",
+        "Disconnect/isolate the affected systems and suspect patient-zero from the network while leaving them powered on to preserve volatile evidence",
+        "Delete all encrypted files immediately",
+        "Email all users and wait for them to disconnect their own machines"
       ],
-      "answer": "Business Email Compromise (BEC) / whaling via voice (vishing) — a spear-phishing variant targeting specific individuals with authority-impersonation; defense requires verification procedures (call back the CEO via known number), dual-authorization for wire transfers, and employee training on urgency-based social engineering",
-      "explanation_correct": "This is a BEC-style attack delivered via voice (vishing) rather than email. The attacker uses pretexting (impersonating the CEO's office), authority (CEO name), urgency ('immediate'), secrecy ('don't discuss'), and reconnaissance (knows names and projects) to manipulate the employee. BEC/whaling attacks target high-value individuals or those with financial authority. Key defenses: always verify out-of-band (call back on a known number), require dual authorization for wire transfers, implement policies that override urgency claims, and train staff to recognize authority-based social engineering.",
-      "explanation_wrong_common": "Treating this as generic phishing or a non-social-engineering attack. The sophistication (reconnaissance, targeted impersonation) distinguishes it from mass phishing. Spam filters won't catch a phone call. The defense is process-based (verification, dual authorization), not purely technical."
+      "answer": "Disconnect/isolate the affected systems and suspect patient-zero from the network while leaving them powered on to preserve volatile evidence",
+      "explanation_correct": "Network isolation stops lateral spread while keeping the hosts powered on so volatile evidence (memory, running processes, network connections) survives for forensics. Rebooting destroys memory evidence and may trigger fail-safes. Deleting files destroys evidence and recovery options. Self-service disconnect is uncontrolled.",
+      "explanation_wrong_common": "Rebooting is a common reflex but it wipes volatile memory and can trigger ransomware anti-forensics or re-encryption on restart. Deleting files or asking users to self-disconnect lose evidence and control. Isolate, but stay powered on."
     },
     {
-      "card_id": "gc_289",
-      "topic": "Social Engineering Attacks",
+      "card_id": "gc_314",
+      "topic": "Incident Response",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "During a penetration test, the tester drops USB drives labeled 'Q4 Salary Adjustments - Confidential' in the company parking lot and employee break room. Within hours, an employee plugs one into their workstation, which executes a payload that establishes a reverse shell. What principle does this exploit, and what combination of controls best mitigates it?",
+      "question_text": "During an incident, the team has isolated affected hosts and is now removing the malware, deleting persistence mechanisms, and rebuilding compromised systems from known-good images. Which IR phase is this?",
       "choices": [
-        "It exploits a software vulnerability — patch the USB drivers",
-        "It exploits human curiosity and trust (social engineering) combined with lack of technical controls; mitigation requires USB device control (whitelist-only devices via GPO/MDM), disabling autorun, endpoint EDR to detect malicious execution, and security awareness training so employees report rather than plug in found devices",
-        "It exploits a network firewall gap — add a new firewall rule",
-        "It exploits physical door locks — replace all building locks"
+        "Containment",
+        "Eradication",
+        "Recovery",
+        "Lessons Learned"
       ],
-      "answer": "It exploits human curiosity and trust (social engineering) combined with lack of technical controls; mitigation requires USB device control (whitelist-only devices via GPO/MDM), disabling autorun, endpoint EDR to detect malicious execution, and security awareness training so employees report rather than plug in found devices",
-      "explanation_correct": "This is a classic 'USB drop' social engineering attack. The decoy label ('Salary Adjustments') exploits curiosity and the tendency to investigate seemingly important items. The attack succeeds because of a combination of human weakness and missing technical controls. Defense in depth is key: technical controls (USB device whitelisting, disabled autorun, EDR monitoring) reduce the attack surface, while awareness training addresses the human element — employees should know to never plug in found USB devices and to report them to IT/security.",
-      "explanation_wrong_common": "Focusing only on one layer. Patching USB drivers won't stop a user from voluntarily opening a file. Firewall rules don't apply to a locally-executed payload. The most effective defense combines technical controls (device management, EDR) with human training — neither alone is sufficient."
+      "answer": "Eradication",
+      "explanation_correct": "Eradication is removing the threat itself: deleting malware, removing persistence (scheduled tasks, registry run keys, backdoors), patching the hole that allowed entry, and rebuilding compromised systems from clean images. Containment (already done) limits spread; Recovery is restoring services and validating they are clean; Lessons Learned comes after.",
+      "explanation_wrong_common": "Because rebuilding happens here, some call this Recovery. But Recovery is about restoring normal operations and monitoring for reinfection AFTER the threat is gone. Removing malware/persistence is Eradication, which precedes Recovery."
     },
     {
-      "card_id": "gc_290",
-      "topic": "Social Engineering Attacks",
+      "card_id": "gc_315",
+      "topic": "Incident Response",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "An attacker targets a large enterprise over 3 months. They start by scraping LinkedIn for employees in the IT and finance departments, then craft personalized spear-phishing emails referencing real projects and managers. Some emails use a lookalike domain (company-internal.com vs company.com) with a fake Microsoft 365 login page that captures credentials and session tokens. After compromising one IT admin, they use the access to deploy a callback MFA bypass (capturing MFA tokens via a reverse proxy). What is the overall attack chain, and what layered defenses would have been most effective at each stage?",
+      "question_text": "After containing a breach, your team finds the attacker used stolen VPN credentials from a phishing campaign, then moved laterally via RDP and dumped credentials with Mimikatz. Management wants to 'just reset the one compromised password and reopen VPN.' Why is this insufficient, and what is the more complete recovery plan?",
       "choices": [
-        "Simple phishing — spam filters would have stopped everything",
-        "A multi-stage social engineering + credential harvesting + MFA bypass chain: (1) OSINT/recon via LinkedIn, control by limiting employee data exposure and monitoring for lookalike domains; (2) Spear-phishing with lookalike domain, email authentication (DMARC/SPF/DKIM), domain monitoring, user training; (3) Credential phishing via fake login, FIDO2 hardware keys (phishing-resistant MFA), conditional access policies; (4) MFA bypass via reverse proxy, FIDO2/WebAuthn (not susceptible to token relay), session monitoring, anomaly detection",
-        "Ransomware — just restore from backups",
-        "Insider threat — fire all IT staff and rehire"
+        "It is sufficient; one password reset fully resolves credential theft",
+        "A single reset is insufficient because the attacker likely harvested many credentials and may have persistence — recover by forcing an org-wide credential reset, rotating all secrets/keys the compromised accounts could reach, removing any persistence, rebuilding compromised hosts from known-good images, and monitoring for re-entry before restoring access",
+        "Disable VPN permanently as the only safe option",
+        "Reopen VPN immediately and rely on antivirus to catch any remaining access"
       ],
-      "answer": "A multi-stage social engineering + credential harvesting + MFA bypass chain: (1) OSINT/recon via LinkedIn, control by limiting employee data exposure and monitoring for lookalike domains; (2) Spear-phishing with lookalike domain, email authentication (DMARC/SPF/DKIM), domain monitoring, user training; (3) Credential phishing via fake login, FIDO2 hardware keys (phishing-resistant MFA), conditional access policies; (4) MFA bypass via reverse proxy, FIDO2/WebAuthn (not susceptible to token relay), session monitoring, anomaly detection",
-      "explanation_correct": "This is a sophisticated, multi-stage attack combining OSINT, spear-phishing, credential harvesting, and MFA bypass (via an AiTM/reverse proxy like Evilginx). The key insight is that traditional MFA (SMS, TOTP) can be relayed through a reverse proxy — the attacker captures both credentials and the MFA token in real-time. FIDO2/WebAuthn hardware keys are phishing-resistant because they cryptographically bind authentication to the origin domain, making reverse-proxy relay impossible. Defense in depth at each stage is critical: DMARC for email, conditional access for login, FIDO2 for MFA, and behavioral monitoring for post-compromise activity.",
-      "explanation_wrong_common": "Believing spam filters or any single control would stop a determined, multi-stage attacker. The critical lesson is that SMS/TOTP MFA is no longer sufficient against modern phishing — FIDO2/WebAuthn is the gold standard for phishing-resistant authentication. Also, this is not ransomware or an insider threat; it's an external social engineering-driven compromise."
+      "answer": "A single reset is insufficient because the attacker likely harvested many credentials and may have persistence — recover by forcing an org-wide credential reset, rotating all secrets/keys the compromised accounts could reach, removing any persistence, rebuilding compromised hosts from known-good images, and monitoring for re-entry before restoring access",
+      "explanation_correct": "Mimikatz credential dumping means the attacker has a credential database far beyond the one phished account — every account that logged into the compromised hosts may be exposed. They may also have planted persistence (backdoors, scheduled tasks, new VPN users). Proper recovery: scope the exposure, reset all potentially exposed credentials, rotate keys/tokens, remove persistence, rebuild compromised hosts from clean images, enable MFA, and watch for the attacker trying their harvested creds before fully restoring services.",
+      "explanation_wrong_common": "The dangerous oversimplification is 'reset the one phished password.' Credential dumping harvests many accounts, and persistence means the original entry may still work. Disabling VPN entirely or 'just rely on AV' are also wrong — the threat must be eradicated and all exposed credentials rotated, not only the initial one."
     },
     {
-      "card_id": "gc_291",
-      "topic": "Malware and Malicious Code",
+      "card_id": "gc_316",
+      "topic": "Cryptography Fundamentals",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is the difference between a virus and a worm?",
+      "question_text": "What is the fundamental difference between symmetric and asymmetric encryption?",
       "choices": [
-        "A virus and a worm are the same thing with different names",
-        "A virus attaches itself to a host file or program and requires user execution to spread, while a worm is self-replicating and can spread across networks autonomously without requiring a host file or user action",
-        "A worm only affects mobile devices; a virus only affects desktops",
-        "A virus is always more dangerous than a worm"
+        "Symmetric uses one shared key for both encryption and decryption; asymmetric uses a mathematically related key pair (public and private) where one encrypts and the other decrypts",
+        "Symmetric is always stronger than asymmetric",
+        "Asymmetric can only encrypt numbers, not text",
+        "There is no practical difference; they are the same algorithm"
       ],
-      "answer": "A virus attaches itself to a host file or program and requires user execution to spread, while a worm is self-replicating and can spread across networks autonomously without requiring a host file or user action",
-      "explanation_correct": "A virus is parasitic — it embeds itself in a legitimate file or program and activates when the host is executed by the user. It requires a host and human action to propagate. A worm is standalone malware that self-propagates across networks by exploiting vulnerabilities in services or protocols, without needing a host file or user interaction. Worms can spread extremely fast (e.g., Conficker, WannaCry's worm component) because they do not wait for user behavior. Both can carry destructive payloads.",
-      "explanation_wrong_common": "Confusing the two or thinking they are identical. The key distinction is autonomy: worms self-propagate without user action, viruses need a host file and user execution. This matters for defense — worms require network-level controls (segmentation, patching), while viruses require endpoint controls (AV, user awareness, file integrity monitoring)."
+      "answer": "Symmetric uses one shared key for both encryption and decryption; asymmetric uses a mathematically related key pair (public and private) where one encrypts and the other decrypts",
+      "explanation_correct": "Symmetric encryption (e.g., AES) is fast and uses a single shared secret key for both operations — the challenge is securely sharing that key. Asymmetric encryption (e.g., RSA, ECC) uses a public/private key pair: what one encrypts, only the other can decrypt, solving key distribution but being much slower. In practice they are combined (hybrid: asymmetric to exchange a symmetric session key).",
+      "explanation_wrong_common": "A frequent error is claiming one is simply 'stronger.' Strength depends on key size and algorithm, not the category. Asymmetric is not limited to numbers. They are distinct approaches to the key-distribution problem, not the same algorithm."
     },
     {
-      "card_id": "gc_292",
-      "topic": "Malware and Malicious Code",
+      "card_id": "gc_317",
+      "topic": "Cryptography Fundamentals",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is a Trojan horse in cybersecurity, and why is it effective despite not self-replicating?",
+      "question_text": "What is the essential difference between a cryptographic hash and encryption?",
       "choices": [
-        "A Trojan is a self-replicating network worm",
-        "A Trojan is malware disguised as legitimate software, tricking users into voluntarily installing it; it does not self-replicate but is effective because it exploits user trust and bypasses security by appearing benign",
-        "A Trojan only infects the BIOS and cannot be detected",
-        "A Trojan is a type of antivirus software"
+        "Hashing is reversible with the right key; encryption is not",
+        "A hash is a one-way function producing a fixed-size digest that cannot be reversed, while encryption is reversible (decryption recovers the plaintext) using a key",
+        "Hashing and encryption are identical operations",
+        "Encryption produces a fixed-size output; hashing produces variable-length output"
       ],
-      "answer": "A Trojan is malware disguised as legitimate software, tricking users into voluntarily installing it; it does not self-replicate but is effective because it exploits user trust and bypasses security by appearing benign",
-      "explanation_correct": "Named after the mythical Trojan horse, this malware disguises itself as or embeds within legitimate-looking software (games, utilities, cracked apps, email attachments). The user voluntarily installs it, unknowingly granting the malware access. Trojans do not self-replicate (unlike viruses and worms) but often create backdoors, steal data, or download additional payloads (RATs, ransomware). Their effectiveness comes from social engineering — the user's trust is the exploit. Examples include remote access Trojans (RATs) and banking Trojans like ZeuS.",
-      "explanation_wrong_common": "Thinking Trojans self-replicate (they don't — that's what distinguishes them from viruses/worms). Also, thinking Trojans are less dangerous because they don't spread autonomously. In practice, Trojans are the primary delivery mechanism for many serious infections because they exploit the human element, which is often the weakest link."
+      "answer": "A hash is a one-way function producing a fixed-size digest that cannot be reversed, while encryption is reversible (decryption recovers the plaintext) using a key",
+      "explanation_correct": "Hashing (e.g., SHA-256) maps any input to a fixed-size digest and is one-way — you cannot derive the input from the hash. It is used for integrity verification and password storage (with salting). Encryption is two-way: with the key, ciphertext is decrypted back to plaintext. Hashing has no key and is not reversible.",
+      "explanation_wrong_common": "The classic reversal error: thinking hashing is reversible 'with a key.' Hashes have no key and no decryption. Also, hashes produce fixed-size output regardless of input size; it is encryption whose ciphertext length varies with input."
     },
     {
-      "card_id": "gc_293",
-      "topic": "Malware and Malicious Code",
+      "card_id": "gc_318",
+      "topic": "Cryptography Fundamentals",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A user's workstation begins encrypting files on network shares and appends a '.locky' extension. A ransom note appears demanding payment in cryptocurrency. The same malware is rapidly spreading to other machines on the network via SMB (port 445). Which type of malware is this, and what is the most critical immediate containment action?",
+      "question_text": "Two parties who have never met want to agree on a shared symmetric key over an insecure channel without an attacker learning it. Which mechanism is designed for this?",
       "choices": [
-        "It is a logic bomb — wait for it to detonate and restore from backup",
-        "It is ransomware with a worm component (self-propagating via SMB) — immediately isolate infected machines from the network (disable SMB, quarantine hosts), identify the variant, and begin recovery from offline backups; do not pay the ransom without consulting authorities",
-        "It is a traditional virus — run a full antivirus scan on each machine",
-        "It is adware — close the pop-up and continue working"
+        "Storing the key in a public DNS record",
+        "Diffie-Hellman key exchange",
+        "A one-way hash of the password",
+        "Sending the key in plaintext inside an email"
       ],
-      "answer": "It is ransomware with a worm component (self-propagating via SMB) — immediately isolate infected machines from the network (disable SMB, quarantine hosts), identify the variant, and begin recovery from offline backups; do not pay the ransom without consulting authorities",
-      "explanation_correct": "This describes self-propagating ransomware (like WannaCry) that combines file encryption (ransomware payload) with autonomous network spreading (worm behavior via SMB/EternalBlue). The most critical immediate action is containment — isolate infected and at-risk machines to stop lateral spread. Disable SMB v1, quarantine hosts via network segmentation or VLAN isolation, and identify the variant (some have kill switches). Recovery should use offline/immutable backups. Paying ransom is discouraged (no guarantee of recovery, funds criminal activity) unless business survival is at stake and authorities are consulted.",
-      "explanation_wrong_common": "Underestimating the urgency. Running AV scans is too slow when a worm is actively spreading. Waiting or treating it as adware/logic bomb misses the severity. The worm component means this is a network emergency — every minute of delay means more encrypted machines. Network isolation is the top priority."
+      "answer": "Diffie-Hellman key exchange",
+      "explanation_correct": "Diffie-Hellman lets two parties derive a shared secret over an insecure channel without the secret ever being transmitted, using the mathematical properties of discrete logarithms. An eavesdropper sees the public values but cannot feasibly compute the shared key. It is the classic key-agreement protocol. Hashing, plaintext email, and DNS do not solve secure key agreement.",
+      "explanation_wrong_common": "Some confuse hashing with key exchange — a hash is one-way and doesn't produce a negotiated shared secret. Putting the key in plaintext email or public DNS obviously exposes it. Diffie-Hellman is specifically built for this problem."
     },
     {
-      "card_id": "gc_294",
-      "topic": "Malware and Malicious Code",
+      "card_id": "gc_319",
+      "topic": "Cryptography Fundamentals",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "Security analysts discover a keylogger on an executive's laptop. The malware captures keystrokes and screenshots, periodically sending data to a C2 server via HTTPS. The executive uses the laptop for both corporate email and personal banking. What is the scope of compromise, and what actions should be taken?",
+      "question_text": "A sender encrypts a document's hash with their private key and attaches the result. The recipient decrypts it with the sender's public key and compares it to a freshly computed hash. What does this process provide?",
       "choices": [
-        "Only corporate email is at risk — change the email password",
-        "The scope includes all typed credentials, sensitive messages, financial information, and any data viewed on screen (screenshots); actions include immediately isolating the laptop, performing forensic imaging before wiping, changing ALL credentials the executive may have typed (corporate, banking, personal), monitoring for identity theft, and investigating how the malware was installed",
-        "Only banking credentials are at risk — notify the bank only",
-        "The keylogger only captures passwords, not other data — just run antivirus"
+        "Confidentiality of the document",
+        "Authentication, integrity, and non-repudiation — proving the sender signed it and the document was not altered",
+        "Anonymity for the sender",
+        "Availability of the document"
       ],
-      "answer": "The scope includes all typed credentials, sensitive messages, financial information, and any data viewed on screen (screenshots); actions include immediately isolating the laptop, performing forensic imaging before wiping, changing ALL credentials the executive may have typed (corporate, banking, personal), monitoring for identity theft, and investigating how the malware was installed",
-      "explanation_correct": "A keylogger with screenshot capture compromises everything typed AND everything visible on screen. Given the executive uses the laptop for corporate and personal activities, the exposure spans corporate credentials, email content, strategic discussions, banking credentials, financial data, and potentially MFA codes typed or displayed. Response: isolate the device (prevent further exfiltration), forensically image it (preserve evidence for investigation and potential legal action), then wipe and rebuild. Change ALL potentially compromised credentials across all services. Investigate the infection vector (was it a phishing email, malicious download, USB?) to prevent recurrence.",
-      "explanation_wrong_common": "Narrowing the scope to just one type of credential. Keyloggers capture everything typed, and screenshot capture expands the scope to anything visible. The dual-use (corporate + personal) means both domains are compromised. Simply running AV without forensics destroys evidence and misses the root cause."
+      "answer": "Authentication, integrity, and non-repudiation — proving the sender signed it and the document was not altered",
+      "explanation_correct": "This is a digital signature. Signing the hash with the private key provides authentication (only the private-key holder could have signed) and non-repudiation (they cannot later deny it). Matching the recomputed hash proves integrity (any change breaks the hash). It does NOT provide confidentiality — the document itself is not encrypted — and it does the opposite of anonymity.",
+      "explanation_wrong_common": "The biggest mistake is choosing confidentiality. A digital signature alone does not hide the message — you would encrypt separately for that. Nor does it provide anonymity (it identifies the signer) or availability."
     },
     {
-      "card_id": "gc_295",
-      "topic": "Malware and Malicious Code",
+      "card_id": "gc_320",
+      "topic": "Cryptography Fundamentals",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "An organization faces a sophisticated attack: Stage 1 — a phishing email delivers a macro-enabled document that, when opened, drops a lightweight loader. Stage 2 — the loader contacts a C2 server and downloads a fileless RAT that runs entirely in memory (PowerShell reflectively loaded into a legitimate process). Stage 3 — the RAT uses legitimate admin tools (Living off the Land) for lateral movement via WMI and steals credentials from LSASS memory using a custom tool. Stage 4 — exfiltration occurs via DNS tunneling. Why is this attack particularly difficult to detect with traditional security tools, and what modern defenses are needed?",
+      "question_text": "A startup must protect large daily data backups at rest. They ask whether to use RSA (asymmetric) to encrypt the multi-GB backups directly. What is the best recommendation and why?",
       "choices": [
-        "It is easy to detect — just update antivirus signatures and the RAT will be caught",
-        "It is difficult because: fileless malware leaves no disk artifacts (memory-only, reflective loading), LotL uses legitimate tools that AV whitelists, DNS tunneling blends with normal traffic, and credential theft from LSASS is subtle. Defenses needed: EDR with behavioral/memory scanning, application whitelisting (AppLocker/WDAC), PowerShell constrained language mode, credential guard (LSASS protection), DNS analytics/monitoring, and network segmentation to limit lateral movement",
-        "A firewall would stop everything since the traffic is blocked at the perimeter",
-        "The attack is impossible to detect, so no defenses are effective"
+        "Use RSA directly on the backups; asymmetric is always most secure",
+        "Do not use RSA directly on large data — asymmetric encryption is far too slow and has small input-size limits. Instead, encrypt the backups with a fast symmetric cipher (e.g., AES-256), then encrypt only that symmetric key with RSA (hybrid encryption), and store/manage keys via a KMS or HSM",
+        "Use SHA-256 to 'encrypt' the backups since hashing is fast",
+        "Store backups unencrypted but rely on filesystem permissions"
       ],
-      "answer": "It is difficult because: fileless malware leaves no disk artifacts (memory-only, reflective loading), LotL uses legitimate tools that AV whitelists, DNS tunneling blends with normal traffic, and credential theft from LSASS is subtle. Defenses needed: EDR with behavioral/memory scanning, application whitelisting (AppLocker/WDAC), PowerShell constrained language mode, credential guard (LSASS protection), DNS analytics/monitoring, and network segmentation to limit lateral movement",
-      "explanation_correct": "This multi-stage fileless attack evades traditional signature-based AV at every stage: (1) no malicious files on disk (memory-only execution via reflective DLL loading), (2) PowerShell and WMI are legitimate administrative tools that AV doesn't flag, (3) DNS tunneling uses a protocol that most firewalls allow outbound, (4) LSASS credential dumping is a subtle in-memory operation. Modern defenses: EDR (behavioral analysis, memory scanning, process tree monitoring), Windows Defender Credential Guard (isolates LSASS credentials in virtualization-based security), WDAC/AppLocker (restrict what can run), PowerShell Constrained Language Mode, DNS filtering/analytics, and Zero Trust network segmentation to contain lateral movement.",
-      "explanation_wrong_common": "Believing signature-based AV or firewalls alone are sufficient. Fileless and LotL attacks specifically evade signature-based detection by operating in memory and abusing legitimate tools. The defense paradigm must shift from 'block known bad' to 'allow known good + behavioral analysis + least privilege.' No single tool is a silver bullet — layered, modern defenses are essential."
-    },
-    {
-      "card_id": "gc_296",
-      "topic": "Vulnerability Types and Mitigation",
-      "difficulty": "easy",
-      "question_type": "definition",
-      "question_text": "What is the difference between a vulnerability and an exploit?",
-      "choices": [
-        "They are the same thing — both refer to an attack on a system",
-        "A vulnerability is a weakness or flaw in a system that could be exploited; an exploit is the specific technique, code, or method used to take advantage of that vulnerability",
-        "A vulnerability is an attack; an exploit is a defense",
-        "An exploit is a type of software update, and a vulnerability is the fix"
-      ],
-      "answer": "A vulnerability is a weakness or flaw in a system that could be exploited; an exploit is the specific technique, code, or method used to take advantage of that vulnerability",
-      "explanation_correct": "A vulnerability is the condition — a flaw in design, implementation, or configuration that creates a security gap (e.g., a buffer overflow in a web server, a misconfigured firewall, a default password). An exploit is the action — the code or procedure that leverages that vulnerability to achieve an attacker's goal (e.g., a crafted input that triggers the buffer overflow to execute arbitrary code). Vulnerabilities are classified by CVE IDs; exploits may be public or private. A system can have vulnerabilities that have not yet been exploited (zero-day when unknown to the vendor).",
-      "explanation_wrong_common": "Confusing the two terms. The vulnerability is the 'lock that is broken'; the exploit is 'the technique used to open it.' Understanding the distinction is fundamental: you patch vulnerabilities to prevent exploits. Risk = Vulnerability x Threat x Impact."
-    },
-    {
-      "card_id": "gc_297",
-      "topic": "Vulnerability Types and Mitigation",
-      "difficulty": "easy",
-      "question_type": "definition",
-      "question_text": "What is a zero-day vulnerability, and why is it particularly dangerous?",
-      "choices": [
-        "A zero-day is a vulnerability that was patched zero days ago — it is already fixed",
-        "A zero-day is a vulnerability that is unknown to the vendor or for which no patch exists yet, meaning there are zero days of protection available; it is dangerous because defenders have no patch, no signature, and often no knowledge of the flaw until it is actively exploited",
-        "A zero-day is an exploit that only works at midnight",
-        "A zero-day is a type of antivirus that detects threats on the first day"
-      ],
-      "answer": "A zero-day is a vulnerability that is unknown to the vendor or for which no patch exists yet, meaning there are zero days of protection available; it is dangerous because defenders have no patch, no signature, and often no knowledge of the flaw until it is actively exploited",
-      "explanation_correct": "The term 'zero-day' refers to the number of days the vendor has had to fix the vulnerability — zero. Since the flaw is unknown or unpatched, traditional signature-based defenses cannot detect the exploit, and no patch is available. Zero-days are highly valuable in both criminal markets and nation-state operations. Defense relies on behavioral detection (EDR/anomaly detection), exploit mitigation technologies (ASLR, DEP, sandboxing), network segmentation, and the principle of least privilege to limit the impact of successful exploitation.",
-      "explanation_wrong_common": "Thinking a zero-day is already patched (the opposite is true). The 'zero' refers to the vendor's lack of advance warning, not the patch status. Also, zero-days are not time-of-day dependent. They are called 'zero-day' because the vendor has had zero days to prepare a fix."
-    },
-    {
-      "card_id": "gc_298",
-      "topic": "Vulnerability Types and Mitigation",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "A web application accepts user input in a search field and directly incorporates it into a SQL query without sanitization. An attacker enters: '; DROP TABLE users; --. What type of vulnerability is this, and what is the most effective mitigation?",
-      "choices": [
-        "Cross-site scripting (XSS) — use input validation only",
-        "SQL Injection (SQLi) — the attacker manipulates the query to execute arbitrary SQL; the most effective mitigation is parameterized queries (prepared statements) that separate code from data, plus input validation and least-privilege database accounts as defense in depth",
-        "Buffer overflow — increase the input field size",
-        "CSRF — add a CSRF token to the form"
-      ],
-      "answer": "SQL Injection (SQLi) — the attacker manipulates the query to execute arbitrary SQL; the most effective mitigation is parameterized queries (prepared statements) that separate code from data, plus input validation and least-privilege database accounts as defense in depth",
-      "explanation_correct": "SQL Injection occurs when unsanitized user input is concatenated into a SQL query, allowing the attacker to alter the query's logic. The example ('; DROP TABLE users; --) terminates the original query and adds a destructive statement. The primary defense is parameterized queries (prepared statements) — the SQL structure is fixed and user input is treated strictly as data values, never as executable code. Additional layers: input validation/sanitization, ORM frameworks, least-privilege database accounts (so even if injected, the DB user can't DROP tables), and WAF rules. This is one of the most common and damaging web vulnerabilities (OWASP Top 10).",
-      "explanation_wrong_common": "Confusing SQLi with XSS (which injects client-side scripts, not database queries) or CSRF (which exploits authenticated sessions, not input). Simply increasing field size doesn't prevent injection. Input validation alone is insufficient — parameterized queries are the gold standard because they fundamentally prevent code/data confusion."
-    },
-    {
-      "card_id": "gc_299",
-      "topic": "Vulnerability Types and Mitigation",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "A company's vulnerability scan reports 500 findings ranging from critical to informational. The security team has limited resources. Using CVSS scores and business context, which findings should be prioritized for remediation first?",
-      "choices": [
-        "Fix all 500 findings alphabetically by CVE ID",
-        "Prioritize critical and high CVSS vulnerabilities on internet-facing systems that handle sensitive data or are critical to business operations, then medium findings on internal systems, and batch low/informational findings for routine maintenance windows",
-        "Fix only the informational findings since they are easiest",
-        "Ignore the scan results and wait for an actual breach before acting"
-      ],
-      "answer": "Prioritize critical and high CVSS vulnerabilities on internet-facing systems that handle sensitive data or are critical to business operations, then medium findings on internal systems, and batch low/informational findings for routine maintenance windows",
-      "explanation_correct": "Effective vulnerability management requires risk-based prioritization, not just CVSS scores alone. The formula is: Risk = Vulnerability severity x Exposure (internet-facing vs internal) x Asset value/criticality x Threat likelihood. A critical CVE on an internet-facing payment system is far higher risk than a critical CVE on an isolated test server. Context-aware prioritization (using frameworks like EPSS for exploit prediction, or threat intelligence to identify actively exploited CVEs) maximizes remediation impact with limited resources. This is the core of continuous vulnerability management.",
-      "explanation_wrong_common": "Treating all findings equally or using only CVSS scores without context. CVSS measures technical severity, not business risk. A high-CVSS vulnerability on an isolated, non-critical system is lower priority than a medium-CVSS vulnerability on a public-facing revenue-generating application. Risk = severity x context."
-    },
-    {
-      "card_id": "gc_300",
-      "topic": "Vulnerability Types and Mitigation",
-      "difficulty": "hard",
-      "question_type": "case_study",
-      "question_text": "An organization must establish a vulnerability management program. Their environment includes: 200 on-prem servers, 50 cloud VMs, 1000 endpoints, 20 network devices, and a legacy ICS/OT network running Windows 7. The CISO wants monthly scans but the OT team says scanning could crash legacy systems. Compliance requires 30-day remediation for critical findings. Propose a risk-based vulnerability management strategy that balances thoroughness, operational safety, and compliance.",
-      "choices": [
-        "Scan everything weekly with aggressive credentialed scans including the OT network — speed is more important than safety",
-        "A tiered strategy: (1) IT estate (servers, cloud, endpoints): automated weekly authenticated scans, 30-day SLA for critical/high, 60-day for medium; (2) Network devices: quarterly credentialed scans with vendor-specific templates; (3) ICS/OT: passive asset discovery and monitoring (no active scanning), vendor-supplied patches tested in a staging mirror, isolated network segmentation, and compensating controls documented for compliance exceptions; (4) Use threat intelligence and EPSS to prioritize actively exploited CVEs for accelerated remediation regardless of tier",
-        "Skip the OT network entirely and only scan IT assets to avoid any risk",
-        "Scan only once a year to minimize operational impact and reduce compliance burden"
-      ],
-      "answer": "A tiered strategy: (1) IT estate (servers, cloud, endpoints): automated weekly authenticated scans, 30-day SLA for critical/high, 60-day for medium; (2) Network devices: quarterly credentialed scans with vendor-specific templates; (3) ICS/OT: passive asset discovery and monitoring (no active scanning), vendor-supplied patches tested in a staging mirror, isolated network segmentation, and compensating controls documented for compliance exceptions; (4) Use threat intelligence and EPSS to prioritize actively exploited CVEs for accelerated remediation regardless of tier",
-      "explanation_correct": "A mature vulnerability management program recognizes that different asset classes require different approaches. IT assets can tolerate aggressive authenticated scanning with rapid patch SLAs. Network devices need careful, vendor-aware scanning to avoid disruption. ICS/OT environments (running Windows 7, fragile protocols) require passive discovery (no active probing that could crash PLCs/HMI), segmentation from IT networks, vendor-tested patches applied during maintenance windows, and documented compensating controls to satisfy compliance when direct patching is unsafe. Integrating threat intelligence (CISA KEV catalog, EPSS) accelerates remediation for CVEs being actively exploited, ensuring resources target the highest real-world risk.",
-      "explanation_wrong_common": "Applying a one-size-fits-all scanning strategy. Active scanning of OT systems can cause physical damage or process disruption (real-world incidents have caused plant shutdowns). Conversely, skipping OT entirely leaves blind spots and compliance gaps. The mature approach is risk-based: aggressive where safe, passive where necessary, with compensating controls and exceptions properly documented for auditors."
+      "answer": "Do not use RSA directly on large data — asymmetric encryption is far too slow and has small input-size limits. Instead, encrypt the backups with a fast symmetric cipher (e.g., AES-256), then encrypt only that symmetric key with RSA (hybrid encryption), and store/manage keys via a KMS or HSM",
+      "explanation_correct": "Asymmetric algorithms like RSA are computationally expensive and can only encrypt small blocks (bounded by key size), so encrypting gigabytes directly is impractical and slow. The standard solution is hybrid encryption: AES-256 encrypts the bulk data fast, and RSA encrypts just the AES key for key-wrapping/key exchange. Keys should be managed in a KMS/HSM for secure storage, rotation, and access control. Hashing is not encryption.",
+      "explanation_wrong_common": "Two errors: assuming 'asymmetric = most secure, use it for everything,' ignoring performance and size limits; or mistaking hashing for encryption (a hash cannot be decrypted — you'd lose the backup). Relying on filesystem permissions is not encryption and fails if the storage is stolen."
     }
   ],
   "scheduling_updates": [
-    { "card_id": "gc_281", "next_due_at": "2026-11-30T00:00:00+08:00" },
-    { "card_id": "gc_282", "next_due_at": "2026-11-30T00:00:00+08:00" },
-    { "card_id": "gc_283", "next_due_at": "2026-12-01T00:00:00+08:00" },
-    { "card_id": "gc_284", "next_due_at": "2026-11-30T00:00:00+08:00" },
-    { "card_id": "gc_285", "next_due_at": "2026-12-01T00:00:00+08:00" },
-    { "card_id": "gc_286", "next_due_at": "2026-11-30T00:00:00+08:00" },
-    { "card_id": "gc_287", "next_due_at": "2026-11-30T00:00:00+08:00" },
-    { "card_id": "gc_288", "next_due_at": "2026-12-01T00:00:00+08:00" },
-    { "card_id": "gc_289", "next_due_at": "2026-12-01T00:00:00+08:00" },
-    { "card_id": "gc_290", "next_due_at": "2026-12-02T00:00:00+08:00" },
-    { "card_id": "gc_291", "next_due_at": "2026-11-30T00:00:00+08:00" },
-    { "card_id": "gc_292", "next_due_at": "2026-11-30T00:00:00+08:00" },
-    { "card_id": "gc_293", "next_due_at": "2026-12-01T00:00:00+08:00" },
-    { "card_id": "gc_294", "next_due_at": "2026-12-01T00:00:00+08:00" },
-    { "card_id": "gc_295", "next_due_at": "2026-12-02T00:00:00+08:00" },
-    { "card_id": "gc_296", "next_due_at": "2026-11-30T00:00:00+08:00" },
-    { "card_id": "gc_297", "next_due_at": "2026-11-30T00:00:00+08:00" },
-    { "card_id": "gc_298", "next_due_at": "2026-12-01T00:00:00+08:00" },
-    { "card_id": "gc_299", "next_due_at": "2026-12-01T00:00:00+08:00" },
-    { "card_id": "gc_300", "next_due_at": "2026-12-02T00:00:00+08:00" }
+    {
+      "card_id": "gc_301",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_302",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_303",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_304",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_305",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_306",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_307",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_308",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_309",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_310",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_311",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_312",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_313",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_314",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_315",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_316",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_317",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_318",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_319",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_320",
+      "next_due_at": "2026-12-01T00:00:00+08:00"
+    }
   ]
 }
