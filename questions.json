@@ -1,406 +1,406 @@
 {
   "cards": [
     {
-      "card_id": "gc_321",
-      "topic": "Network Security and Infrastructure",
+      "card_id": "gc_341",
+      "topic": "Cryptography and PKI",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is the primary difference between a stateful firewall and a stateless firewall?",
+      "question_text": "What is the fundamental difference between symmetric and asymmetric encryption?",
       "choices": [
-        "A stateful firewall only examines source IP addresses; a stateless firewall examines all headers",
-        "A stateful firewall tracks the state of network connections and makes decisions based on context; a stateless firewall examines each packet in isolation without connection context",
-        "A stateful firewall operates at Layer 1; a stateless firewall operates at Layer 7",
-        "There is no functional difference; stateful is simply a newer marketing term"
+        "Symmetric encryption uses key exchange; asymmetric uses a single shared key",
+        "Symmetric encryption uses the same key for both encryption and decryption; asymmetric uses a mathematically related key pair (public and private)",
+        "Symmetric encryption is slower but more secure; asymmetric is faster but less secure",
+        "Symmetric encryption is used for key exchange; asymmetric is used for bulk data encryption"
       ],
-      "answer": "A stateful firewall tracks the state of network connections and makes decisions based on context; a stateless firewall examines each packet in isolation without connection context",
-      "explanation_correct": "A stateful firewall maintains a state table that tracks active connections (source/dest IP, ports, TCP sequence numbers, connection phase). This lets it distinguish a legitimate response to an outbound request from an unsolicited inbound packet. A stateless (packet-filtering) firewall evaluates each packet against ACL rules independently with no memory of prior packets, making it faster but less intelligent.",
-      "explanation_wrong_common": "A common mistake is thinking stateless means 'no rules' or that stateful means 'faster.' Stateless firewalls are actually faster (less overhead) but less secure because they cannot distinguish a return packet in an established connection from a fresh unsolicited one."
+      "answer": "Symmetric encryption uses the same key for both encryption and decryption; asymmetric uses a mathematically related key pair (public and private)",
+      "explanation_correct": "Symmetric encryption (e.g., AES, DES) uses a single shared secret key — both parties must have the same key to encrypt and decrypt. It is fast and suitable for bulk data. Asymmetric encryption (e.g., RSA, ECC) uses a key pair: data encrypted with the public key can only be decrypted with the corresponding private key (and vice versa). It is computationally slower but solves the key distribution problem, enabling secure key exchange and digital signatures.",
+      "explanation_wrong_common": "A common mistake is reversing the speed characteristics. Symmetric is actually FASTER (simpler operations) and is used for bulk data, while asymmetric is slower and typically used for small amounts of data like key exchange and signatures. Another misconception: asymmetric does not use a 'single shared key' — it uses two different but mathematically related keys."
     },
     {
-      "card_id": "gc_322",
-      "topic": "Network Security and Infrastructure",
+      "card_id": "gc_342",
+      "topic": "Cryptography and PKI",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What distinguishes an Intrusion Detection System (IDS) from an Intrusion Prevention System (IPS)?",
+      "question_text": "What is a cryptographic hash function, and what key properties must it have for security use?",
       "choices": [
-        "An IDS uses signatures; an IPS uses heuristics only",
-        "An IDS operates in promiscuous mode and alerts on suspicious traffic; an IPS operates inline and can actively block or drop malicious traffic",
-        "An IDS is hardware; an IPS is software",
-        "An IDS monitors outbound traffic; an IPS monitors inbound traffic only"
+        "A reversible function that encrypts data using a secret key to produce a fixed-length output",
+        "A one-way function that takes input of any size and produces a fixed-size output, with properties of determinism, pre-image resistance, and collision resistance",
+        "A function that compresses data losslessly so the original can be reconstructed from the hash",
+        "A function that generates random encryption keys from a password using a salt value"
       ],
-      "answer": "An IDS operates in promiscuous mode and alerts on suspicious traffic; an IPS operates inline and can actively block or drop malicious traffic",
-      "explanation_correct": "An IDS is passive \u2014 it copies/mirrors traffic (promiscuous mode) and raises alerts but cannot stop an attack in progress. An IPS is active \u2014 it sits inline in the traffic path and can drop packets, reset connections, or block IP addresses in real time. The trade-off: an IPS can prevent attacks but a misconfiguration can also block legitimate traffic, while an IDS is non-disruptive but only detects after the fact.",
-      "explanation_wrong_common": "People often confuse the two by thinking they differ in detection method. Both can use signatures, anomaly detection, or heuristics \u2014 the difference is response capability (alert-only vs. active blocking), not detection technique."
+      "answer": "A one-way function that takes input of any size and produces a fixed-size output, with properties of determinism, pre-image resistance, and collision resistance",
+      "explanation_correct": "A hash function (e.g., SHA-256, MD5) maps arbitrary-size input to a fixed-size digest. Key properties: (1) Deterministic — same input always produces same output. (2) Pre-image resistance — given a hash, it should be infeasible to find the original input. (3) Second pre-image resistance — given an input, it should be infeasible to find a different input with the same hash. (4) Collision resistance — it should be infeasible to find any two distinct inputs that produce the same hash. Hashes are used for integrity verification, password storage, and digital signatures.",
+      "explanation_wrong_common": "The most common error is thinking a hash is reversible or is a form of encryption. Hashing is one-way — you cannot recover the original input from the hash. Encryption is reversible (with the key); hashing is not. Also, hashing is not compression — information is lost, so the original cannot be reconstructed."
     },
     {
-      "card_id": "gc_323",
-      "topic": "Network Security and Infrastructure",
+      "card_id": "gc_343",
+      "topic": "Cryptography and PKI",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A company wants to isolate its public-facing web servers from its internal corporate network so that if a web server is compromised, the attacker cannot pivot into the internal network. What is the BEST design approach?",
+      "question_text": "A web application needs to store user passwords securely in its database. Which approach provides the BEST protection against password compromise if the database is stolen?",
       "choices": [
-        "Install antivirus on all web servers and scan daily",
-        "Place the web servers in a DMZ (demilitarized zone) with firewall rules restricting traffic between the DMZ and the internal LAN",
-        "Use strong passwords on all internal servers",
-        "Encrypt all traffic between the web servers and the internal network with TLS"
+        "Encrypt passwords using AES-256 with a single server-side key stored in a configuration file",
+        "Hash passwords with a slow key-stretching algorithm like bcrypt or PBKDF2, using a unique salt per password",
+        "Store passwords as MD5 hashes with a global salt value shared across all users",
+        "Store passwords in plaintext but restrict database access to only the web application service account"
       ],
-      "answer": "Place the web servers in a DMZ (demilitarized zone) with firewall rules restricting traffic between the DMZ and the internal LAN",
-      "explanation_correct": "A DMZ is a network segment (often a separate VLAN or subnet) that sits between the internet and the internal network. Public-facing services live in the DMZ, and strict firewall rules control what traffic can pass between the DMZ and the internal LAN. If a web server is compromised, the attacker is contained in the DMZ and cannot directly reach internal resources. This is network segmentation applied to a trust boundary.",
-      "explanation_wrong_common": "A frequent wrong answer is 'encrypt traffic.' Encryption protects data in transit but does nothing to stop an attacker who has already compromised a server from using that server's network access to pivot. Encryption is confidentiality, not segmentation."
+      "answer": "Hash passwords with a slow key-stretching algorithm like bcrypt or PBKDF2, using a unique salt per password",
+      "explanation_correct": "bcrypt, PBKDF2, and Argon2 are key-stretching (slow hashing) algorithms designed specifically for password storage. Their intentional slowness makes brute-force attacks computationally expensive. A unique salt per password prevents rainbow table attacks and ensures identical passwords produce different hashes. Even if the database is stolen, attackers must crack each password individually at significant computational cost. AES encryption is reversible — if the key is also compromised, all passwords are exposed. MD5 is too fast and vulnerable to GPU-based cracking.",
+      "explanation_wrong_common": "A frequent wrong answer is encrypting passwords. Encryption is reversible — if the attacker gets both the database and the encryption key (often stored on the same server), all passwords are instantly revealed. Hashing is one-way. Another error: using a global salt. A global salt still allows attackers to use rainbow tables against the entire database at once. Each password needs its own unique salt."
     },
     {
-      "card_id": "gc_324",
-      "topic": "Network Security and Infrastructure",
+      "card_id": "gc_344",
+      "topic": "Cryptography and PKI",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "An organization wants to ensure that only corporate-owned, compliant laptops with updated antivirus can connect to the internal network. Which technology should they deploy?",
+      "question_text": "A company's web server uses a TLS certificate that is about to expire. The security team needs to understand what role the certificate's digital signature plays in the TLS handshake. What does the digital signature on the certificate verify?",
       "choices": [
-        "A VPN concentrator with pre-shared keys",
-        "Network Access Control (NAC) with 802.1X authentication and posture checking",
-        "A web application firewall (WAF)",
-        "DNS over HTTPS (DoH)"
+        "It encrypts the session key exchanged during the TLS handshake",
+        "It proves that a trusted Certificate Authority (CA) has validated the server's identity and that the certificate has not been tampered with since issuance",
+        "It guarantees that the server is immune to all man-in-the-middle attacks",
+        "It ensures that all traffic between client and server is encrypted with AES-256"
       ],
-      "answer": "Network Access Control (NAC) with 802.1X authentication and posture checking",
-      "explanation_correct": "NAC enforces security policy at the point of network connection. Using 802.1X (port-based authentication), the switch or wireless AP requires the device to authenticate before the port is opened. Posture checking evaluates the device's compliance status (antivirus installed and updated, OS patched, firewall enabled) and can quarantine non-compliant devices into a remediation VLAN. This ensures only healthy, authorized devices gain full network access.",
-      "explanation_wrong_common": "A VPN protects traffic over untrusted networks but does not verify device compliance on the corporate LAN itself. A WAF protects web applications, not network admission. DoH encrypts DNS queries and has nothing to do with endpoint compliance."
+      "answer": "It proves that a trusted Certificate Authority (CA) has validated the server's identity and that the certificate has not been tampered with since issuance",
+      "explanation_correct": "The CA signs the certificate by hashing the certificate's contents and encrypting that hash with the CA's private key. The client verifies the signature using the CA's public key (from the CA's own certificate, which is typically in the client's trust store). If the signature validates, the client knows: (1) the certificate was issued by a trusted CA, and (2) the certificate contents (server identity, public key, validity dates) have not been modified since signing. This establishes trust in the server's identity before encrypted communication begins.",
+      "explanation_wrong_common": "A common misconception is that the digital signature encrypts data or the session key — it doesn't. The signature provides authentication and integrity of the certificate itself, not confidentiality of traffic. The session key is exchanged separately using the server's public key (in RSA key exchange) or via Diffie-Hellman. Another error: thinking a certificate guarantees immunity to MITM — a compromised CA or improperly validated certificate can still enable attacks."
     },
     {
-      "card_id": "gc_325",
-      "topic": "Network Security and Infrastructure",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "A company needs to connect two office buildings over the public internet so that computers in both buildings appear to be on the same local network. Which VPN type is appropriate?",
+      "card_id": "gc_345",
+      "topic": "Cryptography and PKI",
+      "difficulty": "hard",
+      "question_type": "case_study",
+      "question_text": "An organization needs to implement a system where: (1) internal employees can digitally sign documents so recipients can verify authenticity, (2) the signatures must be non-repudiable, and (3) a trusted third party must bind each employee's identity to their public key. Which PKI design satisfies all three requirements?",
       "choices": [
-        "A remote access SSL VPN for each employee",
-        "A site-to-site IPsec VPN between the two office gateways",
-        "An SSH tunnel from each workstation",
-        "A cloud-based web proxy"
+        "Generate a single shared symmetric key for all employees; each employee signs documents by encrypting the document hash with this shared key",
+        "Issue each employee a public/private key pair, have a Certificate Authority sign each employee's public key in a digital certificate, and have employees sign documents by hashing the document and encrypting the hash with their private key",
+        "Use a hash-based system where each employee computes SHA-256 of the document and sends both the document and hash to the recipient; the recipient verifies by re-hashing",
+        "Use the organization's master public key to sign all documents on behalf of employees; employees authenticate to the signing server using passwords"
       ],
-      "answer": "A site-to-site IPsec VPN between the two office gateways",
-      "explanation_correct": "A site-to-site VPN creates a persistent encrypted tunnel between two network gateways (routers/firewalls). Traffic between the two offices is automatically encrypted and decrypted at the gateways \u2014 individual users don't need to initiate a VPN client. IPsec is the standard protocol for site-to-site VPNs, operating at the network layer and transparent to end devices. This is ideal for connecting fixed locations.",
-      "explanation_wrong_common": "A remote access SSL VPN is for individual users connecting from variable locations (e.g., working from home), not for linking two fixed sites. SSH tunnels are point-to-point for specific ports, not for whole-network connectivity. A web proxy handles web traffic only, not all network traffic."
+      "answer": "Issue each employee a public/private key pair, have a Certificate Authority sign each employee's public key in a digital certificate, and have employees sign documents by hashing the document and encrypting the hash with their private key",
+      "explanation_correct": "This design satisfies all three requirements: (1) Digital signatures — the employee hashes the document and encrypts the hash with their private key, producing a signature. The recipient verifies by decrypting the signature with the employee's public key (from their certificate) and comparing the decrypted hash to a freshly computed hash of the document. (2) Non-repudiation — only the employee has their private key, so they cannot deny having signed it (unlike a shared symmetric key, which multiple people possess). (3) Identity binding — the CA verifies the employee's identity and signs their public key in a certificate, cryptographically binding the identity to the key. Option A fails non-repudiation (shared key). Option C provides integrity but not non-repudiation (anyone can hash). Option D fails non-repudiation (the server signs, not the employee).",
+      "explanation_wrong_common": "The most common wrong approach is Option A (shared symmetric key) — this fails non-repudiation because multiple people share the same key, so no one can prove WHO signed. Option C (hash only) is a fundamental misunderstanding: a hash provides integrity but not authentication or non-repudiation, since anyone can compute the same hash. Option D centralizes signing, breaking the direct link between the individual and the signature."
     },
     {
-      "card_id": "gc_326",
-      "topic": "Physical Security",
+      "card_id": "gc_346",
+      "topic": "Identity and Access Management",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is a mantrap, and what security purpose does it serve?",
+      "question_text": "What is the difference between authentication and authorization in the context of access control?",
       "choices": [
-        "A device that physically traps intruders until security arrives",
-        "A small room with two interlocking doors where a person must pass through the first door, which locks behind them, before the second door can open \u2014 preventing tailgating and piggybacking",
-        "A type of firewall that blocks unauthorized MAC addresses",
-        "A honeypot designed to lure physical intruders into a fake server room"
+        "Authentication determines what resources a user can access; authorization verifies the user's identity",
+        "Authentication verifies who a user is; authorization determines what that authenticated user is allowed to do",
+        "Authentication and authorization are the same process performed at different times",
+        "Authentication encrypts user credentials; authorization decrypts them for access"
       ],
-      "answer": "A small room with two interlocking doors where a person must pass through the first door, which locks behind them, before the second door can open \u2014 preventing tailgating and piggybacking",
-      "explanation_correct": "A mantrap is a physical access control consisting of a vestibule with two sets of interlocking doors. Only one door can be open at a time. The first door must close and lock before the second door unlocks. This forces each person to authenticate individually, making it nearly impossible for an unauthorized person to tailgate behind someone who has legitimate access. Often combined with badge readers and/or biometric scanners at both doors.",
-      "explanation_wrong_common": "The name 'mantrap' misleads some people into thinking it physically restrains people. It doesn't \u2014 it's a flow-control mechanism that controls the sequence of door operations to enforce one-person-at-a-time access, not a trap that holds people."
+      "answer": "Authentication verifies who a user is; authorization determines what that authenticated user is allowed to do",
+      "explanation_correct": "Authentication (the first 'A' in AAA) is the process of proving identity — typically through something you know (password), something you have (token), or something you are (biometric). Authorization (the second 'A') occurs AFTER authentication and determines what actions or resources the verified identity can access, usually enforced through access control lists (ACLs), role-based access control (RBAC), or attribute-based access control (ABAC). You can be authenticated but not authorized (e.g., a valid employee trying to access an admin-only system).",
+      "explanation_wrong_common": "The most frequent mistake is reversing the definitions — thinking authentication is about permissions. Authentication answers 'who are you?'; authorization answers 'what can you do?'. They are sequential and distinct: authentication must succeed before authorization is even meaningful."
     },
     {
-      "card_id": "gc_327",
-      "topic": "Physical Security",
+      "card_id": "gc_347",
+      "topic": "Identity and Access Management",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "Which type of fire suppression system is BEST suited for a data center or server room containing sensitive electronic equipment?",
+      "question_text": "What is multi-factor authentication (MFA), and why is it more secure than single-factor authentication?",
       "choices": [
-        "Water sprinkler systems, because they are the most effective at extinguishing all fire types",
-        "Clean agent gas suppression systems (such as FM-200 or inert gas), because they extinguish fires without damaging electronic equipment or leaving residue",
-        "Dry chemical powder systems, because they are the cheapest option",
-        "Foam-based systems, because they provide a blanket over the fire"
+        "MFA requires entering the same password twice to confirm accuracy",
+        "MFA requires evidence from two or more different authentication factors (something you know, something you have, something you are), so compromising one factor is insufficient to gain access",
+        "MFA uses multiple firewalls to protect the authentication server",
+        "MFA encrypts the password multiple times using different algorithms"
       ],
-      "answer": "Clean agent gas suppression systems (such as FM-200 or inert gas), because they extinguish fires without damaging electronic equipment or leaving residue",
-      "explanation_correct": "Water and dry chemicals can destroy servers, short-circuit electronics, and leave corrosive residue. Clean agent systems (FM-200, Novec 1230, inert gases like Inergen or Nitrogen) displace oxygen or absorb heat to suppress fire chemically/physically without leaving any residue or liquid. This is critical in data centers where the equipment is often more valuable than the fire risk itself. Systems are typically paired with smoke detection (VESDA) for early warning.",
-      "explanation_wrong_common": "People often default to 'water sprinklers' as the universal fire suppression answer. In a server room, water causes catastrophic damage to electronics. Class C fires (electrical) specifically require non-conductive suppression agents, not water."
+      "answer": "MFA requires evidence from two or more different authentication factors (something you know, something you have, something you are), so compromising one factor is insufficient to gain access",
+      "explanation_correct": "MFA combines multiple independent authentication factors from different categories: (1) Something you know — password, PIN. (2) Something you have — smartphone (TOTP app, SMS), hardware token, smart card. (3) Something you are — fingerprint, face scan, iris. The key security benefit is independence: an attacker who steals your password (something you know) still cannot authenticate without also possessing your phone or token (something you have). This significantly reduces the risk of credential compromise. Note: using a password + a security question is NOT true MFA — both are 'something you know'.",
+      "explanation_wrong_common": "A common error is thinking MFA means entering a password twice or using two passwords. Two things from the same factor category (e.g., password + PIN) is NOT MFA — it's multi-step single-factor. The factors must come from different categories. Another misconception: SMS-based codes are 'something you have' — technically they rely on possession of the phone number, but SMS is vulnerable to SIM-swapping and interception, making authenticator apps or hardware tokens more secure."
     },
     {
-      "card_id": "gc_328",
-      "topic": "Physical Security",
+      "card_id": "gc_348",
+      "topic": "Identity and Access Management",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A company wants to implement defense-in-depth for physical security at its facility entrance. They already have a perimeter fence with lighting. What should they add NEXT to build layers, following the principle of defense-in-depth?",
+      "question_text": "A company with 500 employees wants to simplify access management. Currently, each application has its own username/password, and IT receives dozens of password reset requests daily. The security team wants users to authenticate once and access all approved applications without re-entering credentials. Which solution should they implement?",
       "choices": [
-        "Nothing \u2014 a fence and lighting are sufficient for any facility",
-        "Add a security guard or receptionist at the entrance, badge readers on doors, and CCTV cameras covering entry points",
-        "Install only antivirus software on all computers inside the building",
-        "Replace the fence with a taller fence and remove all windows"
+        "Implement a VPN concentrator with site-to-site IPsec tunnels to all application servers",
+        "Implement Single Sign-On (SSO) using a federated identity protocol like SAML or OIDC, with a centralized identity provider (IdP)",
+        "Implement a password manager that auto-fills credentials for each application",
+        "Implement network access control (NAC) with 802.1X authentication on all switches"
       ],
-      "answer": "Add a security guard or receptionist at the entrance, badge readers on doors, and CCTV cameras covering entry points",
-      "explanation_correct": "Defense-in-depth means layering multiple independent controls so that if one fails, others still provide protection. Physical layers typically progress from: perimeter (fence, lighting, signage) \u2192 exterior (guards, CCTV, motion sensors) \u2192 access points (badge readers, biometrics, mantraps) \u2192 interior (locked server rooms, cable locks). Adding guards, badge readers, and CCTV builds the next layers beyond the existing fence and lighting.",
-      "explanation_wrong_common": "A common misconception is that a single strong control (like a tall fence) is enough. Defense-in-depth is about redundancy and independence \u2014 a fence can be climbed, but a guard and CCTV provide independent detection, and a badge reader provides independent access control."
+      "answer": "Implement Single Sign-On (SSO) using a federated identity protocol like SAML or OIDC, with a centralized identity provider (IdP)",
+      "explanation_correct": "SSO with a federated identity protocol (SAML, OIDC, OAuth 2.0) allows users to authenticate once with a central Identity Provider (e.g., Okta, Azure AD/Entra ID) and then access multiple service providers (applications) without re-authenticating. The IdP asserts the user's identity to each application via signed tokens or assertions. This reduces password fatigue, lowers help desk reset calls, and improves security by centralizing credential management and enabling stronger authentication (MFA) at a single point. SAML is commonly used for enterprise web apps; OIDC/OAuth 2.0 for modern cloud and mobile apps.",
+      "explanation_wrong_common": "A password manager (Option C) reduces friction but is NOT SSO — the user still has separate credentials per app, just auto-filled. It doesn't centralize authentication or enable federated trust. A VPN (Option A) encrypts network transport but doesn't address application-level authentication. NAC (Option D) controls network admission, not application access."
     },
     {
-      "card_id": "gc_329",
-      "topic": "Physical Security",
+      "card_id": "gc_349",
+      "topic": "Identity and Access Management",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "An employee holds the secured door open for someone they don't recognize who is carrying a large box, assuming they work in the building. What security control failure has occurred, and what is the best mitigation?",
+      "question_text": "An organization's access control policy states that users should only have the minimum permissions needed to perform their job functions. When an employee changes roles, their old permissions must be removed. Which access control principle and process does this describe?",
       "choices": [
-        "This is a phishing attack; mitigate with email filtering",
-        "This is tailgating; mitigate with mantraps, security awareness training, and badge-enforced entry that requires individual authentication",
-        "This is a DDoS attack; mitigate with rate limiting",
-        "This is a social engineering email; mitigate with SPF records"
+        "Defense in depth; the process is vulnerability scanning",
+        "Least privilege; the process is recertification or access review",
+        "Separation of duties; the process is job rotation",
+        "Fail secure; the process is incident response"
       ],
-      "answer": "This is tailgating; mitigate with mantraps, security awareness training, and badge-enforced entry that requires individual authentication",
-      "explanation_correct": "Tailgating (also called piggybacking) is a physical social engineering attack where an unauthorized person follows closely behind an authorized person through a secured door, exploiting courtesy or distraction. Mitigations include: mantraps (physically prevent two people from passing at once), security awareness training (teach employees to not hold doors and to challenge strangers), and badge-enforced entry with anti-passback (each person must badge in individually). The human element is the weakest link here.",
-      "explanation_wrong_common": "People sometimes confuse physical tailgating with digital attacks. Tailgating is a physical security issue, not phishing or DDoS. The box is a classic prop to elicit sympathy and discourage the door-holder from asking questions."
+      "answer": "Least privilege; the process is recertification or access review",
+      "explanation_correct": "The principle of least privilege (PoLP) states that users, programs, and processes should only have the minimum access rights necessary to accomplish their tasks. When roles change, old permissions should be removed promptly. Periodic access recertification (also called access review or entitlement review) is the process of regularly reviewing and validating that each user's current permissions are still appropriate for their role. This prevents privilege creep — the gradual accumulation of access rights over time as users change roles without having old permissions revoked.",
+      "explanation_wrong_common": "Separation of duties (Option C) is about dividing critical tasks among multiple people to prevent fraud — it's a different principle from least privilege. Defense in depth (Option A) is about layered security controls. Fail secure (Option D) means systems default to a safe state on failure. The key concept here is minimizing permissions (least privilege) and regularly reviewing them (recertification)."
     },
     {
-      "card_id": "gc_330",
-      "topic": "Physical Security",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "A data center experiences frequent temperature spikes that threaten to overheat servers. Which environmental monitoring control should be implemented to prevent hardware damage and downtime?",
+      "card_id": "gc_350",
+      "topic": "Identity and Access Management",
+      "difficulty": "hard",
+      "question_type": "case_study",
+      "question_text": "A healthcare organization must comply with HIPAA. They have 200 doctors, 300 nurses, and 50 administrative staff. Access to patient records must be: (1) role-based — doctors can read/write all records, nurses can read all and write only assigned patients, admins can access billing only. (2) Time-limited — access must expire after each shift. (3) Auditable — every access must be logged with user, patient, and timestamp. Which access control model and supplementary controls BEST satisfy these requirements?",
       "choices": [
-        "Install a web application firewall to block heat-generating traffic",
-        "Deploy HVAC monitoring with temperature and humidity sensors connected to an alerting system and redundant cooling",
-        "Increase the number of security cameras to detect overheating visually",
-        "Move all servers to the cloud to eliminate physical temperature concerns"
+        "Implement discretionary access control (DAC) where each doctor manually sets permissions on patient records they create, with manual log review weekly",
+        "Implement role-based access control (RBAC) with time-based access restrictions and a centralized audit logging system (e.g., SIEM) that captures all access events in real time",
+        "Implement mandatory access control (MAC) with security labels on patient records and user clearances, reviewed annually",
+        "Implement attribute-based access control (ABAC) with no logging, relying on the complexity of rules to deter misuse"
       ],
-      "answer": "Deploy HVAC monitoring with temperature and humidity sensors connected to an alerting system and redundant cooling",
-      "explanation_correct": "Environmental monitoring is a core physical security control for data centers. Temperature and humidity sensors detect conditions outside acceptable ranges (typically 18-27\u00b0C / 64-80\u00b0F and 40-60% humidity per ASHRAE guidelines). When thresholds are breached, the system alerts staff and can trigger automated responses. Redundant cooling (N+1 or 2N HVAC) ensures that if one unit fails, others maintain safe temperatures. Without this, servers can thermal-throttle, shut down, or sustain permanent hardware damage.",
-      "explanation_wrong_common": "Moving to the cloud doesn't eliminate temperature concerns \u2014 cloud providers have their own data centers with environmental controls. Cameras can't detect internal temperature. A WAF is a network security tool with no relation to physical environment."
+      "answer": "Implement role-based access control (RBAC) with time-based access restrictions and a centralized audit logging system (e.g., SIEM) that captures all access events in real time",
+      "explanation_correct": "RBAC maps naturally to the role structure (doctor, nurse, admin) and scales to 550 users efficiently — permissions are assigned to roles, not individuals. Time-based access restrictions (e.g., session timeouts, time-of-day rules) ensure access expires after each shift, satisfying requirement (2). A SIEM or centralized audit log captures every access event with user identity, patient ID, and timestamp in real time, satisfying requirement (3) and enabling HIPAA compliance reporting. RBAC also simplifies compliance audits because the permission model is declarative and reviewable.",
+      "explanation_wrong_common": "DAC (Option A) is impractical at scale and insecure — relying on individual doctors to set permissions leads to inconsistency and errors, and manual weekly log review is insufficient for HIPAA's real-time audit expectations. MAC (Option C) with security labels and clearances is designed for military/government environments with classification levels (e.g., Secret, Top Secret), not healthcare role-based access — it doesn't map well to the doctor/nurse/admin distinction and annual reviews don't meet shift-based time limits. ABAC (Option D) could technically work for the rules but the lack of logging violates requirement (3) entirely."
     },
     {
-      "card_id": "gc_331",
-      "topic": "Wireless and Email Security",
+      "card_id": "gc_351",
+      "topic": "Vulnerability Management and Assessment",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is an evil twin attack in the context of wireless security?",
+      "question_text": "What is a vulnerability scan, and how does it differ from a penetration test?",
       "choices": [
-        "An attacker physically duplicates a company's router hardware",
-        "An attacker sets up a rogue wireless access point with the same SSID as a legitimate network to trick users into connecting, allowing traffic interception",
-        "A malware strain that clones itself across network shares",
-        "A type of VPN vulnerability where two tunnels conflict"
+        "A vulnerability scan actively exploits vulnerabilities to determine impact; a penetration test only identifies them",
+        "A vulnerability scan automatically identifies known vulnerabilities by comparing systems against a database of signatures/checks; a penetration test involves a human actively attempting to exploit vulnerabilities and chain them together to assess real-world impact",
+        "A vulnerability scan and a penetration test are identical processes with different names",
+        "A vulnerability scan is performed by attackers; a penetration test is performed by defenders"
       ],
-      "answer": "An attacker sets up a rogue wireless access point with the same SSID as a legitimate network to trick users into connecting, allowing traffic interception",
-      "explanation_correct": "An evil twin is a rogue AP that broadcasts the same SSID (and sometimes a stronger signal) as a legitimate network. Devices that auto-connect to known SSIDs may associate with the rogue AP instead. The attacker then acts as a man-in-the-middle, intercepting all traffic, capturing credentials, or redirecting users to phishing pages. Mitigations include 802.1X/EAP-TLS (certificate-based authentication so clients verify the AP), WIDS/WIPS to detect rogue APs, and educating users to avoid open public Wi-Fi.",
-      "explanation_wrong_common": "Some think an evil twin involves physical hardware cloning or malware. It's purely a wireless deception \u2014 the attacker creates a software/hardware AP that mimics the legitimate one's identity (SSID, sometimes BSSID) to trick client devices into connecting to it instead of the real network."
+      "answer": "A vulnerability scan automatically identifies known vulnerabilities by comparing systems against a database of signatures/checks; a penetration test involves a human actively attempting to exploit vulnerabilities and chain them together to assess real-world impact",
+      "explanation_correct": "A vulnerability scan is an automated process that checks systems against a vulnerability database (e.g., Nessus, OpenVAS, Qualys) to identify known weaknesses — missing patches, misconfigurations, weak ciphers. It is broad, fast, and non-intrusive. A penetration test (pentest) is a manual, goal-oriented exercise where a security professional actively exploits vulnerabilities, attempts privilege escalation, lateral movement, and data exfiltration to simulate a real attack and determine actual business impact. Scanning finds vulnerabilities; pentesting proves they can be exploited and measures the consequences.",
+      "explanation_wrong_common": "The most common mistake is reversing the definitions — thinking a vulnerability scan exploits and a pentest only identifies. It's the opposite: scanning is passive identification, pentesting is active exploitation. Another error: thinking they're the same. They are complementary but distinct: organizations typically scan frequently (weekly/monthly) and pentest less frequently (annually), as pentesting is more expensive and carries risk of disruption."
     },
     {
-      "card_id": "gc_332",
-      "topic": "Wireless and Email Security",
+      "card_id": "gc_352",
+      "topic": "Vulnerability Management and Assessment",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What security improvement does WPA3 introduce over WPA2, particularly for personal (PSK) mode?",
+      "question_text": "What does the Common Vulnerability Scoring System (CVSS) measure, and what does a CVSS score of 9.8 indicate?",
       "choices": [
-        "WPA3 uses AES-256 instead of AES-128 for all encryption",
-        "WPA3 replaces the pre-shared key with Simultaneous Authentication of Equals (SAE), which protects against offline dictionary attacks even with weak passwords",
-        "WPA3 removes the need for any password at all",
-        "WPA3 adds built-in VPN functionality for all connections"
+        "CVSS measures the financial cost of a vulnerability; 9.8 means approximately $9,800 in potential damages",
+        "CVSS provides a standardized numerical severity score for vulnerabilities from 0.0 to 10.0; 9.8 indicates a critical vulnerability that is typically remotely exploitable with no user interaction and can result in full system compromise",
+        "CVSS counts the number of affected systems; 9.8 means 980 systems are impacted",
+        "CVSS measures how long a vulnerability has been known; 9.8 means it was discovered 9.8 years ago"
       ],
-      "answer": "WPA3 replaces the pre-shared key with Simultaneous Authentication of Equals (SAE), which protects against offline dictionary attacks even with weak passwords",
-      "explanation_correct": "WPA2-Personal uses a 4-way handshake that can be captured by an attacker and subjected to offline brute-force/dictionary attacks. WPA3-Personal replaces PSK with SAE (a password-authenticated key exchange based on Dragonfly). SAE requires interaction with the AP for each guess, making offline dictionary attacks impossible \u2014 the attacker must be online and rate-limited. WPA3 also provides forward secrecy (past traffic stays secure even if the password is later compromised) and mandates PMF (Protected Management Frames).",
-      "explanation_wrong_common": "A common error is thinking WPA3 just upgrades the encryption algorithm. The major security improvement is in the authentication/key exchange mechanism (SAE vs. PSK), not the cipher. Both WPA2 and WPA3 can use AES \u2014 the difference is how the session key is derived."
+      "answer": "CVSS provides a standardized numerical severity score for vulnerabilities from 0.0 to 10.0; 9.8 indicates a critical vulnerability that is typically remotely exploitable with no user interaction and can result in full system compromise",
+      "explanation_correct": "CVSS (Common Vulnerability Scoring System) is an open framework for assigning severity scores to vulnerabilities, ranging from 0.0 (none) to 10.0 (critical). The score is computed from metrics like attack vector (network/adjacent/local/physical), attack complexity, required privileges, user interaction, scope, and impact on confidentiality/integrity/availability. A score of 9.8 falls in the 'Critical' range (9.0-10.0) and typically indicates a network-reachable vulnerability requiring no authentication or user interaction, with high impact on all three CIA elements — e.g., remote code execution flaws like Log4Shell (CVE-2021-44228, CVSS 10.0).",
+      "explanation_wrong_common": "CVSS does not measure financial cost, number of affected systems, or age. It measures severity — the technical characteristics and potential impact of the vulnerability itself. A high CVSS score means the vulnerability is severe IF exploited, but it doesn't necessarily mean it's being actively exploited in the wild (that's tracked separately via threat intelligence)."
     },
     {
-      "card_id": "gc_333",
-      "topic": "Wireless and Email Security",
+      "card_id": "gc_353",
+      "topic": "Vulnerability Management and Assessment",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A company's email domain is being spoofed \u2014 external recipients are receiving fraudulent emails that appear to come from the company's domain. Which combination of DNS records should the company implement to authenticate legitimate email and block spoofed messages?",
+      "question_text": "A vulnerability scan of a company's network identifies 500 vulnerabilities ranging from critical to low severity. The IT team has limited resources and cannot remediate all of them immediately. What is the BEST approach to prioritize remediation?",
       "choices": [
-        "Implement SPF to specify authorized sending IPs, DKIM to cryptographically sign emails, and DMARC to define handling policy and reporting for authentication failures",
-        "Implement only an MX record change to a new mail server",
-        "Implement DNSSEC to sign all DNS records",
-        "Implement a TXT record listing all employee email addresses"
+        "Remediate all low-severity findings first since they are easiest to fix, then work up to critical",
+        "Prioritize based on a combination of CVSS severity score, whether the vulnerable system is internet-facing, whether an exploit exists in the wild, and the business criticality of the affected asset",
+        "Remediate vulnerabilities alphabetically by CVE ID to ensure systematic coverage",
+        "Ignore all findings below 7.0 and only fix critical and high vulnerabilities regardless of context"
       ],
-      "answer": "Implement SPF to specify authorized sending IPs, DKIM to cryptographically sign emails, and DMARC to define handling policy and reporting for authentication failures",
-      "explanation_correct": "SPF (Sender Policy Framework) lists the IP addresses/servers authorized to send email for a domain \u2014 receiving servers check the sender's IP against this list. DKIM (DomainKeys Identified Mail) adds a cryptographic signature to each email header; receivers verify it with the public key in DNS, proving the email wasn't tampered with and originated from the domain. DMARC ties them together: it tells receivers what to do when SPF or DKIM fails (none, quarantine, or reject) and provides reporting feedback. All three work together to prevent spoofing and phishing.",
-      "explanation_wrong_common": "People often think DNSSEC solves email spoofing \u2014 it secures DNS responses but doesn't authenticate email senders. An MX record only tells where to deliver email to a domain; it doesn't validate outbound email. The three must be used together: SPF alone can break with forwarding, DKIM alone doesn't define policy, and DMARC alone has nothing to enforce without SPF/DKIM."
+      "answer": "Prioritize based on a combination of CVSS severity score, whether the vulnerable system is internet-facing, whether an exploit exists in the wild, and the business criticality of the affected asset",
+      "explanation_correct": "Effective vulnerability prioritization requires contextualizing the CVSS score with environmental and threat factors. A critical vulnerability (CVSS 9.5) on an internal test server with no sensitive data is less urgent than a high vulnerability (CVSS 7.5) on an internet-facing payment system with a known public exploit. Key prioritization factors: (1) CVSS severity, (2) Exposure — internet-facing vs. internal, (3) Exploitability — is there a public exploit or active exploitation?, (4) Asset criticality — does the system handle sensitive data or support critical business processes?, (5) Patch availability. Risk = Threat × Vulnerability × Asset Value.",
+      "explanation_wrong_common": "Fixing low-severity first (Option A) wastes resources on trivial issues while critical vulnerabilities remain exploitable. Alphabetical ordering (Option C) has no security rationale. Ignoring everything below 7.0 (Option D) is dangerous — a medium vulnerability on a critical, internet-facing system with a known exploit may be more urgent than a high vulnerability on an isolated internal server. Context matters."
     },
     {
-      "card_id": "gc_334",
-      "topic": "Wireless and Email Security",
+      "card_id": "gc_354",
+      "topic": "Vulnerability Management and Assessment",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "An attacker sends a flood of deauthentication frames to wireless clients connected to a company's legitimate AP, forcing them to disconnect. The attacker then broadcasts a stronger signal with an evil twin AP. What wireless security control would BEST detect and mitigate this?",
+      "question_text": "A security analyst runs a credentialed vulnerability scan versus a non-credentialed scan on the same server. The credentialed scan finds 45 vulnerabilities while the non-credentialed scan finds only 12. What explains this difference, and which result should be trusted?",
       "choices": [
-        "Enable WPS (Wi-Fi Protected Setup) for faster reconnection",
-        "Deploy a Wireless Intrusion Prevention System (WIPS) that detects rogue APs and deauthentication floods, and enforces Protected Management Frames (PMF)",
-        "Switch to a wired-only network and disable all Wi-Fi",
-        "Change the SSID to something difficult to guess"
+        "The credentialed scan is producing false positives; the non-credentialed scan is more accurate because it simulates an external attacker's view",
+        "The credentialed scan authenticates to the system and can inspect installed software versions, registry settings, local configurations, and patch levels — revealing vulnerabilities invisible to an unauthenticated external scan; both results are valid for different purposes",
+        "The non-credentialed scan is broken and needs to be reconfigured; credentialed scans are always correct",
+        "The difference is due to network latency; both scans found the same vulnerabilities but some were missed due to timeouts"
       ],
-      "answer": "Deploy a Wireless Intrusion Prevention System (WIPS) that detects rogue APs and deauthentication floods, and enforces Protected Management Frames (PMF)",
-      "explanation_correct": "A WIPS continuously monitors the wireless spectrum for rogue APs, unauthorized devices, and attack signatures including deauthentication floods. It can triangulate the rogue AP's location and suppress it (e.g., sending countermeasures). PMF (802.11w), mandatory in WPA3 and optional in WPA2, cryptographically protects management frames including deauth frames, preventing attackers from forging them. Together, WIPS provides detection/response and PMF prevents the deauth attack at the protocol level.",
-      "explanation_wrong_common": "Changing the SSID is security through obscurity and doesn't prevent deauth attacks or evil twins \u2014 the attacker can still sniff the SSID from beacon frames. WPS is actually a vulnerability (WPS PIN can be brute-forced). Going wired-only is impractical and doesn't address the detection need."
+      "answer": "The credentialed scan authenticates to the system and can inspect installed software versions, registry settings, local configurations, and patch levels — revealing vulnerabilities invisible to an unauthenticated external scan; both results are valid for different purposes",
+      "explanation_correct": "A credentialed scan logs into the target system using provided credentials (SSH, SMB, etc.) and can read local registry keys, installed package versions, configuration files, and patch history — giving a comprehensive internal view. A non-credentialed scan only sees what's visible from the network: open ports, banner versions, and externally observable behavior. The non-credentialed scan simulates an external attacker's reconnaissance; the credentialed scan provides the full inventory for comprehensive remediation. Both are valuable: the non-credentialed scan shows your external attack surface, while the credentialed scan reveals the true vulnerability state. Trust the credentialed scan for completeness but use both for defense-in-depth planning.",
+      "explanation_wrong_common": "The credentialed scan is NOT producing false positives — it simply has more visibility. Dismissing its findings leaves vulnerabilities unaddressed. Conversely, the non-credentialed scan is NOT broken — it's working as designed with limited visibility. Both serve different threat models and should be used together. Relying on only one gives an incomplete picture."
     },
     {
-      "card_id": "gc_335",
-      "topic": "Wireless and Email Security",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "An organization's employees frequently connect to public Wi-Fi at airports and cafes to check work email. What is the BEST security measure to protect their traffic from interception on untrusted networks?",
+      "card_id": "gc_355",
+      "topic": "Vulnerability Management and Assessment",
+      "difficulty": "hard",
+      "question_type": "case_study",
+      "question_text": "An organization's vulnerability management program has been running for a year. Metrics show: 80% of critical vulnerabilities are remediated within 30 days (SLA is 15 days), recurring vulnerabilities appear on the same servers every scan, and the security team manually creates remediation tickets for each finding. The CISO wants to improve the program. Which set of changes would be MOST effective?",
       "choices": [
-        "Tell employees to only visit HTTPS websites",
-        "Require employees to connect through a corporate VPN that encrypts all traffic from the device to the company network",
-        "Disable Wi-Fi on all company laptops",
-        "Use MAC address filtering on public networks"
+        "Switch to real-time continuous scanning only, eliminate monthly scans, and hire more staff to manually create tickets faster",
+        "Integrate the vulnerability scanner with the ticketing system for automated ticket creation, implement configuration management/infrastructure-as-code to prevent recurring misconfigurations, and tighten SLA enforcement with executive reporting on compliance",
+        "Stop scanning temporarily to clear the backlog, then resume with a less frequent cadence to reduce alert fatigue",
+        "Replace the current scanner with a different vendor's product, as the current scanner is clearly producing false positives"
       ],
-      "answer": "Require employees to connect through a corporate VPN that encrypts all traffic from the device to the company network",
-      "explanation_correct": "A VPN creates an encrypted tunnel from the employee's device to the corporate VPN concentrator, protecting all traffic (not just web) from interception on the untrusted public Wi-Fi. Even if an attacker is monitoring the network or running an evil twin, they only see encrypted VPN traffic. HTTPS-only provides partial protection (web traffic) but doesn't cover other protocols (DNS, email clients, FTP) and is vulnerable to SSL stripping if not enforced with HSTS. The VPN is the comprehensive solution.",
-      "explanation_wrong_common": "HTTPS-only is a partial measure \u2014 it encrypts web traffic but DNS queries can still leak (unless DoH/DoT is used), and non-web apps are exposed. MAC filtering is useless on public networks you don't control. Disabling Wi-Fi entirely defeats the purpose of remote work flexibility."
+      "answer": "Integrate the vulnerability scanner with the ticketing system for automated ticket creation, implement configuration management/infrastructure-as-code to prevent recurring misconfigurations, and tighten SLA enforcement with executive reporting on compliance",
+      "explanation_correct": "The three problems map to three solutions: (1) Slow SLA compliance (30 days vs. 15-day SLA) — tighten enforcement with executive visibility and accountability dashboards. (2) Recurring vulnerabilities — this indicates servers are being rebuilt or reconfigured without incorporating fixes, pointing to a configuration management gap. Infrastructure-as-Code (IaC) with hardened base images ensures fixes persist across rebuilds. (3) Manual ticket creation — integrating the scanner with the ticketing system (via API) automates ticket creation, assignment, and tracking, freeing the security team for analysis and remediation rather than administrative work. These changes address root causes, not symptoms.",
+      "explanation_wrong_common": "Hiring more staff (Option A) treats the symptom (manual work) rather than fixing the process — automation is more scalable. Stopping scans (Option C) increases blind spots and is reckless. Switching scanners (Option D) doesn't address the fundamental process issues — recurring vulnerabilities and slow SLAs will persist regardless of scanner vendor. The problems are operational, not technical."
     },
     {
-      "card_id": "gc_336",
-      "topic": "Secure System Design and Hardening",
+      "card_id": "gc_356",
+      "topic": "Incident Response and Monitoring",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is system hardening, and why is it important?",
+      "question_text": "What is a SIEM (Security Information and Event Management) system, and what is its primary purpose?",
       "choices": [
-        "Adding more RAM and CPU to make a system faster",
-        "The process of reducing a system's attack surface by disabling unnecessary services, removing unused software, closing open ports, and applying secure configurations",
-        "Encrypting the hard drive so data cannot be accessed without a password",
-        "Installing multiple antivirus products simultaneously for layered detection"
+        "A SIEM is a firewall that blocks malicious network traffic in real time based on signature matching",
+        "A SIEM is a centralized platform that collects, aggregates, correlates, and analyzes log data and security events from across an organization's IT infrastructure to provide real-time visibility, alerting, and compliance reporting",
+        "A SIEM is an antivirus system that scans files for malware on endpoints",
+        "A SIEM is a VPN concentrator that encrypts remote access connections"
       ],
-      "answer": "The process of reducing a system's attack surface by disabling unnecessary services, removing unused software, closing open ports, and applying secure configurations",
-      "explanation_correct": "Hardening minimizes the attack surface \u2014 every running service, open port, and installed application is a potential entry point for an attacker. Hardening includes: disabling unneeded services and protocols (e.g., Telnet, SMBv1), removing default accounts, changing default passwords, applying CIS or vendor benchmarks, enabling host-based firewalls, and configuring logging. The principle: if a feature isn't needed, remove it so it can't be exploited. A hardened system has fewer vulnerabilities available to attackers.",
-      "explanation_wrong_common": "Hardening is often confused with encryption (that's data-at-rest protection) or with adding hardware resources (that's performance). Installing multiple antivirus products can actually cause conflicts and false positives \u2014 it's not hardening, it's redundancy that can reduce security."
+      "answer": "A SIEM is a centralized platform that collects, aggregates, correlates, and analyzes log data and security events from across an organization's IT infrastructure to provide real-time visibility, alerting, and compliance reporting",
+      "explanation_correct": "A SIEM (e.g., Splunk, Microsoft Sentinel, IBM QRadar, Elastic SIEM) collects log data from diverse sources — firewalls, servers, endpoints, applications, cloud services — into a central repository. It normalizes the data, correlates events across sources to identify patterns that individual logs wouldn't reveal (e.g., multiple failed logins from one IP followed by a successful login from a different country), and generates alerts. SIEMs also support compliance reporting (e.g., PCI-DSS, HIPAA audit trails) and forensic investigation by providing searchable historical log data. Key capabilities: aggregation, normalization, correlation, alerting, dashboards, and retention.",
+      "explanation_wrong_common": "A SIEM is NOT a firewall, antivirus, or VPN — it doesn't actively block traffic or scan files. Its role is visibility and detection, not prevention. While some modern SIEMs integrate with SOAR (Security Orchestration, Automation, and Response) for automated response, the SIEM itself is fundamentally a monitoring and analysis platform. Confusing SIEM with IPS/firewall is a common error — SIEM detects and alerts, it doesn't enforce."
     },
     {
-      "card_id": "gc_337",
-      "topic": "Secure System Design and Hardening",
+      "card_id": "gc_357",
+      "topic": "Incident Response and Monitoring",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is a baseline configuration, and how is it used in security management?",
+      "question_text": "What are the standard phases of the incident response lifecycle as defined by NIST SP 800-61?",
       "choices": [
-        "A minimum password length requirement for all users",
-        "A documented, approved set of security settings and configurations for a system that serves as a standard \u2014 deviations from this baseline are flagged for review",
-        "The baseline network speed required for security tools to function",
-        "A baseline level of encryption strength mandated by law"
+        "Detect, Analyze, Contain, Eradicate — four phases total",
+        "Preparation, Detection and Analysis, Containment/Eradication/Recovery, Post-Incident Activity — four phases",
+        "Plan, Do, Check, Act — four phases from the PDCA cycle",
+        "Identify, Protect, Detect, Respond, Recover — five phases from the NIST CSF"
       ],
-      "answer": "A documented, approved set of security settings and configurations for a system that serves as a standard \u2014 deviations from this baseline are flagged for review",
-      "explanation_correct": "A baseline configuration (or security baseline) is a known-good, standardized set of security settings for an OS, application, or device \u2014 often based on benchmarks like CIS (Center for Internet Security) or STIG (Security Technical Implementation Guide). Once established, the baseline becomes the reference point: configuration management tools compare current systems against it and alert on drift (unauthorized changes). This ensures consistency across hundreds of systems, simplifies audits, and provides a rollback target after incidents.",
-      "explanation_wrong_common": "A baseline is not just a password policy \u2014 it covers the full configuration (services, registry settings, file permissions, audit policies, etc.). It's not about network speed or encryption strength alone; it's a comprehensive configuration standard that enables drift detection and compliance verification."
+      "answer": "Preparation, Detection and Analysis, Containment/Eradication/Recovery, Post-Incident Activity — four phases",
+      "explanation_correct": "NIST SP 800-61 defines four phases: (1) Preparation — establishing policies, procedures, tools, training, and contact lists before an incident occurs. (2) Detection and Analysis — identifying incidents via alerts, logs, or reports, and analyzing to confirm and scope the incident. (3) Containment, Eradication, and Recovery — isolating affected systems to prevent spread, removing the threat (malware, attacker access), and restoring systems to normal operation. (4) Post-Incident Activity (lessons learned) — documenting findings, updating procedures, and identifying improvements to prevent recurrence. Note: the NIST CSF (Identify, Protect, Detect, Respond, Recover) is a different framework — it's a risk management framework, not the IR lifecycle.",
+      "explanation_wrong_common": "The NIST CSF five functions (Option D) are a common distractor — they look similar but represent a broader cybersecurity framework, not the specific IR lifecycle from SP 800-61. The PDCA cycle (Option C) is a general management methodology. Option A is incomplete — it omits Preparation and Post-Incident Activity, which are critical phases."
     },
     {
-      "card_id": "gc_338",
-      "topic": "Secure System Design and Hardening",
+      "card_id": "gc_358",
+      "topic": "Incident Response and Monitoring",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A company wants to ensure that only trusted, unmodified operating system code runs during the boot process on its servers, preventing bootkits and rootkits from loading at startup. Which technology should they enable?",
+      "question_text": "A SIEM alert indicates that a workstation is making unusual outbound connections to a known C2 (command and control) server at irregular intervals. The security team confirms the workstation is infected with malware. Following NIST IR guidelines, what should be the FIRST action in the containment phase?",
       "choices": [
-        "Full disk encryption with BitLocker",
-        "Secure Boot with UEFI, which verifies digital signatures on bootloaders and kernel drivers before execution",
-        "A host-based intrusion detection system (HIDS)",
-        "Stronger admin passwords and account lockout policies"
+        "Immediately wipe and reimage the workstation to eradicate the malware",
+        "Isolate the workstation from the network (e.g., disable the switch port or apply network isolation) while preserving its current state for forensic analysis",
+        "Send a company-wide email warning all employees about the malware",
+        "Shut down the workstation immediately to stop the C2 communication"
       ],
-      "answer": "Secure Boot with UEFI, which verifies digital signatures on bootloaders and kernel drivers before execution",
-      "explanation_correct": "Secure Boot is a UEFI feature that checks the digital signatures of bootloaders, kernel drivers, and other boot-time components against trusted keys stored in the UEFI firmware. If a component's signature is missing, invalid, or signed by an untrusted key, UEFI refuses to execute it. This prevents bootkits and rootkits that inject themselves before the OS loads. It forms part of a chain of trust: UEFI \u2192 bootloader \u2192 kernel \u2192 drivers. Often paired with TPM (Trusted Platform Module) for measured boot and sealed encryption keys.",
-      "explanation_wrong_common": "Full disk encryption protects data at rest but doesn't verify boot integrity \u2014 an attacker could still replace the bootloader. HIDS runs after the OS boots, so it can't detect a bootkit that loads before the OS. Strong passwords protect against remote login, not boot-level malware. Secure Boot addresses the trust chain at the firmware level."
+      "answer": "Isolate the workstation from the network (e.g., disable the switch port or apply network isolation) while preserving its current state for forensic analysis",
+      "explanation_correct": "Containment's goal is to stop the spread without destroying evidence. Network isolation (disconnecting or blocking the workstation's network access) stops C2 communication and lateral movement while keeping the system powered on. This preserves volatile evidence — running processes, memory contents, network connections, registry state — that would be lost if the machine were shut down or reimaged. Forensic analysis can then identify the malware, its persistence mechanisms, and any data exfiltrated. Eradication (reimaging) comes AFTER evidence collection, not before.",
+      "explanation_wrong_common": "Shutting down (Option D) destroys volatile evidence (RAM contents, running processes) and may trigger anti-forensic behaviors in some malware. Reimaging (Option A) is eradication, not containment — it destroys all evidence. Sending an email (Option C) is communication, not containment, and may alert the attacker if they're monitoring internal communications. The key principle: contain first (isolate), investigate second (forensics), eradicate third (clean/reimage), recover fourth (restore)."
     },
     {
-      "card_id": "gc_339",
-      "topic": "Secure System Design and Hardening",
+      "card_id": "gc_359",
+      "topic": "Incident Response and Monitoring",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A web application has a login form where a user enters their username and password, which are then concatenated directly into a SQL query. An attacker enters `admin' OR '1'='1` as the username and gains access without a valid password. What vulnerability is this, and what is the BEST mitigation?",
+      "question_text": "A company's SOC team is overwhelmed by the volume of SIEM alerts — they receive over 10,000 alerts per day, and analysts spend most of their time investigating false positives. The CISO wants to reduce alert fatigue while maintaining detection coverage. Which approach would be MOST effective?",
       "choices": [
-        "This is XSS; mitigate with input sanitization on the frontend",
-        "This is SQL injection; mitigate with parameterized queries (prepared statements) that separate code from data",
-        "This is a buffer overflow; mitigate with stack canaries",
-        "This is CSRF; mitigate with anti-forgery tokens"
+        "Disable all alerting rules below severity 'High' to reduce the total alert volume",
+        "Implement SOAR (Security Orchestration, Automation, and Response) to automatically triage and enrich low-severity alerts, tune correlation rules to reduce false positives, and establish a tiered alerting model where common alerts are auto-investigated and only novel/confirmed threats are escalated to analysts",
+        "Reduce the number of log sources feeding into the SIEM to decrease alert volume",
+        "Hire more SOC analysts to handle the increased alert volume"
       ],
-      "answer": "This is SQL injection; mitigate with parameterized queries (prepared statements) that separate code from data",
-      "explanation_correct": "SQL injection occurs when user input is concatenated directly into a SQL string, allowing the attacker to alter the query's logic. `admin' OR '1'='1` closes the username string and adds a condition that's always true, bypassing authentication. The definitive mitigation is parameterized queries (prepared statements): the SQL structure is defined first with placeholders (?), and user input is passed as parameter values \u2014 the database treats them strictly as data, never as executable SQL. Input validation and ORM frameworks provide additional layers but parameterized queries are the core fix.",
-      "explanation_wrong_common": "XSS is about injecting scripts into pages viewed by other users, not manipulating backend queries. Frontend sanitization alone is insufficient \u2014 attackers bypass the frontend. Buffer overflows are memory corruption issues, not query manipulation. CSRF exploits the user's session, not input handling."
+      "answer": "Implement SOAR (Security Orchestration, Automation, and Response) to automatically triage and enrich low-severity alerts, tune correlation rules to reduce false positives, and establish a tiered alerting model where common alerts are auto-investigated and only novel/confirmed threats are escalated to analysts",
+      "explanation_correct": "SOAR platforms integrate with the SIEM and other security tools to automate repetitive tasks: enriching alerts with threat intelligence (is the IP known-malicious? is the hash in a malware database?), executing playbooks for common scenarios, and auto-closing false positives. This reduces the alert volume that reaches human analysts. Tuning correlation rules (adding filters, adjusting thresholds, excluding known-good behaviors) reduces false positives at the source. A tiered model ensures analysts focus on novel/complex threats while automation handles routine cases. Together, these approaches reduce alert fatigue without sacrificing detection coverage.",
+      "explanation_wrong_common": "Disabling low-severity rules (Option A) is dangerous — many breaches start with low-severity indicators that escalate. Reducing log sources (Option C) creates blind spots. Hiring more analysts (Option D) doesn't scale — the problem is alert quality, not quantity. The real solution is improving signal-to-noise ratio through automation (SOAR) and rule tuning, not simply reducing input or adding headcount."
     },
     {
-      "card_id": "gc_340",
-      "topic": "Secure System Design and Hardening",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "An organization needs to protect data at rest on employee laptops in case a laptop is lost or stolen. They also want to ensure that if the laptop is tampered with, the encryption keys are invalidated. Which combination should they deploy?",
+      "card_id": "gc_360",
+      "topic": "Incident Response and Monitoring",
+      "difficulty": "hard",
+      "question_type": "case_study",
+      "question_text": "An organization discovers a ransomware attack affecting 30% of its file servers. The ransomware has encrypted files and left a ransom note. The incident response team must decide on the recovery strategy. The organization has immutable offline backups that are 24 hours old, and the ransom demand is $500,000. Business operations are at a standstill. Which response strategy aligns with NIST IR guidelines and is MOST likely to result in safe, sustainable recovery?",
       "choices": [
-        "Full disk encryption with software like BitLocker, combined with a TPM (Trusted Platform Module) to bind encryption keys to the hardware",
-        "Strong login passwords and screen lock after 5 minutes",
-        "A GPS tracking chip in each laptop",
-        "Daily backups to a USB drive kept in the laptop bag"
+        "Pay the ransom immediately to minimize business downtime, then resume operations without further investigation",
+        "Follow the full IR lifecycle: isolate affected systems to prevent spread, preserve evidence, identify the ransomware variant and entry vector, eradicate the threat (remove malware/persistence), restore from immutable offline backups, verify integrity of restored data, and conduct a post-incident review to prevent recurrence — do not pay the ransom",
+        "Shut down all systems immediately, format all drives, reinstall everything from scratch, and skip the investigation to save time",
+        "Negotiate with the attackers to reduce the ransom amount, pay the reduced amount, and rely on the decryption key provided by the attackers"
       ],
-      "answer": "Full disk encryption with software like BitLocker, combined with a TPM (Trusted Platform Module) to bind encryption keys to the hardware",
-      "explanation_correct": "Full disk encryption (FDE) with BitLocker/FileVault/LUKS encrypts all data on the drive so it's unreadable without the key. When combined with a TPM, the encryption key is sealed to specific hardware measurements (boot state, firmware). If an attacker removes the drive and puts it in another machine, or tampers with the boot process, the TPM refuses to release the key. This provides hardware-rooted protection: the data is encrypted AND the key is tied to the trusted boot state of the original device. A PIN or USB key at boot adds a second factor.",
-      "explanation_wrong_common": "Strong passwords and screen locks can be bypassed by booting from a USB or removing the drive \u2014 they protect access to the running OS, not the data on the disk. GPS tracking helps recovery but doesn't protect data. Backups in the laptop bag are worse than useless \u2014 they travel with the laptop and are also lost/stolen."
+      "answer": "Follow the full IR lifecycle: isolate affected systems to prevent spread, preserve evidence, identify the ransomware variant and entry vector, eradicate the threat (remove malware/persistence), restore from immutable offline backups, verify integrity of restored data, and conduct a post-incident review to prevent recurrence — do not pay the ransom",
+      "explanation_correct": "The NIST-aligned approach: (1) Containment — isolate affected servers to stop encryption from spreading to the remaining 70%. (2) Detection/Analysis — identify the ransomware variant (this determines if free decryptors exist), trace the entry vector (phishing? RDP? exploited vulnerability?) to close it. (3) Eradication — remove malware, persistence mechanisms, and attacker backdoors before restoring, or the attacker can re-encrypt. (4) Recovery — restore from immutable offline backups (24 hours old is acceptable), verify data integrity, and monitor for re-infection. (5) Post-incident — document lessons learned and fix the entry vector. Paying the ransom (Options A and D) is discouraged by NIST, CISA, and FBI because: payment doesn't guarantee decryption, funds further criminal activity, and doesn't prevent re-attack if the entry vector remains open.",
+      "explanation_wrong_common": "Paying the ransom (Options A and D) is the most common wrong answer under business pressure. Key reasons to avoid: (1) No guarantee — attackers may not provide a working key or may demand more. (2) Re-infection — if the entry vector and persistence aren't removed, attackers return (double extortion). (3) Legal/ethical — paying may violate sanctions if the threat actor is a sanctioned entity. (4) Moral hazard — paying marks the organization as a willing payer, attracting future attacks. Option C (format and reinstall) destroys all forensic evidence, making it impossible to determine the entry vector and prevent recurrence."
     }
   ],
   "scheduling_updates": [
     {
-      "card_id": "gc_321",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_341",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_322",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_342",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_323",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_343",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_324",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_344",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_325",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_345",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_326",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_346",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_327",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_347",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_328",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_348",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_329",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_349",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_330",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_350",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_331",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_351",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_332",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_352",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_333",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_353",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_334",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_354",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_335",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_355",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_336",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_356",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_337",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_357",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_338",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_358",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_339",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_359",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     },
     {
-      "card_id": "gc_340",
-      "next_due_at": "2026-12-04T00:00:00+08:00"
+      "card_id": "gc_360",
+      "next_due_at": "2026-12-05T00:00:00+08:00"
     }
   ]
 }
