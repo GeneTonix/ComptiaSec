@@ -1,406 +1,406 @@
 {
   "cards": [
     {
-      "card_id": "gc_381",
-      "topic": "Security Program Management and Oversight",
+      "card_id": "gc_401",
+      "topic": "Security Controls",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "Which document defines the overarching security goals and the acceptable use of an organization's information assets, approved by senior leadership?",
+      "question_text": "Which type of security control is a firewall rule that blocks port 3389 from the internet?",
       "choices": [
-        "A security policy",
-        "A standard operating procedure (SOP)",
-        "A baseline configuration",
-        "A risk register"
+        "Technical control",
+        "Managerial control",
+        "Operational control",
+        "Physical control"
       ],
-      "answer": "A security policy",
-      "explanation_correct": "A security policy is a high-level, mandatory document endorsed by senior management that establishes the organization's security objectives, scope, and acceptable-use expectations. It is intentionally brief and principle-based; standards, baselines, and procedures derive from it.",
-      "explanation_wrong": "SOPs and baselines are lower-tier documents that implement the policy's intent but do not define overarching goals. A risk register tracks identified risks, not acceptable use or strategic objectives."
+      "answer": "Technical control",
+      "explanation_correct": "A firewall rule is a technical (logical) control \u2014 it is implemented through hardware or software to enforce security. Technical controls operate at the system or network layer, unlike managerial controls (policies), operational controls (procedures/people), or physical controls (locks, fences).",
+      "explanation_wrong": "Managerial controls are policies and risk assessments. Operational controls involve people and day-to-day procedures (e.g., awareness training). Physical controls are tangible barriers like locks and guards. A firewall rule is software-based enforcement, making it technical."
     },
     {
-      "card_id": "gc_382",
-      "topic": "Security Program Management and Oversight",
+      "card_id": "gc_402",
+      "topic": "Security Controls",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "In the NIST cybersecurity framework documentation hierarchy, what is the correct ordering from highest (most general) to lowest (most specific)?",
+      "question_text": "A security awareness training program for all employees is an example of which control type?",
       "choices": [
-        "Policy > Standard > Baseline > Procedure",
-        "Procedure > Baseline > Standard > Policy",
-        "Baseline > Policy > Procedure > Standard",
-        "Standard > Policy > Procedure > Baseline"
+        "Operational control",
+        "Technical control",
+        "Physical control",
+        "Managerial control"
       ],
-      "answer": "Policy > Standard > Baseline > Procedure",
-      "explanation_correct": "Policy sets strategic intent (mandatory, high-level). A standard specifies mandatory technical or procedural requirements to meet the policy. A baseline defines a minimum security configuration. A procedure gives step-by-step instructions to perform a task consistently.",
-      "explanation_wrong": "Reversing the order confuses direction of authority. Procedures and baselines are derived FROM standards, which are derived FROM policy — they never sit above policy in the hierarchy."
+      "answer": "Operational control",
+      "explanation_correct": "Security awareness training is an operational control because it involves people and day-to-day processes. Operational controls are implemented by individuals rather than through technology (technical), policies (managerial), or physical barriers.",
+      "explanation_wrong": "Technical controls use hardware/software (firewalls, encryption). Managerial controls are strategic policies and plans. Physical controls are tangible barriers. Training relies on human behavior and procedures, placing it squarely in the operational category."
     },
     {
-      "card_id": "gc_383",
-      "topic": "Security Program Management and Oversight",
+      "card_id": "gc_403",
+      "topic": "Security Controls",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A CISO publishes a new policy but skips obtaining executive sign-off, instead emailing it to all staff and asking for voluntary compliance. Staff largely ignore it. What is the root governance failure?",
+      "question_text": "An organization installs biometric door locks, writes an access policy, and deploys a SIEM to monitor logs. Which correctly maps these to control types?",
       "choices": [
-        "The policy lacks management endorsement and enforcement authority, making it advisory rather than mandatory",
-        "The policy was distributed by email instead of via an intranet portal",
-        "The CISO did not first write a technical baseline",
-        "Staff were not given a procedure document alongside the policy"
+        "Biometric = physical, Policy = managerial, SIEM = technical",
+        "Biometric = technical, Policy = operational, SIEM = managerial",
+        "Biometric = operational, Policy = technical, SIEM = physical",
+        "Biometric = managerial, Policy = physical, SIEM = operational"
       ],
-      "answer": "The policy lacks management endorsement and enforcement authority, making it advisory rather than mandatory",
-      "explanation_correct": "A security policy only carries authority when endorsed by senior management (tone at the top). Without executive buy-in and an enforcement mechanism, staff treat it as a suggestion. Distribution channel and supporting documents matter far less than leadership sponsorship.",
-      "explanation_wrong": "Email vs intranet is a delivery detail, not the root cause. A baseline/procedure refines a policy but cannot grant it authority — only management endorsement does that."
+      "answer": "Biometric = physical, Policy = managerial, SIEM = technical",
+      "explanation_correct": "Biometric door locks are physical controls (tangible access barriers). The access policy is a managerial control (strategic governance document). A SIEM is a technical control (software-based monitoring and analysis tool).",
+      "explanation_wrong": "Biometrics can have technical components but as a door lock they are primarily physical. Policies are always managerial, not operational. SIEMs are software tools, making them technical, not managerial or operational."
     },
     {
-      "card_id": "gc_384",
-      "topic": "Security Program Management and Oversight",
+      "card_id": "gc_404",
+      "topic": "Security Controls",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "Which metric BEST measures whether a security awareness program is actually changing user behavior rather than just completion rates?",
+      "question_text": "A company classifies controls as preventive, detective, or corrective. A log review process discovers unauthorized access after it happens. Which control function does this represent?",
       "choices": [
-        "Reduction in simulated-phishing click rates over time",
-        "Number of employees who completed the annual training module",
-        "Total hours of security training delivered per quarter",
-        "The size of the awareness training budget"
+        "Detective control",
+        "Preventive control",
+        "Corrective control",
+        "Compensating control"
       ],
-      "answer": "Reduction in simulated-phishing click rates over time",
-      "explanation_correct": "Completion counts and training hours measure participation, not behavior change. A downward trend in simulated-phishing click rates (ideally paired with rising reporting rates) directly demonstrates that users are applying what they learned — an outcome metric, not an activity metric.",
-      "explanation_wrong": "Completion/hours/budget are activity metrics that look productive but do not prove behavior shifted. A program can show 100% completion yet still suffer high real click rates."
+      "answer": "Detective control",
+      "explanation_correct": "Log review that identifies unauthorized access after the fact is a detective control \u2014 it detects incidents that have already occurred. Preventive controls stop incidents before they happen; corrective controls restore systems after an incident; compensating controls provide alternative protection when primary controls aren't feasible.",
+      "explanation_wrong": "Preventive controls block incidents proactively (e.g., firewalls). Corrective controls fix damage post-incident (e.g., restoring from backup). Compensating controls are alternatives when primary controls can't be applied. Log review identifies after-the-fact, so it's detective."
     },
     {
-      "card_id": "gc_385",
-      "topic": "Security Program Management and Oversight",
+      "card_id": "gc_405",
+      "topic": "Security Controls",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "An organization's security policy has not been reviewed in four years. A recent audit found that cloud usage, a remote workforce, and a new payment-card system are all unaddressed by current policy. The board asks the CISO for the most effective response. Which approach is MOST appropriate?",
+      "question_text": "A hospital cannot install antivirus on legacy medical devices running Windows XP. Instead, they isolate these devices on a dedicated VLAN with strict firewall rules and monitor all traffic with an IDS. What control strategy is being applied, and what is the VLAN/firewall's control classification?",
       "choices": [
-        "Establish a scheduled policy review cycle (e.g., annual or on significant change), update the policy to cover cloud, remote work, and PCI scope, and obtain board re-approval to restore currency and authority",
-        "Immediately retire the old policy and operate without one until a perfect replacement is drafted",
-        "Convert the policy into a technical baseline so engineers can enforce it directly",
-        "Leave the policy unchanged and instead add compensating firewall rules for the new systems"
+        "Compensating control strategy; VLAN/firewall = technical preventive, IDS = technical detective",
+        "Corrective control strategy; VLAN/firewall = operational preventive, IDS = managerial detective",
+        "Preventive control strategy; VLAN/firewall = physical preventive, IDS = technical corrective",
+        "Deterrent control strategy; VLAN/firewall = technical corrective, IDS = operational preventive"
       ],
-      "answer": "Establish a scheduled policy review cycle (e.g., annual or on significant change), update the policy to cover cloud, remote work, and PCI scope, and obtain board re-approval to restore currency and authority",
-      "explanation_correct": "Policies must stay aligned with the business environment. The correct fix is a governed review cadence plus a content update covering the new risk surfaces, then re-endorsement so the policy remains both current and authoritative. Operating without policy or downgrading to a baseline removes strategic governance.",
-      "explanation_wrong": "Operating without a policy creates a governance vacuum. A baseline is operational, not strategic. Compensating technical controls do not replace the policy's scope and authority — they sit beneath it."
+      "answer": "Compensating control strategy; VLAN/firewall = technical preventive, IDS = technical detective",
+      "explanation_correct": "Because the primary control (antivirus) cannot be installed, the organization uses compensating controls \u2014 alternative measures that provide equivalent risk reduction. The VLAN segmentation and firewall rules are technical preventive controls (they block unauthorized traffic). The IDS is a technical detective control (it monitors for suspicious activity). This layered approach compensates for the inability to patch the legacy systems.",
+      "explanation_wrong": "This is not corrective (no system restoration is happening), not purely preventive (IDS detects, not prevents), and not deterrent (it doesn't merely discourage). The VLAN/firewall are technical (software/network-based), not physical or operational. The IDS detects post-event, making it detective."
     },
     {
-      "card_id": "gc_386",
-      "topic": "Risk Management and Assessment",
+      "card_id": "gc_406",
+      "topic": "CIA Triad",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "In quantitative risk analysis, what formula produces the Single Loss Expectancy (SLE) for a given threat?",
+      "question_text": "Which CIA triad principle ensures that data has not been altered or destroyed in an unauthorized manner?",
       "choices": [
-        "SLE = Asset Value × Exposure Factor (EF)",
-        "SLE = Annualized Rate of Occurrence × Asset Value",
-        "SLE = Annualized Loss Expectancy × 100",
-        "SLE = Total Risk − Residual Risk"
+        "Integrity",
+        "Confidentiality",
+        "Availability",
+        "Authentication"
       ],
-      "answer": "SLE = Asset Value × Exposure Factor (EF)",
-      "explanation_correct": "SLE is the monetary loss from a single occurrence of a threat. It is the asset's value multiplied by the Exposure Factor (the percentage of the asset value lost in one event). ALE then equals SLE × ARO (annualized rate of occurrence).",
-      "explanation_wrong": "ARO × Asset Value confuses annualized frequency with single-event loss. Total Risk − Residual Risk describes the risk reduced by controls, not a single loss amount."
+      "answer": "Integrity",
+      "explanation_correct": "Integrity ensures that data remains accurate, complete, and unaltered by unauthorized parties. Hashing and digital signatures are common mechanisms to verify integrity. Confidentiality protects data from unauthorized access, and availability ensures systems are accessible when needed.",
+      "explanation_wrong": "Confidentiality prevents unauthorized disclosure (e.g., encryption). Availability ensures systems are up and accessible. Authentication verifies identity but is not part of the CIA triad itself. Only integrity specifically addresses unauthorized alteration."
     },
     {
-      "card_id": "gc_387",
-      "topic": "Risk Management and Assessment",
+      "card_id": "gc_407",
+      "topic": "CIA Triad",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "After controls are applied, the remaining risk that the organization chooses to accept is called:",
+      "question_text": "A DDoS attack that floods a web server with traffic until it stops responding primarily violates which CIA triad principle?",
       "choices": [
-        "Residual risk",
-        "Inherent risk",
-        "Transferred risk",
-        "Avoided risk"
+        "Availability",
+        "Confidentiality",
+        "Integrity",
+        "Non-repudiation"
       ],
-      "answer": "Residual risk",
-      "explanation_correct": "Residual risk is what remains after mitigation controls have reduced inherent risk. Management formally accepts residual risk when residual risk falls within the organization's risk appetite/tolerance.",
-      "explanation_wrong": "Inherent risk is the risk BEFORE controls. Transferred risk has been shifted (e.g., insurance). Avoided risk has been eliminated by ceasing the activity. Only residual risk is 'left over' after mitigation."
+      "answer": "Availability",
+      "explanation_correct": "A DDoS attack overwhelms a system's resources, making it unavailable to legitimate users. This directly violates the availability principle of the CIA triad. The data may remain confidential and intact \u2014 the attack targets uptime and accessibility.",
+      "explanation_wrong": "Confidentiality is about preventing unauthorized access to data. Integrity is about preventing unauthorized modification. Non-repudiation is about proving origin. A DDoS doesn't steal or alter data \u2014 it denies service, making availability the violated principle."
     },
     {
-      "card_id": "gc_388",
-      "topic": "Risk Management and Assessment",
+      "card_id": "gc_408",
+      "topic": "CIA Triad",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "An analyst computes ALE = $500,000 for a threat. A proposed control would reduce the ARO by half, reducing ALE to $250,000, and costs $60,000/year to operate. Using a cost/benefit (ALE reduction vs control cost) view, is the control justified?",
+      "question_text": "A database administrator notices that salary records in the HR database have been modified without authorization. An audit trail shows the change was made by a compromised service account. Which CIA principle was violated, and what would have best prevented the unauthorized modification?",
       "choices": [
-        "Yes — the control saves $250,000/year in expected loss for a $60,000/year cost, a strong positive return",
-        "No — any control costing more than zero is unjustified",
-        "No — the control must reduce ALE to zero to be justified",
-        "Yes, but only if the control is a technical (not administrative) measure"
+        "Integrity violated; file integrity monitoring (FIM) with hash verification would have detected/prevented it",
+        "Confidentiality violated; disk encryption would have prevented it",
+        "Availability violated; a backup system would have prevented it",
+        "Authentication violated; a stronger password policy would have prevented it"
       ],
-      "answer": "Yes — the control saves $250,000/year in expected loss for a $60,000/year cost, a strong positive return",
-      "explanation_correct": "Risk treatment decisions compare the ALE reduction (benefit) against control cost. Here benefit ($250,000) far exceeds cost ($60,000), so the control is cost-justified. The control type (technical vs administrative) is irrelevant to the financial justification.",
-      "explanation_wrong": "Requiring ALE to reach zero is unrealistic — risk is rarely eliminated, only reduced. Cost is not the only factor, but ignoring a 4:1 benefit ratio would be a poor decision."
+      "answer": "Integrity violated; file integrity monitoring (FIM) with hash verification would have detected/prevented it",
+      "explanation_correct": "Unauthorized modification of data is a violation of integrity. File integrity monitoring (FIM) uses cryptographic hashes to detect changes \u2014 if the hash of the salary records changed, FIM would alert administrators immediately. While stronger authentication on the service account is also important, the CIA violation here is specifically integrity.",
+      "explanation_wrong": "Confidentiality was not violated (the data wasn't disclosed, it was modified). Availability was not violated (the system was still up). While authentication failures enabled the breach, the CIA principle violated is integrity. Disk encryption protects confidentiality, not integrity."
     },
     {
-      "card_id": "gc_389",
-      "topic": "Risk Management and Assessment",
+      "card_id": "gc_409",
+      "topic": "CIA Triad",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A small company lacks the staff to run full quantitative risk analysis. The CISO instead ranks threats as High/Medium/Low by likelihood and impact on a matrix. Which statement is correct about this approach?",
+      "question_text": "An organization encrypts all customer data at rest and in transit, implements automatic failover to a disaster recovery site, and uses digital signatures on all financial transactions. Which CIA principles are being addressed, respectively?",
       "choices": [
-        "It is a qualitative risk assessment — acceptable and faster, though it trades numeric precision for subjectivity",
-        "It is invalid and must be replaced with quantitative ALE figures before any decision",
-        "It is a risk transfer strategy",
-        "It is the same as risk avoidance"
+        "Confidentiality, Availability, Integrity",
+        "Integrity, Confidentiality, Availability",
+        "Availability, Integrity, Confidentiality",
+        "Confidentiality, Integrity, Availability"
       ],
-      "answer": "It is a qualitative risk assessment — acceptable and faster, though it trades numeric precision for subjectivity",
-      "explanation_correct": "Qualitative risk assessment uses ordinal scales (High/Med/Low likelihood × impact) on a risk matrix. It is a legitimate, widely used method — especially for smaller organizations — because it is faster and cheaper, at the cost of subjective, non-monetary results.",
-      "explanation_wrong": "Quantitative analysis is not mandatory; qualitative is valid for triage and prioritization. Risk transfer (insurance) and risk avoidance (stopping an activity) are treatment options, not assessment methods."
+      "answer": "Confidentiality, Availability, Integrity",
+      "explanation_correct": "Encryption protects confidentiality (prevents unauthorized access to data). Automatic failover to a DR site addresses availability (ensures systems remain accessible during outages). Digital signatures protect integrity (verify data hasn't been altered and prove the sender's identity).",
+      "explanation_wrong": "The order must match the controls listed: encryption \u2192 confidentiality, failover \u2192 availability, digital signatures \u2192 integrity. Any other ordering misattributes the control to the wrong principle."
     },
     {
-      "card_id": "gc_390",
-      "topic": "Risk Management and Assessment",
+      "card_id": "gc_410",
+      "topic": "CIA Triad",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "A SaaS vendor processes customer PII for your firm. A vendor risk assessment shows the vendor has weak encryption and no incident-response plan, giving a High residual risk that exceeds your risk appetite. The business unit insists the SaaS is essential. Which treatment option BEST balances business need with risk?",
+      "question_text": "A financial services firm must balance all three CIA triad principles for a trading platform. Traders demand sub-millisecond latency (availability/performance), regulators require immutable audit logs (integrity), and client data must be encrypted (confidentiality). Encryption adds 2ms latency. Which approach BEST balances these competing requirements?",
       "choices": [
-        "Require the vendor to remediate (strong encryption + IR plan) as a contract condition, and add cyber-insurance to transfer the remainder until remediation is verified",
-        "Accept the High risk silently because the business needs the tool",
-        "Avoid the risk by immediately terminating the contract with no replacement",
-        "Mitigate solely by adding firewall rules on your internal network, ignoring the vendor's gaps"
+        "Encrypt data at rest only; use append-only log architecture for audit trails; prioritize network optimization for in-transit trading data",
+        "Encrypt everything in transit and at rest regardless of latency; accept the performance impact",
+        "Skip encryption for speed; rely only on network segmentation for confidentiality",
+        "Encrypt all data but disable audit logging to reduce latency to acceptable levels"
       ],
-      "answer": "Require the vendor to remediate (strong encryption + IR plan) as a contract condition, and add cyber-insurance to transfer the remainder until remediation is verified",
-      "explanation_correct": "The balanced response layers treatments: mitigate by contractually requiring vendor remediation (encryption + IR), and transfer residual exposure via cyber-insurance until the vendor fixes the gaps. This preserves business function while driving risk toward appetite.",
-      "explanation_wrong": "Silent acceptance breaches governance and ignores risk appetite. Avoidance without a replacement halts the business. Internal firewalls do nothing about the vendor's weak encryption and missing IR plan — the gaps are on the vendor's side."
+      "answer": "Encrypt data at rest only; use append-only log architecture for audit trails; prioritize network optimization for in-transit trading data",
+      "explanation_correct": "This approach balances all three principles: encrypting at rest protects confidentiality without adding in-transit latency; append-only logs (WORM \u2014 write once, read many) ensure integrity of audit trails without performance impact; network optimization (segmentation, dedicated low-latency links) maintains availability. Encrypting data in transit on a sub-millisecond trading platform would violate availability requirements, so at-rest encryption with network-level protection for transit is the pragmatic compromise.",
+      "explanation_wrong": "Encrypting everything regardless of latency would violate the sub-millisecond availability requirement. Skipping encryption entirely fails confidentiality obligations. Disabling audit logging fails regulatory integrity requirements. The balanced approach addresses each principle where it has the least negative impact on the others."
     },
     {
-      "card_id": "gc_391",
-      "topic": "Business Continuity and Disaster Recovery",
+      "card_id": "gc_411",
+      "topic": "AAA and Non-repudiation",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is the primary distinction between a Business Continuity Plan (BCP) and a Disaster Recovery Plan (DRP)?",
+      "question_text": "What is the primary difference between authentication and authorization?",
       "choices": [
-        "A BCP keeps critical business processes running during disruption; a DRP focuses on restoring IT systems and infrastructure after a disaster",
-        "A BCP and a DRP are identical documents with different names",
-        "A BCP only covers natural disasters; a DRP only covers cyberattacks",
-        "A BCP restores data; a DRP manages employee safety"
+        "Authentication verifies identity; authorization determines what an authenticated user is allowed to do",
+        "Authentication determines permissions; authorization verifies identity",
+        "Authentication encrypts data; authorization decrypts data",
+        "Authentication logs activity; authorization enforces policies"
       ],
-      "answer": "A BCP keeps critical business processes running during disruption; a DRP focuses on restoring IT systems and infrastructure after a disaster",
-      "explanation_correct": "BCP is broad and business-focused: maintaining essential operations and reducing downtime impact across the whole organization. DRP is a technical subset of BCP focused specifically on recovering IT systems, data, and facilities after a disruptive event.",
-      "explanation_wrong": "They are not identical — DRP is a component of BCP. Both cover all hazard types (not split by natural vs cyber). DRP does not manage employee safety; that is part of broader continuity/emergency planning."
+      "answer": "Authentication verifies identity; authorization determines what an authenticated user is allowed to do",
+      "explanation_correct": "Authentication answers 'Who are you?' by verifying identity (e.g., passwords, biometrics, tokens). Authorization answers 'What can you do?' by determining the permissions and access rights of an authenticated user (e.g., RBAC, ABAC). They are sequential: you must authenticate before authorization can be applied.",
+      "explanation_wrong": "The options that swap the definitions are reversed \u2014 authentication never determines permissions, and authorization never verifies identity. Authentication doesn't encrypt/decrypt data. While authorization enforces policies, authentication doesn't log activity (that's accountability/auditing)."
     },
     {
-      "card_id": "gc_392",
-      "topic": "Business Continuity and Disaster Recovery",
+      "card_id": "gc_412",
+      "topic": "AAA and Non-repudiation",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "The Recovery Time Objective (RTO) is BEST defined as:",
+      "question_text": "Non-repudiation prevents a sender from denying they sent a message. Which mechanism provides the strongest non-repudiation?",
       "choices": [
-        "The maximum acceptable amount of time to restore a system or process after an outage",
-        "The maximum acceptable amount of data loss measured in time",
-        "The total cost of a disaster recovery solution",
-        "The frequency of full backups"
+        "Digital signatures using asymmetric cryptography",
+        "Symmetric encryption with a shared secret key",
+        "Password-based authentication",
+        "Network firewall rules"
       ],
-      "answer": "The maximum acceptable amount of time to restore a system or process after an outage",
-      "explanation_correct": "RTO is the target duration within which a system/process must be restored after disruption to avoid unacceptable consequences. It drives how fast recovery must happen (and thus the DR investment). RPO, by contrast, is the maximum tolerable data loss in time.",
-      "explanation_wrong": "Maximum acceptable data loss in time is the Recovery Point Objective (RPO), not RTO. Cost and backup frequency are operational details, not the definition of RTO."
+      "answer": "Digital signatures using asymmetric cryptography",
+      "explanation_correct": "Digital signatures use the sender's private key to sign a message, and the recipient verifies it with the sender's public key. Since only the sender has the private key, they cannot deny having signed it. This provides strong non-repudiation. Symmetric encryption uses a shared key that both parties possess, so either could have created the message \u2014 no non-repudiation.",
+      "explanation_wrong": "Symmetric encryption provides confidentiality but not non-repudiation because both parties share the same key. Password authentication can be shared or stolen, weakening non-repudiation. Firewall rules control traffic flow and have nothing to do with proving message origin."
     },
     {
-      "card_id": "gc_393",
-      "topic": "Business Continuity and Disaster Recovery",
+      "card_id": "gc_413",
+      "topic": "AAA and Non-repudiation",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A database has an RPO of 1 hour and an RTO of 4 hours. Which backup/replication design meets BOTH objectives with least waste?",
+      "question_text": "A user logs into a system with username/password (something they know), then enters a code from their phone (something they have), then scans their fingerprint (something they are). What authentication concept is being demonstrated?",
       "choices": [
-        "Hourly incremental backups (or near-real-time replication) plus a tested restore procedure that completes within 4 hours",
-        "Daily full backups only, with no restore testing",
-        "Weekly backups and a restore procedure that takes up to 24 hours",
-        "Real-time replication plus a 10-hour restore process"
+        "Multi-factor authentication (MFA) using three distinct factors",
+        "Single sign-on (SSO) across multiple systems",
+        "Role-based access control (RBAC)",
+        "Federated identity management"
       ],
-      "answer": "Hourly incremental backups (or near-real-time replication) plus a tested restore procedure that completes within 4 hours",
-      "explanation_correct": "RPO of 1 hour means you can lose at most 1 hour of data — so backups/replication must run at least hourly. RTO of 4 hours means restore must finish within 4 hours — so the procedure must be tested to verify that timing. The option pairs both correctly.",
-      "explanation_wrong": "Daily backups breach the 1-hour RPO (up to 24h loss). Weekly backups + 24h restore breach both RPO and RTO. Real-time replication meets RPO but a 10-hour restore breaches RTO."
+      "answer": "Multi-factor authentication (MFA) using three distinct factors",
+      "explanation_correct": "This is MFA using all three authentication factors: knowledge (password), possession (phone/code), and inherence (fingerprint). MFA requires two or more different factor types \u2014 using multiple passwords would NOT be MFA because they're the same factor type. The three factors here are distinct, providing strong authentication.",
+      "explanation_wrong": "SSO is about accessing multiple systems with one login \u2014 not about multiple factors. RBAC is an authorization model, not authentication. Federated identity involves trusting external identity providers. Only MFA specifically describes using multiple factor types for authentication."
     },
     {
-      "card_id": "gc_394",
-      "topic": "Business Continuity and Disaster Recovery",
+      "card_id": "gc_414",
+      "topic": "AAA and Non-repudiation",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "An organization has never tested its DRP. An auditor asks which type of test involves actually failing over to the alternate site and processing real transactions, with the most operational risk. Which test is this?",
+      "question_text": "An employee transfers money using a corporate banking portal. Later, they claim they did not authorize the transfer. The system logs show the employee's credentials were used, the IP matches their workstation, and the transaction was digitally signed with their certificate. Which concept proves the employee performed the transfer?",
       "choices": [
-        "Full interruption test",
-        "Tabletop exercise",
-        "Structured walk-through (dry run)",
-        "Parallel test"
+        "Non-repudiation, supported by the digital signature tied to the employee's private key",
+        "Authentication, because their password was used",
+        "Authorization, because they had permission to transfer money",
+        "Confidentiality, because the session was encrypted"
       ],
-      "answer": "Full interruption test",
-      "explanation_correct": "A full interruption test actually shuts down the primary site and shifts operations to the recovery site with real processing — giving the most realistic validation but the highest risk of disrupting the business. Tabletop and walk-throughs are discussion-only; a parallel test runs the recovery site alongside primary without shutting primary down.",
-      "explanation_wrong": "Tabletop/walk-through are paper exercises with no failover. A parallel test keeps the primary running, so it does not interrupt production and carries less risk than a full interruption test."
+      "answer": "Non-repudiation, supported by the digital signature tied to the employee's private key",
+      "explanation_correct": "The digital signature, created with the employee's private key, provides non-repudiation \u2014 the employee cannot deny authoring the transaction because only they possess the private key used to sign it. While credentials and IP add accountability evidence, the digital signature is what legally and technically proves origin. Passwords alone can be shared/stolen, so they provide weaker non-repudiation.",
+      "explanation_wrong": "Authentication (password use) doesn't prove non-repudiation because passwords can be stolen or shared. Authorization (having permission) doesn't prove who performed the action. Confidentiality (encryption) protects data privacy but says nothing about who sent it. Only the digital signature provides strong non-repudiation."
     },
     {
-      "card_id": "gc_395",
-      "topic": "Business Continuity and Disaster Recovery",
+      "card_id": "gc_415",
+      "topic": "AAA and Non-repudiation",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "An e-commerce company sets RTO=2h and RPO=15min for its order system, but its only DR strategy is nightly off-site tape backups shipped the next morning. A consultant flags a gap. What is the gap and the most appropriate remediation?",
+      "question_text": "A cloud application uses OAuth 2.0 for authentication, RBAC for authorization, and logs all user actions to a tamper-evident WORM storage. A user disputes having deleted critical records. The audit log shows the deletion occurred under their session token, but the user claims their token was stolen. Without digital signatures, what is the STRONGEST evidence and what control would have closed this gap?",
       "choices": [
-        "Gap: nightly tapes give ~24h RPO and uncertain multi-hour restore, breaching both RPO (15min) and RTO (2h). Remediate with synchronous or near-real-time replication to a hot standby, plus automated failover and regular restore drills",
-        "Gap: tapes are too expensive. Remediate by switching to weekly backups",
-        "Gap: the RTO and RPO are unrealistic. Remediate by relaxing RPO to 24h to match tapes",
-        "Gap: tape is illegal for e-commerce. Remediate by using disk-only local backups"
+        "Audit log + session token attribution provides accountability; requiring step-up MFA for destructive actions would have prevented token theft exploitation",
+        "The RBAC permissions prove the user did it; adding more roles would help",
+        "OAuth 2.0 itself guarantees non-repudiation; no additional control is needed",
+        "WORM storage proves the user's intent; encryption would close the gap"
       ],
-      "answer": "Gap: nightly tapes give ~24h RPO and uncertain multi-hour restore, breaching both RPO (15min) and RTO (2h). Remediate with synchronous or near-real-time replication to a hot standby, plus automated failover and regular restore drills",
-      "explanation_correct": "Nightly tapes can lose up to ~24 hours of data (far exceeding a 15-min RPO) and tape restore is slow and unverified (likely exceeding a 2h RTO). The correct fix is near-real-time replication to a hot/standby site with automated, tested failover to meet both objectives.",
-      "explanation_wrong": "Relaxing objectives to match weak controls is backwards — objectives should drive controls, not vice versa. Disk-only local backups still don't meet RPO/RTO if they're nightly and local-only. Tape isn't illegal; it's simply inadequate for these objectives."
+      "answer": "Audit log + session token attribution provides accountability; requiring step-up MFA for destructive actions would have prevented token theft exploitation",
+      "explanation_correct": "The audit log tied to the user's session token provides accountability (the action was performed under their authenticated session), but NOT non-repudiation (the user can plausibly claim token theft). Step-up MFA for destructive actions (requiring an additional factor at the moment of deletion) would have made it far harder for a stolen token to be exploited, closing the accountability gap. Without digital signatures, you cannot achieve true non-repudiation \u2014 only accountability.",
+      "explanation_wrong": "RBAC permissions show what the user was ALLOWED to do, not that THEY did it. OAuth 2.0 provides delegated authorization, not non-repudiation. WORM storage preserves log integrity but doesn't prove user intent. Encryption protects confidentiality, not identity attribution. Step-up MFA is the correct control to mitigate stolen token risk."
     },
     {
-      "card_id": "gc_396",
-      "topic": "Incident Response and Forensics",
+      "card_id": "gc_416",
+      "topic": "Attack Types and Vulnerabilities",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "Which is the correct order of the standard NIST incident-response lifecycle phases?",
+      "question_text": "An attacker sends an email pretending to be from the IT department, asking a user to reset their password by clicking a link to a fake login page. What type of attack is this?",
       "choices": [
-        "Preparation > Detection & Analysis > Containment, Eradication & Recovery > Post-incident activity",
-        "Detection > Eradication > Preparation > Containment",
-        "Containment > Recovery > Analysis > Preparation",
-        "Preparation > Recovery > Detection > Eradication"
+        "Spear phishing",
+        "SQL injection",
+        "DNS hijacking",
+        "Buffer overflow"
       ],
-      "answer": "Preparation > Detection & Analysis > Containment, Eradication & Recovery > Post-incident activity",
-      "explanation_correct": "NIST SP 800-61 defines four phases: Preparation (build capability), Detection & Analysis (identify and triage), Containment/Eradication/Recovery (limit damage, remove threat, restore), and Post-incident activity (lessons learned). Preparation always comes first and underpins every other phase.",
-      "explanation_wrong": "Any order that puts Preparation later is wrong — you cannot detect or contain well without prior preparation. Eradication before containment is unsafe; the threat can spread while you clean up."
+      "answer": "Spear phishing",
+      "explanation_correct": "Spear phishing is a targeted social engineering attack where the attacker impersonates a trusted entity (like IT) to trick a specific user into revealing credentials or clicking malicious links. It targets specific individuals rather than mass email campaigns (which would be regular phishing). The fake login page is designed to harvest credentials.",
+      "explanation_wrong": "SQL injection exploits database query vulnerabilities, not human behavior. DNS hijacking redirects DNS queries to malicious servers. Buffer overflow exploits memory allocation flaws. This scenario involves deceiving a human via email, which is social engineering \u2014 specifically spear phishing when targeted."
     },
     {
-      "card_id": "gc_397",
-      "topic": "Incident Response and Forensics",
+      "card_id": "gc_417",
+      "topic": "Attack Types and Vulnerabilities",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "In digital forensics, what does establishing a 'chain of custody' primarily ensure?",
+      "question_text": "What is a zero-day vulnerability?",
       "choices": [
-        "That evidence is accounted for at every transfer, preserving its integrity and admissibility in legal proceedings",
-        "That the evidence is encrypted at rest",
-        "That the forensic investigator is certified",
-        "That backups are taken before analysis"
+        "A flaw that is unknown to the vendor and for which no patch exists yet",
+        "A vulnerability that was patched zero days ago",
+        "A vulnerability that can only be exploited on day zero of a system deployment",
+        "A vulnerability with a CVSS score of zero"
       ],
-      "answer": "That evidence is accounted for at every transfer, preserving its integrity and admissibility in legal proceedings",
-      "explanation_correct": "Chain of custody documents who handled the evidence, when, where, and why, at each handoff. Combined with hashing to prove integrity, it ensures evidence is untampered and legally admissible. Encryption and certification are good practice but are not the purpose of chain of custody.",
-      "explanation_wrong": "Encryption protects confidentiality, not provenance. Certification concerns the examiner, not the evidence. Backups are a precaution, not a substitute for documenting evidence handling."
+      "answer": "A flaw that is unknown to the vendor and for which no patch exists yet",
+      "explanation_correct": "A zero-day vulnerability is a security flaw that is unknown to the software vendor or for which no patch has been released. The term 'zero-day' refers to the fact that developers have had zero days to fix it. These are highly dangerous because no defensive patch is available, making mitigation rely on compensating controls.",
+      "explanation_wrong": "It does not mean the patch was released zero days ago \u2014 it means NO patch exists. It's not specific to system deployment day. A CVSS score of zero would mean no vulnerability at all. Zero-day specifically refers to the vendor's lack of awareness and the absence of a fix."
     },
     {
-      "card_id": "gc_398",
-      "topic": "Incident Response and Forensics",
+      "card_id": "gc_418",
+      "topic": "Attack Types and Vulnerabilities",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A SOC analyst detects an active intrusion exfiltrating data. Which action should occur FIRST to limit damage while preserving forensic evidence and business operations?",
+      "question_text": "A web application allows users to search for products. An attacker enters `' OR 1=1; DROP TABLE users; --` in the search field. The application executes this as a database query. What attack occurred and what is the BEST mitigation?",
       "choices": [
-        "Contain the incident (e.g., isolate affected hosts) while preserving volatile memory before powering off, per the IR plan",
-        "Immediately power off all affected servers to stop the attack",
-        "Wait for full forensic analysis before touching any system",
-        "Post details of the attack on social media to warn others"
+        "SQL injection; use parameterized queries (prepared statements) with input validation",
+        "Cross-site scripting (XSS); use output encoding and CSP headers",
+        "Buffer overflow; use bounds checking and ASLR",
+        "Directory traversal; use path canonicalization and chroot"
       ],
-      "answer": "Contain the incident (e.g., isolate affected systems) while preserving volatile memory before powering off, per the IR plan",
-      "explanation_correct": "Containment stops the bleeding — isolate hosts from the network — but evidence like RAM contents are volatile, so capture memory before shutdown. This balances limiting damage with preserving evidence, following the prepared IR plan.",
-      "explanation_wrong": "Powering off destroys volatile evidence and may trigger anti-forensic logic in malware. Waiting leaves data exfiltrating. Public disclosure before containment and legal review is inappropriate."
+      "answer": "SQL injection; use parameterized queries (prepared statements) with input validation",
+      "explanation_correct": "The input `' OR 1=1; DROP TABLE users; --` is a classic SQL injection payload. It manipulates the SQL query to bypass authentication (OR 1=1) and execute a destructive command (DROP TABLE). Parameterized queries (prepared statements) treat user input as data, not executable code, preventing injection. Input validation adds defense-in-depth by rejecting unexpected characters.",
+      "explanation_wrong": "XSS involves injecting scripts into web pages viewed by other users, not database commands. Buffer overflow exploits memory, not databases. Directory traversal accesses files outside the web root. The payload is clearly SQL syntax targeting the database, making SQL injection the correct classification."
     },
     {
-      "card_id": "gc_399",
-      "topic": "Incident Response and Forensics",
+      "card_id": "gc_419",
+      "topic": "Attack Types and Vulnerabilities",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "Why is volatile memory (RAM) typically collected BEFORE disk imaging during live forensic collection of a running suspect system?",
+      "question_text": "An attacker intercepts network traffic between a user and a banking website, capturing session cookies to impersonate the user. The site uses HTTPS, but the attacker downgraded the connection to HTTP by stripping the encryption. What attack is this?",
       "choices": [
-        "RAM holds process lists, network connections, encryption keys, and malware that vanish on power-off; once lost they cannot be recovered, so the order of volatility (most volatile first) governs collection",
-        "RAM is larger than disk and takes longer to image",
-        "Disk imaging is illegal without a warrant, while RAM is not",
-        "RAM collection does not require any tools"
+        "SSL stripping (downgrade attack)",
+        "DNS cache poisoning",
+        "ARP spoofing",
+        "Replay attack"
       ],
-      "answer": "RAM holds process lists, network connections, encryption keys, and malware that vanish on power-off; once lost they cannot be recovered, so the order of volatility (most volatile first) governs collection",
-      "explanation_correct": "Forensics follows the order of volatility — collect the most ephemeral data first. RAM contents (running processes, network state, encryption keys, in-memory malware) are lost the instant power is removed, so they are captured before non-volatile disk imaging.",
-      "explanation_wrong": "Disk is typically larger than RAM, but size is not the reason for ordering. Both RAM and disk collection can require legal authorization. RAM collection absolutely requires specialized tools (e.g., memory dumpers)."
+      "answer": "SSL stripping (downgrade attack)",
+      "explanation_correct": "SSL stripping is a downgrade attack where the attacker intercepts the initial HTTP-to-HTTPS redirect and keeps the connection on unencrypted HTTP, allowing them to capture session cookies. The user sees what appears to be the legitimate site but the traffic is unencrypted. HSTS (HTTP Strict Transport Security) prevents this by forcing browsers to always use HTTPS.",
+      "explanation_wrong": "DNS cache poisoning redirects users to malicious IP addresses \u2014 it doesn't strip encryption. ARP spoofing is a local network attack that redirects traffic at the data link layer. A replay attack resends captured valid transmissions. SSL stripping specifically targets the protocol downgrade from HTTPS to HTTP."
     },
     {
-      "card_id": "gc_400",
-      "topic": "Incident Response and Forensics",
+      "card_id": "gc_420",
+      "topic": "Attack Types and Vulnerabilities",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "During a breach, an analyst wants to investigate and copies log files onto a personal USB drive, edits them in a text editor to 'clean up' timestamps, then hands the drive to legal. At trial the evidence is challenged. What is the core forensic failure and how should it have been handled?",
+      "question_text": "An organization faces multiple simultaneous attacks: a phishing campaign harvesting credentials, a zero-day exploit in their VPN appliance, and an insider threat exfiltrating data via cloud storage. They have limited resources. Which mitigation strategy provides the broadest protection across all three threats?",
       "choices": [
-        "Failure to preserve integrity: evidence was altered and provenance lost. Correct handling is to image originals with a write-blocker, compute and record hashes (before/after), maintain chain of custody, and work only on verified copies — never edit originals",
-        "The only failure was using a USB drive instead of a network share",
-        "The failure was investigating at all without a PhD in forensics",
-        "The failure was using a text editor instead of a spreadsheet"
+        "Deploy conditional access with MFA on all external entry points; implement network segmentation to limit lateral movement from the VPN; enable DLP and cloud access monitoring for the insider threat",
+        "Patch the VPN appliance immediately; the zero-day is the most critical threat",
+        "Block all external email attachments; this stops the phishing campaign",
+        "Implement full disk encryption on all endpoints; this protects against data exfiltration"
       ],
-      "answer": "Failure to preserve integrity: evidence was altered and provenance lost. Correct handling is to image originals with a write-blocker, compute and record hashes (before/after), maintain chain of custody, and work only on verified copies — never edit originals",
-      "explanation_correct": "Editing timestamps and storing on an unmanaged personal USB destroys integrity and provenance, rendering the evidence inadmissible. Proper practice: use a write-blocker to image originals, hash the image (record hashes before and after handling), keep a chain of custody, and analyze only verified copies while the originals remain untouched.",
-      "explanation_wrong": "The medium (USB vs network) is secondary — integrity and provenance are the real issues. Qualifications matter but do not fix tampered evidence. The tool choice is irrelevant if the data has already been altered."
+      "answer": "Deploy conditional access with MFA on all external entry points; implement network segmentation to limit lateral movement from the VPN; implement DLP and cloud access monitoring for the insider threat",
+      "explanation_correct": "This multi-layered approach addresses all three threats: MFA/conditional access neutralizes harvested credentials from phishing (attackers can't use stolen passwords without the second factor); network segmentation contains the VPN zero-day by limiting what a compromised VPN session can access; DLP and cloud monitoring detect and block the insider's data exfiltration. This is defense-in-depth \u2014 no single control addresses all threats, so the strategy must be layered.",
+      "explanation_wrong": "Patching the VPN is important but a zero-day by definition has no patch yet \u2014 and it only addresses one of three threats. Blocking email attachments is too narrow (phishing uses links too, not just attachments). Full disk encryption protects data at rest on stolen devices but doesn't prevent network-based exfiltration or credential theft. Only the layered approach addresses all three vectors."
     }
   ],
   "scheduling_updates": [
     {
-      "card_id": "gc_381",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
+      "card_id": "gc_401",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_382",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
+      "card_id": "gc_402",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_383",
-      "next_due_at": "2026-12-08T00:00:00+08:00"
+      "card_id": "gc_403",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_384",
-      "next_due_at": "2026-12-08T00:00:00+08:00"
+      "card_id": "gc_404",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_385",
-      "next_due_at": "2026-12-09T00:00:00+08:00"
+      "card_id": "gc_405",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_386",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
+      "card_id": "gc_406",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_387",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
+      "card_id": "gc_407",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_388",
-      "next_due_at": "2026-12-08T00:00:00+08:00"
+      "card_id": "gc_408",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_389",
-      "next_due_at": "2026-12-08T00:00:00+08:00"
+      "card_id": "gc_409",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_390",
-      "next_due_at": "2026-12-09T00:00:00+08:00"
+      "card_id": "gc_410",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_391",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
+      "card_id": "gc_411",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_392",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
+      "card_id": "gc_412",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_393",
-      "next_due_at": "2026-12-08T00:00:00+08:00"
+      "card_id": "gc_413",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_394",
-      "next_due_at": "2026-12-08T00:00:00+08:00"
+      "card_id": "gc_414",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_395",
-      "next_due_at": "2026-12-09T00:00:00+08:00"
+      "card_id": "gc_415",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_396",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
+      "card_id": "gc_416",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_397",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
+      "card_id": "gc_417",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_398",
-      "next_due_at": "2026-12-08T00:00:00+08:00"
+      "card_id": "gc_418",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_399",
-      "next_due_at": "2026-12-08T00:00:00+08:00"
+      "card_id": "gc_419",
+      "next_due_at": "2026-12-08T08:00:00Z"
     },
     {
-      "card_id": "gc_400",
-      "next_due_at": "2026-12-09T00:00:00+08:00"
+      "card_id": "gc_420",
+      "next_due_at": "2026-12-08T08:00:00Z"
     }
   ]
 }
