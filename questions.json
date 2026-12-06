@@ -1,406 +1,406 @@
 {
   "cards": [
     {
-      "card_id": "gc_361",
-      "topic": "Network Security and Architecture",
+      "card_id": "gc_381",
+      "topic": "Security Program Management and Oversight",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is a firewall and how does it differ from an IDS (Intrusion Detection System) in terms of network traffic handling?",
+      "question_text": "Which document defines the overarching security goals and the acceptable use of an organization's information assets, approved by senior leadership?",
       "choices": [
-        "A firewall and an IDS both actively block malicious traffic in real time; they are functionally identical",
-        "A firewall actively filters and blocks traffic based on rules (preventive), while an IDS passively monitors traffic and alerts on suspicious activity but does not block it (detective)",
-        "A firewall monitors network traffic for signatures, while an IDS encrypts traffic between network segments",
-        "A firewall only operates at Layer 2, while an IDS only operates at Layer 7"
+        "A security policy",
+        "A standard operating procedure (SOP)",
+        "A baseline configuration",
+        "A risk register"
       ],
-      "answer": "A firewall actively filters and blocks traffic based on rules (preventive), while an IDS passively monitors traffic and alerts on suspicious activity but does not block it (detective)",
-      "explanation_correct": "A firewall is a preventive control that enforces access control rules — it examines packets against an ACL (allow/deny rules) and actively drops or permits traffic. It can be stateful (tracks connection state) or stateless (filters individual packets). An IDS (e.g., Snort in IDS mode) is a detective control that sits passively on the network (often via port mirroring/SPAN) and inspects traffic for known signatures or anomalies, generating alerts but taking no blocking action. An IPS (Intrusion Prevention System) combines both — it detects AND blocks, typically deployed inline. The key distinction: firewall = preventive/enforcement, IDS = detective/alerting.",
-      "explanation_wrong_common": "A common error is thinking an IDS blocks traffic — it only alerts. If you need active blocking, you need an IPS, not an IDS. Another misconception: firewalls and IDS are not identical; they serve complementary roles in a defense-in-depth strategy. Firewalls control access; IDS/IPS detect and respond to threats that pass through the firewall."
+      "answer": "A security policy",
+      "explanation_correct": "A security policy is a high-level, mandatory document endorsed by senior management that establishes the organization's security objectives, scope, and acceptable-use expectations. It is intentionally brief and principle-based; standards, baselines, and procedures derive from it.",
+      "explanation_wrong": "SOPs and baselines are lower-tier documents that implement the policy's intent but do not define overarching goals. A risk register tracks identified risks, not acceptable use or strategic objectives."
     },
     {
-      "card_id": "gc_362",
-      "topic": "Network Security and Architecture",
+      "card_id": "gc_382",
+      "topic": "Security Program Management and Oversight",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is network segmentation and what security benefits does it provide?",
+      "question_text": "In the NIST cybersecurity framework documentation hierarchy, what is the correct ordering from highest (most general) to lowest (most specific)?",
       "choices": [
-        "Network segmentation is the process of encrypting all network traffic between segments using IPsec",
-        "Network segmentation divides a network into smaller isolated subnetworks (segments/zones) using VLANs, subnets, or firewalls, limiting lateral movement and containing breaches to a single segment",
-        "Network segmentation is the practice of connecting all devices to a single flat network for easier monitoring",
-        "Network segmentation is a method of load balancing traffic across multiple internet connections"
+        "Policy > Standard > Baseline > Procedure",
+        "Procedure > Baseline > Standard > Policy",
+        "Baseline > Policy > Procedure > Standard",
+        "Standard > Policy > Procedure > Baseline"
       ],
-      "answer": "Network segmentation divides a network into smaller isolated subnetworks (segments/zones) using VLANs, subnets, or firewalls, limiting lateral movement and containing breaches to a single segment",
-      "explanation_correct": "Network segmentation splits a flat network into isolated zones, typically using VLANs (Layer 2), subnets (Layer 3), or internal firewalls between zones. Benefits: (1) Limits lateral movement — if an attacker compromises one segment, they cannot freely access others without breaching additional controls. (2) Containment — a breach in one segment doesn't expose the entire network. (3) Access control — different security policies can be applied per segment (e.g., guest WiFi isolated from corporate LAN). (4) Compliance — sensitive systems (cardholder data) can be isolated. A DMZ is a common segmented zone for internet-facing services. Zero Trust architecture relies heavily on granular segmentation.",
-      "explanation_wrong_common": "The most common mistake is confusing segmentation with encryption — segmentation is about isolation and access boundaries, not encrypting traffic. Another error: thinking a flat network is easier to secure — flat networks allow unrestricted lateral movement, making them MORE dangerous. Segmentation adds complexity but significantly improves security posture."
+      "answer": "Policy > Standard > Baseline > Procedure",
+      "explanation_correct": "Policy sets strategic intent (mandatory, high-level). A standard specifies mandatory technical or procedural requirements to meet the policy. A baseline defines a minimum security configuration. A procedure gives step-by-step instructions to perform a task consistently.",
+      "explanation_wrong": "Reversing the order confuses direction of authority. Procedures and baselines are derived FROM standards, which are derived FROM policy — they never sit above policy in the hierarchy."
     },
     {
-      "card_id": "gc_363",
-      "topic": "Network Security and Architecture",
+      "card_id": "gc_383",
+      "topic": "Security Program Management and Oversight",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "An organization hosts its public-facing web server and internal database server on the same network segment. The security team wants to protect the database while still allowing internet users to access the web application. Which network architecture design BEST achieves this?",
+      "question_text": "A CISO publishes a new policy but skips obtaining executive sign-off, instead emailing it to all staff and asking for voluntary compliance. Staff largely ignore it. What is the root governance failure?",
       "choices": [
-        "Place both servers in the internal network and use port forwarding on the router to expose the web server to the internet",
-        "Place the web server in a DMZ (demilitarized zone) isolated by firewalls, and place the database server in the internal network behind an additional firewall, allowing only the web server to communicate with the database on specific ports",
-        "Place both servers in the DMZ and encrypt all traffic between them using TLS",
-        "Keep both servers on the same segment but install antivirus on the database server"
+        "The policy lacks management endorsement and enforcement authority, making it advisory rather than mandatory",
+        "The policy was distributed by email instead of via an intranet portal",
+        "The CISO did not first write a technical baseline",
+        "Staff were not given a procedure document alongside the policy"
       ],
-      "answer": "Place the web server in a DMZ (demilitarized zone) isolated by firewalls, and place the database server in the internal network behind an additional firewall, allowing only the web server to communicate with the database on specific ports",
-      "explanation_correct": "A DMZ is a perimeter network segment that isolates internet-facing services from the internal network. By placing the web server in the DMZ, if it's compromised, the attacker is still separated from the internal network by a firewall. The database — which contains sensitive data — stays in the internal network. An internal firewall allows only the web server's IP to connect to the database on specific ports (e.g., TCP 3306 for MySQL), implementing least privilege at the network level. This is defense in depth: external firewall → DMZ (web server) → internal firewall → internal network (database). Even if the web server is exploited, the attacker cannot directly reach the database without breaching the internal firewall.",
-      "explanation_wrong_common": "Placing both in the DMZ (Option C) exposes the database to internet-originated attacks — the database should never be in a DMZ. Port forwarding (Option A) doesn't provide isolation; a compromised web server can access the database freely on the same segment. Antivirus (Option D) is host-based and doesn't address the network architecture problem. The key principle: internet-facing systems go in the DMZ; sensitive data stays internal with controlled access."
+      "answer": "The policy lacks management endorsement and enforcement authority, making it advisory rather than mandatory",
+      "explanation_correct": "A security policy only carries authority when endorsed by senior management (tone at the top). Without executive buy-in and an enforcement mechanism, staff treat it as a suggestion. Distribution channel and supporting documents matter far less than leadership sponsorship.",
+      "explanation_wrong": "Email vs intranet is a delivery detail, not the root cause. A baseline/procedure refines a policy but cannot grant it authority — only management endorsement does that."
     },
     {
-      "card_id": "gc_364",
-      "topic": "Network Security and Architecture",
+      "card_id": "gc_384",
+      "topic": "Security Program Management and Oversight",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A company's security analyst notices an internal host communicating with an unknown external IP on port 443 at regular 5-minute intervals. The traffic is encrypted, and the host is a developer's workstation. Which security control would BEST help identify whether this is a C2 (command and control) beacon?",
+      "question_text": "Which metric BEST measures whether a security awareness program is actually changing user behavior rather than just completion rates?",
       "choices": [
-        "A port scanner to identify all open ports on the workstation",
-        "A network-based IDS/IPS with threat intelligence feeds that can correlate the destination IP against known C2 infrastructure and detect beaconing patterns in connection frequency",
-        "An antivirus scan of the workstation's file system",
-        "Disabling port 443 on the corporate firewall to block all HTTPS traffic"
+        "Reduction in simulated-phishing click rates over time",
+        "Number of employees who completed the annual training module",
+        "Total hours of security training delivered per quarter",
+        "The size of the awareness training budget"
       ],
-      "answer": "A network-based IDS/IPS with threat intelligence feeds that can correlate the destination IP against known C2 infrastructure and detect beaconing patterns in connection frequency",
-      "explanation_correct": "C2 beaconing typically shows regular, periodic connections to an external server — exactly what's described (5-minute intervals on port 443). A network IDS/IPS (e.g., Snort, Suricata) with integrated threat intelligence feeds can: (1) Check the destination IP against databases of known C2 servers, (2) Detect beaconing patterns by analyzing connection frequency and regularity, (3) Alert on anomalous outbound connections even when encrypted (the metadata — timing, destination, byte counts — is visible even if the payload is encrypted). Port 443 is used because it blends with normal HTTPS traffic. The IDS analyzes behavioral patterns, not just payload content. An IPS could also actively block the connection if configured to do so.",
-      "explanation_wrong_common": "A port scanner (Option A) identifies open ports but doesn't analyze traffic patterns or correlate against threat intelligence. Antivirus (Option C) scans files, not network behavior — and C2 malware may be fileless (living in memory). Blocking all 443 traffic (Option D) would break legitimate HTTPS access for the entire organization. The key insight: detecting C2 requires behavioral analysis and threat intelligence correlation, not just port scanning or file scanning."
+      "answer": "Reduction in simulated-phishing click rates over time",
+      "explanation_correct": "Completion counts and training hours measure participation, not behavior change. A downward trend in simulated-phishing click rates (ideally paired with rising reporting rates) directly demonstrates that users are applying what they learned — an outcome metric, not an activity metric.",
+      "explanation_wrong": "Completion/hours/budget are activity metrics that look productive but do not prove behavior shifted. A program can show 100% completion yet still suffer high real click rates."
     },
     {
-      "card_id": "gc_365",
-      "topic": "Network Security and Architecture",
+      "card_id": "gc_385",
+      "topic": "Security Program Management and Oversight",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "An enterprise has the following requirements: (1) Guest WiFi must be completely isolated from corporate systems. (2) The finance department's servers must only be accessible from finance workstations. (3) All internet-bound traffic must be inspected and filtered. (4) Remote employees need secure access to internal resources. The current network is flat with a single perimeter firewall. Which combination of network security controls BEST satisfies all four requirements?",
+      "question_text": "An organization's security policy has not been reviewed in four years. A recent audit found that cloud usage, a remote workforce, and a new payment-card system are all unaddressed by current policy. The board asks the CISO for the most effective response. Which approach is MOST appropriate?",
       "choices": [
-        "Replace the firewall with a next-gen firewall (NGFW), use a VPN for remote access, and rely on the NGFW to inspect all traffic — keep the flat network",
-        "Implement VLAN segmentation: a guest VLAN isolated by firewall rules, a finance VLAN with ACLs restricting access to finance workstations only, a DMZ or inline NGFW/IPS for internet traffic inspection, and a VPN concentrator or zero-trust network access (ZTNA) for remote employees",
-        "Install antivirus on all endpoints, use a cloud proxy for internet filtering, and enable RDP for remote access without a VPN",
-        "Deploy a single load balancer with SSL inspection and allow all internal traffic to flow freely"
+        "Establish a scheduled policy review cycle (e.g., annual or on significant change), update the policy to cover cloud, remote work, and PCI scope, and obtain board re-approval to restore currency and authority",
+        "Immediately retire the old policy and operate without one until a perfect replacement is drafted",
+        "Convert the policy into a technical baseline so engineers can enforce it directly",
+        "Leave the policy unchanged and instead add compensating firewall rules for the new systems"
       ],
-      "answer": "Implement VLAN segmentation: a guest VLAN isolated by firewall rules, a finance VLAN with ACLs restricting access to finance workstations only, a DMZ or inline NGFW/IPS for internet traffic inspection, and a VPN concentrator or zero-trust network access (ZTNA) for remote employees",
-      "explanation_correct": "This multi-layered approach addresses each requirement: (1) Guest isolation — a dedicated guest VLAN with firewall rules preventing any traffic between guest and corporate VLANs satisfies complete isolation. (2) Finance restriction — a finance VLAN with inter-VLAN ACLs or a firewall policy allowing only finance workstation IPs to access finance servers implements least-privilege network access. (3) Internet inspection — an inline NGFW or IPS (or a secure web gateway/proxy) inspects all outbound traffic for malware, data exfiltration, and policy violations; SSL/TLS inspection can decrypt and inspect HTTPS traffic. (4) Remote access — a VPN concentrator (IPsec/SSL VPN) or ZTNA solution provides encrypted, authenticated access to internal resources. ZTNA additionally enforces per-application access rather than full network access, aligning with zero-trust principles. The flat network must be segmented — a single firewall cannot enforce these granular internal access controls.",
-      "explanation_wrong_common": "Option A (NGFW only, keep flat network) fails requirements 1 and 2 — a perimeter firewall doesn't segment internal traffic, so guests on the same network could reach corporate systems, and any internal host could access finance servers. Option C (antivirus + RDP without VPN) is insecure — RDP without VPN exposes credentials to brute force, and antivirus doesn't provide network isolation. Option D (load balancer) is irrelevant to network security architecture. The critical insight: internal segmentation (VLANs + ACLs) is essential; perimeter-only security (Option A) cannot enforce internal access controls."
+      "answer": "Establish a scheduled policy review cycle (e.g., annual or on significant change), update the policy to cover cloud, remote work, and PCI scope, and obtain board re-approval to restore currency and authority",
+      "explanation_correct": "Policies must stay aligned with the business environment. The correct fix is a governed review cadence plus a content update covering the new risk surfaces, then re-endorsement so the policy remains both current and authoritative. Operating without policy or downgrading to a baseline removes strategic governance.",
+      "explanation_wrong": "Operating without a policy creates a governance vacuum. A baseline is operational, not strategic. Compensating technical controls do not replace the policy's scope and authority — they sit beneath it."
     },
     {
-      "card_id": "gc_366",
-      "topic": "Secure Protocols and Communications",
+      "card_id": "gc_386",
+      "topic": "Risk Management and Assessment",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is the difference between HTTP and HTTPS, and what security services does HTTPS provide that HTTP does not?",
+      "question_text": "In quantitative risk analysis, what formula produces the Single Loss Expectancy (SLE) for a given threat?",
       "choices": [
-        "HTTPS is faster than HTTP because it compresses data before transmission",
-        "HTTPS wraps HTTP in TLS (Transport Layer Security), providing encryption (confidentiality), server authentication via certificates, and data integrity — HTTP provides none of these",
-        "HTTPS uses a different port (8080) while HTTP uses port 80; otherwise they are identical",
-        "HTTPS adds a firewall between the client and server; HTTP does not"
+        "SLE = Asset Value × Exposure Factor (EF)",
+        "SLE = Annualized Rate of Occurrence × Asset Value",
+        "SLE = Annualized Loss Expectancy × 100",
+        "SLE = Total Risk − Residual Risk"
       ],
-      "answer": "HTTPS wraps HTTP in TLS (Transport Layer Security), providing encryption (confidentiality), server authentication via certificates, and data integrity — HTTP provides none of these",
-      "explanation_correct": "HTTP (HyperText Transfer Protocol) sends data in plaintext over port 80 — anyone intercepting the traffic can read it. HTTPS (HTTP Secure) adds a TLS layer (formerly SSL) on port 443. TLS provides three security services: (1) Confidentiality — encrypts the data so interceptors cannot read it. (2) Authentication — the server presents a digital certificate verified by a CA, proving the server's identity (prevents MITM/spoofing). (3) Integrity — TLS uses MAC (Message Authentication Code) to detect any tampering with data in transit. The TLS handshake negotiates cipher suites, exchanges keys, and establishes a secure session before any HTTP data is sent. SSL is deprecated (vulnerable to POODLE, BEAST); TLS 1.2 and 1.3 are current standards.",
-      "explanation_wrong_common": "HTTPS is NOT faster — encryption adds computational overhead (though modern hardware makes it negligible). The port difference (80 vs 443) is a symptom, not the core distinction — the security services are what matter. HTTPS doesn't add a firewall; it encrypts and authenticates the transport layer. A common exam trap: confusing SSL with TLS — SSL is obsolete and insecure; TLS is the modern replacement."
+      "answer": "SLE = Asset Value × Exposure Factor (EF)",
+      "explanation_correct": "SLE is the monetary loss from a single occurrence of a threat. It is the asset's value multiplied by the Exposure Factor (the percentage of the asset value lost in one event). ALE then equals SLE × ARO (annualized rate of occurrence).",
+      "explanation_wrong": "ARO × Asset Value confuses annualized frequency with single-event loss. Total Risk − Residual Risk describes the risk reduced by controls, not a single loss amount."
     },
     {
-      "card_id": "gc_367",
-      "topic": "Secure Protocols and Communications",
+      "card_id": "gc_387",
+      "topic": "Risk Management and Assessment",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is DNSSEC and what security problem does it solve that standard DNS does not address?",
+      "question_text": "After controls are applied, the remaining risk that the organization chooses to accept is called:",
       "choices": [
-        "DNSSEC encrypts DNS queries so that ISPs cannot see which websites a user is visiting",
-        "DNSSEC adds cryptographic digital signatures to DNS records, enabling clients to verify that DNS responses are authentic and have not been tampered with — standard DNS provides no authentication or integrity",
-        "DNSSEC is a firewall that blocks malicious DNS requests from reaching authoritative servers",
-        "DNSSEC is a faster DNS protocol that reduces latency by caching responses locally"
+        "Residual risk",
+        "Inherent risk",
+        "Transferred risk",
+        "Avoided risk"
       ],
-      "answer": "DNSSEC adds cryptographic digital signatures to DNS records, enabling clients to verify that DNS responses are authentic and have not been tampered with — standard DNS provides no authentication or integrity",
-      "explanation_correct": "Standard DNS has no authentication or integrity checking — responses are sent in plaintext, and any entity that can intercept or modify DNS traffic (e.g., via DNS hijacking, cache poisoning, or a MITM attack) can redirect users to malicious servers. DNSSEC (DNS Security Extensions) solves this by digitally signing DNS records using public-key cryptography. The authoritative DNS server signs its records, and resolvers verify the signatures using the public key published in the DNS chain of trust. If a record is modified in transit, the signature won't verify, and the resolver rejects it. DNSSEC provides data origin authentication and integrity — it does NOT provide confidentiality (queries are still plaintext). For encrypted DNS, use DNS-over-HTTPS (DoH) or DNS-over-TLS (DoT).",
-      "explanation_wrong_common": "The most common error is confusing DNSSEC with DNS encryption (DoH/DoT). DNSSEC provides integrity and authentication, NOT confidentiality — DNS queries remain visible to anyone monitoring the network. DoH and DoT encrypt the transport but don't verify record authenticity. DNSSEC is not a firewall or a caching mechanism — it's a cryptographic verification layer. Another trap: DNSSEC doesn't prevent all DNS attacks (e.g., it doesn't stop DDoS against DNS infrastructure)."
+      "answer": "Residual risk",
+      "explanation_correct": "Residual risk is what remains after mitigation controls have reduced inherent risk. Management formally accepts residual risk when residual risk falls within the organization's risk appetite/tolerance.",
+      "explanation_wrong": "Inherent risk is the risk BEFORE controls. Transferred risk has been shifted (e.g., insurance). Avoided risk has been eliminated by ceasing the activity. Only residual risk is 'left over' after mitigation."
     },
     {
-      "card_id": "gc_368",
-      "topic": "Secure Protocols and Communications",
+      "card_id": "gc_388",
+      "topic": "Risk Management and Assessment",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A network administrator needs to securely manage network devices (routers, switches) remotely over an untrusted network. The devices support Telnet and SSH. Which protocol should be used and why?",
+      "question_text": "An analyst computes ALE = $500,000 for a threat. A proposed control would reduce the ARO by half, reducing ALE to $250,000, and costs $60,000/year to operate. Using a cost/benefit (ALE reduction vs control cost) view, is the control justified?",
       "choices": [
-        "Use Telnet because it is simpler and faster, and configure a strong password on each device",
-        "Use SSH (Secure Shell) because it encrypts all traffic including credentials, provides server authentication, and supports key-based authentication, while Telnet sends everything including passwords in plaintext",
-        "Use both — Telnet for routine configuration and SSH for sensitive changes",
-        "Use Telnet but restrict access to only trusted IP addresses using an ACL"
+        "Yes — the control saves $250,000/year in expected loss for a $60,000/year cost, a strong positive return",
+        "No — any control costing more than zero is unjustified",
+        "No — the control must reduce ALE to zero to be justified",
+        "Yes, but only if the control is a technical (not administrative) measure"
       ],
-      "answer": "Use SSH (Secure Shell) because it encrypts all traffic including credentials, provides server authentication, and supports key-based authentication, while Telnet sends everything including passwords in plaintext",
-      "explanation_correct": "SSH (port 22) is the correct choice for remote device management over untrusted networks. It provides: (1) Encryption — all session traffic (commands, output, credentials) is encrypted, preventing eavesdropping. (2) Server authentication — the client verifies the server's host key, detecting MITM attacks. (3) Key-based authentication — instead of passwords, SSH supports public-key authentication (more secure, resistant to brute force). (4) Tunneling/port forwarding — SSH can tunnel other protocols securely. Telnet (port 23) sends everything in plaintext — anyone with a packet sniffer (Wireshark, tcpdump) can capture administrator credentials. Restricting Telnet with ACLs (Option D) doesn't solve the plaintext problem — an attacker on an authorized IP can still sniff credentials. SSH should completely replace Telnet in production environments.",
-      "explanation_wrong_common": "Using Telnet with strong passwords (Option A) is useless — the password is transmitted in plaintext and can be captured. Using Telnet with ACL restrictions (Option D) limits WHO can connect but doesn't protect the session from eavesdropping — an attacker on an authorized network segment can sniff credentials. Using Telnet for 'routine' tasks (Option C) still exposes credentials. The fundamental issue: Telnet lacks encryption, period. No amount of passwords or ACLs fixes that."
+      "answer": "Yes — the control saves $250,000/year in expected loss for a $60,000/year cost, a strong positive return",
+      "explanation_correct": "Risk treatment decisions compare the ALE reduction (benefit) against control cost. Here benefit ($250,000) far exceeds cost ($60,000), so the control is cost-justified. The control type (technical vs administrative) is irrelevant to the financial justification.",
+      "explanation_wrong": "Requiring ALE to reach zero is unrealistic — risk is rarely eliminated, only reduced. Cost is not the only factor, but ignoring a 4:1 benefit ratio would be a poor decision."
     },
     {
-      "card_id": "gc_369",
-      "topic": "Secure Protocols and Communications",
+      "card_id": "gc_389",
+      "topic": "Risk Management and Assessment",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A company needs to establish a secure site-to-site connection between two office locations over the public internet. They want all traffic between the offices to be encrypted and authenticated, and the solution should work transparently for users (no client-side configuration). Which protocol and mode is BEST suited for this requirement?",
+      "question_text": "A small company lacks the staff to run full quantitative risk analysis. The CISO instead ranks threats as High/Medium/Low by likelihood and impact on a matrix. Which statement is correct about this approach?",
       "choices": [
-        "Use TLS/HTTPS for all internal applications, requiring users to access everything via a web browser",
-        "Use IPsec in tunnel mode, which encrypts and authenticates entire IP packets (including headers) between the two site gateways — transparent to end users who simply communicate as if on the same network",
-        "Use SSH port forwarding for each application users need to access remotely",
-        "Use DNSSEC to secure the DNS resolution between the two offices"
+        "It is a qualitative risk assessment — acceptable and faster, though it trades numeric precision for subjectivity",
+        "It is invalid and must be replaced with quantitative ALE figures before any decision",
+        "It is a risk transfer strategy",
+        "It is the same as risk avoidance"
       ],
-      "answer": "Use IPsec in tunnel mode, which encrypts and authenticates entire IP packets (including headers) between the two site gateways — transparent to end users who simply communicate as if on the same network",
-      "explanation_correct": "IPsec (Internet Protocol Security) in tunnel mode is the standard solution for site-to-site VPNs. It operates at Layer 3 (Network layer) and: (1) Encrypts the entire IP packet — both payload and original headers — then wraps it in a new IP packet with the gateway's addresses. (2) Authenticates packets using AH (Authentication Header) or ESP (Encapsulating Security Payload) with HMAC. (3) Establishes Security Associations (SAs) via IKE (Internet Key Exchange) for key management. (4) Is transparent to end users — traffic between offices flows through the VPN tunnel automatically; users don't need VPN client software or special configuration. The gateways handle encryption/decryption. IPsec transport mode encrypts only the payload (used for host-to-host), while tunnel mode encrypts the entire packet (used for site-to-site via gateways).",
-      "explanation_wrong_common": "TLS/HTTPS (Option A) only secures web traffic — it doesn't encrypt all inter-office traffic (file sharing, VoIP, databases). SSH port forwarding (Option C) requires per-application configuration and is not transparent to users. DNSSEC (Option D) secures DNS responses, not network traffic. The key advantage of IPsec tunnel mode: it operates at the network layer, securing ALL traffic between sites transparently, regardless of application protocol."
+      "answer": "It is a qualitative risk assessment — acceptable and faster, though it trades numeric precision for subjectivity",
+      "explanation_correct": "Qualitative risk assessment uses ordinal scales (High/Med/Low likelihood × impact) on a risk matrix. It is a legitimate, widely used method — especially for smaller organizations — because it is faster and cheaper, at the cost of subjective, non-monetary results.",
+      "explanation_wrong": "Quantitative analysis is not mandatory; qualitative is valid for triage and prioritization. Risk transfer (insurance) and risk avoidance (stopping an activity) are treatment options, not assessment methods."
     },
     {
-      "card_id": "gc_370",
-      "topic": "Secure Protocols and Communications",
+      "card_id": "gc_390",
+      "topic": "Risk Management and Assessment",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "An organization needs to secure email communications with the following requirements: (1) Emails between the organization and external partners must be encrypted in transit. (2) The sender's identity must be verifiable and non-repudiable. (3) The organization's mail server must prove its identity to partner mail servers to prevent spoofing. Which combination of protocols and technologies satisfies all three requirements?",
+      "question_text": "A SaaS vendor processes customer PII for your firm. A vendor risk assessment shows the vendor has weak encryption and no incident-response plan, giving a High residual risk that exceeds your risk appetite. The business unit insists the SaaS is essential. Which treatment option BEST balances business need with risk?",
       "choices": [
-        "Use PGP for all three requirements — PGP encrypts email, verifies the sender, and proves server identity",
-        "Use TLS (STARTTLS) for encrypting email in transit between mail servers, S/MIME or PGP for end-to-end encryption and sender digital signatures (non-repudiation), and SPF/DKIM/DMARC for mail server authentication and anti-spoofing",
-        "Use only HTTPS for webmail access, which encrypts everything and authenticates the server",
-        "Use IPsec between all mail servers and rely on strong passwords for sender authentication"
+        "Require the vendor to remediate (strong encryption + IR plan) as a contract condition, and add cyber-insurance to transfer the remainder until remediation is verified",
+        "Accept the High risk silently because the business needs the tool",
+        "Avoid the risk by immediately terminating the contract with no replacement",
+        "Mitigate solely by adding firewall rules on your internal network, ignoring the vendor's gaps"
       ],
-      "answer": "Use TLS (STARTTLS) for encrypting email in transit between mail servers, S/MIME or PGP for end-to-end encryption and sender digital signatures (non-repudiation), and SPF/DKIM/DMARC for mail server authentication and anti-spoofing",
-      "explanation_correct": "Each requirement maps to a specific technology: (1) Transport encryption — STARTTLS upgrades SMTP connections to TLS, encrypting email in transit between mail servers (hop-to-hop). This prevents eavesdropping on the server-to-server path. (2) End-to-end encryption + non-repudiation — S/MIME (uses PKI/X.509 certificates) or PGP (uses web of trust) encrypts the message content end-to-end (only the recipient can decrypt it) AND digitally signs the message with the sender's private key, providing authentication and non-repudiation. TLS alone doesn't provide end-to-end encryption — the mail server can read the plaintext. (3) Server authentication/anti-spoofing — SPF (allows sending server IPs), DKIM (digitally signs email headers with the domain's private key), and DMARC (ties SPF+DKIM results to a policy) collectively prove that the mail server is authorized to send on behalf of the domain and detect/prevent email spoofing. All three layers are needed: TLS for transport, S/MIME/PGP for end-to-end, SPF/DKIM/DMARC for domain authentication.",
-      "explanation_wrong_common": "Option A incorrectly assumes PGP handles all three — PGP provides end-to-end encryption and signatures but doesn't authenticate the mail server (that's SPF/DKIM/DMARC) or encrypt the transport between servers. Option C (HTTPS for webmail) only secures the client-to-server path, not server-to-server delivery — and doesn't provide sender non-repudiation. Option D (IPsec) is impractical for email (requires IPsec between ALL mail servers globally) and passwords don't provide non-repudiation. The key insight: email security requires multiple layers because email traverses multiple hops (sender → sender's server → recipient's server → recipient), each with different security needs."
+      "answer": "Require the vendor to remediate (strong encryption + IR plan) as a contract condition, and add cyber-insurance to transfer the remainder until remediation is verified",
+      "explanation_correct": "The balanced response layers treatments: mitigate by contractually requiring vendor remediation (encryption + IR), and transfer residual exposure via cyber-insurance until the vendor fixes the gaps. This preserves business function while driving risk toward appetite.",
+      "explanation_wrong": "Silent acceptance breaches governance and ignores risk appetite. Avoidance without a replacement halts the business. Internal firewalls do nothing about the vendor's weak encryption and missing IR plan — the gaps are on the vendor's side."
     },
     {
-      "card_id": "gc_371",
-      "topic": "Threats and Attack Vectors",
+      "card_id": "gc_391",
+      "topic": "Business Continuity and Disaster Recovery",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is the difference between phishing and spear phishing?",
+      "question_text": "What is the primary distinction between a Business Continuity Plan (BCP) and a Disaster Recovery Plan (DRP)?",
       "choices": [
-        "Phishing targets individuals; spear phishing targets organizations",
-        "Phishing is a broad, mass-distributed attack using generic emails to trick many recipients, while spear phishing is a targeted attack customized for a specific individual or organization using gathered personal information",
-        "Phishing uses email; spear phishing uses phone calls",
-        "Spear phishing is less dangerous than phishing because it targets fewer people"
+        "A BCP keeps critical business processes running during disruption; a DRP focuses on restoring IT systems and infrastructure after a disaster",
+        "A BCP and a DRP are identical documents with different names",
+        "A BCP only covers natural disasters; a DRP only covers cyberattacks",
+        "A BCP restores data; a DRP manages employee safety"
       ],
-      "answer": "Phishing is a broad, mass-distributed attack using generic emails to trick many recipients, while spear phishing is a targeted attack customized for a specific individual or organization using gathered personal information",
-      "explanation_correct": "Phishing is a 'spray and pray' approach — sending thousands of generic emails (e.g., 'Your account has been compromised, click here') hoping a small percentage will click. It's quantity over quality. Spear phishing is highly targeted — the attacker first gathers intelligence about the target (name, role, colleagues, recent projects) via OSINT, social media, or company websites, then crafts a personalized email that appears credible (e.g., 'Hi John, attached is the Q3 report you requested from Sarah'). Spear phishing has a much higher success rate because the email is tailored and contextually relevant. Whaling is a subset of spear phishing targeting high-profile executives (CEOs, CFOs). Vishing (voice phishing) and smishing (SMS phishing) are variants using different channels.",
-      "explanation_wrong_common": "The channel (email vs phone) doesn't distinguish phishing from spear phishing — both can use any channel. Spear phishing is MORE dangerous, not less, because its targeted nature gives it a much higher click-through rate. The key difference is personalization: phishing is generic and mass-distributed; spear phishing is customized for a specific target using reconnaissance. Understanding this distinction is critical for security awareness training."
+      "answer": "A BCP keeps critical business processes running during disruption; a DRP focuses on restoring IT systems and infrastructure after a disaster",
+      "explanation_correct": "BCP is broad and business-focused: maintaining essential operations and reducing downtime impact across the whole organization. DRP is a technical subset of BCP focused specifically on recovering IT systems, data, and facilities after a disruptive event.",
+      "explanation_wrong": "They are not identical — DRP is a component of BCP. Both cover all hazard types (not split by natural vs cyber). DRP does not manage employee safety; that is part of broader continuity/emergency planning."
     },
     {
-      "card_id": "gc_372",
-      "topic": "Threats and Attack Vectors",
+      "card_id": "gc_392",
+      "topic": "Business Continuity and Disaster Recovery",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is a man-in-the-middle (MITM) attack, and what are two common methods attackers use to execute it?",
+      "question_text": "The Recovery Time Objective (RTO) is BEST defined as:",
       "choices": [
-        "A MITM attack is when an attacker physically steals a computer from the middle of an office",
-        "A MITM attack is when an attacker secretly intercepts and potentially alters communication between two parties who believe they are communicating directly — commonly executed via ARP spoofing/poisoning on LANs or rogue Wi-Fi access points",
-        "A MITM attack is a type of malware that encrypts files and demands payment",
-        "A MITM attack is when an attacker sends phishing emails from the middle of a corporate network"
+        "The maximum acceptable amount of time to restore a system or process after an outage",
+        "The maximum acceptable amount of data loss measured in time",
+        "The total cost of a disaster recovery solution",
+        "The frequency of full backups"
       ],
-      "answer": "A MITM attack is when an attacker secretly intercepts and potentially alters communication between two parties who believe they are communicating directly — commonly executed via ARP spoofing/poisoning on LANs or rogue Wi-Fi access points",
-      "explanation_correct": "In a MITM attack, the attacker positions themselves between two communicating parties (e.g., client and server) and relays, inspects, or modifies the traffic. The victims believe they are communicating directly with each other. Common methods: (1) ARP spoofing/poisoning — on a LAN, the attacker sends fake ARP responses claiming to be the gateway's MAC address, causing victims to send their traffic through the attacker's machine. (2) Rogue Wi-Fi AP — the attacker sets up a fake access point (e.g., 'Free_Airport_WiFi') that victims connect to; all traffic flows through the attacker. Other methods include DNS spoofing (redirecting domain lookups), SSL stripping (downgrading HTTPS to HTTP), and evil twin attacks. Defenses: HTTPS/TLS with HSTS, VPNs, ARP monitoring, certificate pinning, and 802.1X authentication.",
-      "explanation_wrong_common": "MITM is not physical theft, ransomware, or phishing — it's about intercepting communications. A critical point: even if traffic is encrypted, a MITM can still observe metadata (who communicates with whom, timing, sizes). TLS with proper certificate validation prevents most MITM attacks by ensuring the client verifies the server's identity. Without HSTS, an attacker can attempt SSL stripping to downgrade the connection. Understanding the LAN-level techniques (ARP spoofing) vs. Wi-Fi techniques (rogue APs) is important for the exam."
+      "answer": "The maximum acceptable amount of time to restore a system or process after an outage",
+      "explanation_correct": "RTO is the target duration within which a system/process must be restored after disruption to avoid unacceptable consequences. It drives how fast recovery must happen (and thus the DR investment). RPO, by contrast, is the maximum tolerable data loss in time.",
+      "explanation_wrong": "Maximum acceptable data loss in time is the Recovery Point Objective (RPO), not RTO. Cost and backup frequency are operational details, not the definition of RTO."
     },
     {
-      "card_id": "gc_373",
-      "topic": "Threats and Attack Vectors",
+      "card_id": "gc_393",
+      "topic": "Business Continuity and Disaster Recovery",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A company's web application is suddenly receiving an overwhelming volume of legitimate-looking HTTP requests from thousands of different IP addresses simultaneously, causing the server to become unresponsive. The requests appear to come from real browsers with valid headers. What type of attack is this, and what is the BEST immediate mitigation?",
+      "question_text": "A database has an RPO of 1 hour and an RTO of 4 hours. Which backup/replication design meets BOTH objectives with least waste?",
       "choices": [
-        "This is a traditional SYN flood DoS attack; block the source IPs at the firewall",
-        "This is a Layer 7 (application layer) DDoS attack, likely using a botnet; the best immediate mitigation is to route traffic through a DDoS protection service (e.g., Cloudflare, AWS Shield) that can distinguish legitimate from malicious traffic at scale and absorb the volume",
-        "This is a phishing attack; educate users not to click on suspicious links",
-        "This is a SQL injection attack; implement input validation and parameterized queries"
+        "Hourly incremental backups (or near-real-time replication) plus a tested restore procedure that completes within 4 hours",
+        "Daily full backups only, with no restore testing",
+        "Weekly backups and a restore procedure that takes up to 24 hours",
+        "Real-time replication plus a 10-hour restore process"
       ],
-      "answer": "This is a Layer 7 (application layer) DDoS attack, likely using a botnet; the best immediate mitigation is to route traffic through a DDoS protection service (e.g., Cloudflare, AWS Shield) that can distinguish legitimate from malicious traffic at scale and absorb the volume",
-      "explanation_correct": "The key indicators: thousands of different IPs (distributed), legitimate-looking requests with valid browser headers (application layer, not just raw packets), and server becoming unresponsive (denial of service). This is a Layer 7 DDoS attack using a botnet — compromised devices worldwide send HTTP requests that look like real user traffic, exhausting server resources (CPU, memory, connection pools). Unlike a SYN flood (Layer 4, easily filtered by firewalls), Layer 7 attacks are harder to block because each request looks legitimate in isolation. Mitigation: (1) DDoS protection services (Cloudflare, AWS Shield, Akamai) have massive bandwidth capacity to absorb the flood and use behavioral analysis, rate limiting, challenge-response (CAPTCHA), and bot detection to filter malicious traffic. (2) Rate limiting per IP/session. (3) Web Application Firewall (WAF) rules. (4) Auto-scaling to handle legitimate surge traffic. Blocking source IPs is impractical with thousands of distributed sources.",
-      "explanation_wrong_common": "A SYN flood (Option A) is a Layer 4 attack with half-open TCP connections — it doesn't produce legitimate HTTP requests with valid headers, and it's easily mitigated by SYN cookies or firewall rules. This is clearly Layer 7 (application). Phishing (Option C) and SQL injection (Option D) are completely different attack types — phishing targets humans via email, and SQLi targets database queries. The critical insight: Layer 7 DDoS attacks mimic legitimate traffic, making them much harder to filter than volumetric Layer 3/4 attacks."
+      "answer": "Hourly incremental backups (or near-real-time replication) plus a tested restore procedure that completes within 4 hours",
+      "explanation_correct": "RPO of 1 hour means you can lose at most 1 hour of data — so backups/replication must run at least hourly. RTO of 4 hours means restore must finish within 4 hours — so the procedure must be tested to verify that timing. The option pairs both correctly.",
+      "explanation_wrong": "Daily backups breach the 1-hour RPO (up to 24h loss). Weekly backups + 24h restore breach both RPO and RTO. Real-time replication meets RPO but a 10-hour restore breaches RTO."
     },
     {
-      "card_id": "gc_374",
-      "topic": "Threats and Attack Vectors",
+      "card_id": "gc_394",
+      "topic": "Business Continuity and Disaster Recovery",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "An employee receives a phone call from someone claiming to be from the IT help desk. The caller says there's a security issue with the employee's account and asks them to read back their password so it can be 'verified and reset.' The caller knows the employee's name, department, and manager's name. What type of attack is this, and what should the employee do?",
+      "question_text": "An organization has never tested its DRP. An auditor asks which type of test involves actually failing over to the alternate site and processing real transactions, with the most operational risk. Which test is this?",
       "choices": [
-        "This is a phishing email attack; the employee should forward it to the security team and not click any links",
-        "This is a vishing (voice phishing) social engineering attack using pretexting; the employee should refuse to share credentials, verify the caller's identity through an independent channel (e.g., calling the IT help desk number from the company directory), and report the incident to security",
-        "This is a legitimate IT support call since the caller knows personal details; the employee should comply and share their password",
-        "This is a malware attack; the employee should run an antivirus scan on their computer"
+        "Full interruption test",
+        "Tabletop exercise",
+        "Structured walk-through (dry run)",
+        "Parallel test"
       ],
-      "answer": "This is a vishing (voice phishing) social engineering attack using pretexting; the employee should refuse to share credentials, verify the caller's identity through an independent channel (e.g., calling the IT help desk number from the company directory), and report the incident to security",
-      "explanation_correct": "Vishing (voice phishing) uses phone calls to trick victims, often combined with pretexting — creating a plausible scenario (fake IT emergency) to create urgency and compliance. The caller knowing personal details (name, department, manager) is a result of OSINT/reconnaissance from LinkedIn, company websites, or social media — not proof of legitimacy. The correct response: (1) Never share passwords — legitimate IT staff never ask for your password; they reset it through official channels. (2) Verify independently — hang up and call the known IT help desk number from the company directory, not a number provided by the caller. (3) Report the incident — the security team needs to know about active social engineering attempts to warn other employees. This follows the principle: verify through an out-of-band channel. Urgency and authority are classic social engineering triggers designed to bypass rational thinking.",
-      "explanation_wrong_common": "This is not a phishing email (Option A) — it's a phone call, making it vishing, not email phishing. The personal details don't make it legitimate (Option C) — attackers easily gather this info from LinkedIn and corporate websites. Legitimate IT never asks for passwords — they reset them through verified processes. It's not malware (Option D) — no software is involved. The critical principle: no legitimate IT support will ever ask for your password. If asked, it's always social engineering, regardless of how much the caller seems to know."
+      "answer": "Full interruption test",
+      "explanation_correct": "A full interruption test actually shuts down the primary site and shifts operations to the recovery site with real processing — giving the most realistic validation but the highest risk of disrupting the business. Tabletop and walk-throughs are discussion-only; a parallel test runs the recovery site alongside primary without shutting primary down.",
+      "explanation_wrong": "Tabletop/walk-through are paper exercises with no failover. A parallel test keeps the primary running, so it does not interrupt production and carries less risk than a full interruption test."
     },
     {
-      "card_id": "gc_375",
-      "topic": "Threats and Attack Vectors",
+      "card_id": "gc_395",
+      "topic": "Business Continuity and Disaster Recovery",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "A targeted attack against a company's CFO unfolds as follows: (1) The attacker creates a fake LinkedIn profile pretending to be a recruitment consultant. (2) The CFO accepts the connection and has a weeks-long conversation about a job opportunity. (3) The attacker sends a 'job description document' as a PDF — when opened, it silently installs a keylogger. (4) The attacker captures the CFO's banking portal credentials and initiates fraudulent wire transfers. Which term BEST describes this multi-stage attack, and which combination of controls would have been MOST effective at preventing it?",
+      "question_text": "An e-commerce company sets RTO=2h and RPO=15min for its order system, but its only DR strategy is nightly off-site tape backups shipped the next morning. A consultant flags a gap. What is the gap and the most appropriate remediation?",
       "choices": [
-        "This is a standard phishing attack; spam filtering would have prevented it entirely",
-        "This is a spear phishing / watering hole attack combined with malware delivery; the most effective controls would be: security awareness training (recognizing social engineering), application allowlisting (preventing the keylogger from executing), endpoint detection and response (EDR) for behavioral detection, and MFA on banking credentials (preventing account takeover even with stolen passwords)",
-        "This is a DDoS attack; a web application firewall would have stopped it",
-        "This is a SQL injection attack; parameterized queries would have prevented it"
+        "Gap: nightly tapes give ~24h RPO and uncertain multi-hour restore, breaching both RPO (15min) and RTO (2h). Remediate with synchronous or near-real-time replication to a hot standby, plus automated failover and regular restore drills",
+        "Gap: tapes are too expensive. Remediate by switching to weekly backups",
+        "Gap: the RTO and RPO are unrealistic. Remediate by relaxing RPO to 24h to match tapes",
+        "Gap: tape is illegal for e-commerce. Remediate by using disk-only local backups"
       ],
-      "answer": "This is a spear phishing / watering hole attack combined with malware delivery; the most effective controls would be: security awareness training (recognizing social engineering), application allowlisting (preventing the keylogger from executing), endpoint detection and response (EDR) for behavioral detection, and MFA on banking credentials (preventing account takeover even with stolen passwords)",
-      "explanation_correct": "This is a sophisticated spear phishing attack (targeted at a specific high-value individual — the CFO, making it also a 'whaling' variant). The attacker used social engineering (fake recruiter persona, trust-building over weeks) as the delivery mechanism for malware (keylogger in a PDF). Effective defenses require defense in depth: (1) Security awareness training — the CFO should be trained to verify recruiters independently and treat unsolicited documents with suspicion. (2) Application allowlisting — prevents unknown executables (the keylogger) from running, even if the PDF exploit succeeds. (3) EDR — detects anomalous behavior (keylogger capturing keystrokes, unusual network connections to attacker infrastructure). (4) MFA on banking credentials — even if the keylogger captures the password, the attacker cannot authenticate without the second factor. No single control is sufficient; the attack is designed to bypass any individual defense. Spam filtering alone fails because the emails come from a legitimate LinkedIn conversation, not a spam source.",
-      "explanation_wrong_common": "Spam filtering (Option A) alone fails — the malware came through a trusted LinkedIn connection, not traditional spam channels. DDoS (Option C) and SQL injection (Option D) are completely unrelated attack types. The critical lesson: sophisticated, targeted attacks use multiple stages (reconnaissance → social engineering → malware delivery → credential theft → fraud), and each stage requires a different defensive control. Relying on any single control creates a single point of failure. MFA is particularly crucial as a last line of defense — it can stop the attack even when earlier controls fail."
+      "answer": "Gap: nightly tapes give ~24h RPO and uncertain multi-hour restore, breaching both RPO (15min) and RTO (2h). Remediate with synchronous or near-real-time replication to a hot standby, plus automated failover and regular restore drills",
+      "explanation_correct": "Nightly tapes can lose up to ~24 hours of data (far exceeding a 15-min RPO) and tape restore is slow and unverified (likely exceeding a 2h RTO). The correct fix is near-real-time replication to a hot/standby site with automated, tested failover to meet both objectives.",
+      "explanation_wrong": "Relaxing objectives to match weak controls is backwards — objectives should drive controls, not vice versa. Disk-only local backups still don't meet RPO/RTO if they're nightly and local-only. Tape isn't illegal; it's simply inadequate for these objectives."
     },
     {
-      "card_id": "gc_376",
-      "topic": "Data Security and Privacy",
+      "card_id": "gc_396",
+      "topic": "Incident Response and Forensics",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is data loss prevention (DLP), and what are the three primary deployment modes?",
+      "question_text": "Which is the correct order of the standard NIST incident-response lifecycle phases?",
       "choices": [
-        "DLP is a backup system that prevents data loss by creating regular copies of files",
-        "DLP is a set of tools and processes that detect and prevent sensitive data from leaving the organization's control, deployed as network-based (monitoring traffic), endpoint-based (monitoring devices), and cloud-based (monitoring SaaS/cloud storage)",
-        "DLP is a firewall that blocks all outbound internet traffic to prevent data exfiltration",
-        "DLP is an encryption tool that scrambles data so it cannot be read if stolen"
+        "Preparation > Detection & Analysis > Containment, Eradication & Recovery > Post-incident activity",
+        "Detection > Eradication > Preparation > Containment",
+        "Containment > Recovery > Analysis > Preparation",
+        "Preparation > Recovery > Detection > Eradication"
       ],
-      "answer": "DLP is a set of tools and processes that detect and prevent sensitive data from leaving the organization's control, deployed as network-based (monitoring traffic), endpoint-based (monitoring devices), and cloud-based (monitoring SaaS/cloud storage)",
-      "explanation_correct": "DLP (Data Loss Prevention) identifies, monitors, and protects sensitive data (PII, financial records, intellectual property, health data) from unauthorized exfiltration or exposure. The three deployment modes: (1) Network-based DLP — sits at network egress points (gateways, proxies) and inspects traffic for sensitive data patterns (e.g., credit card numbers, SSNs) leaving the network via email, web uploads, or file transfers. (2) Endpoint-based DLP — installed on workstations/laptops, monitors user actions like copying files to USB drives, printing, or uploading to personal cloud storage. Can block or alert on policy violations. (3) Cloud-based DLP — integrates with cloud services (Google Workspace, Microsoft 365, Salesforce) to monitor and control data stored in or moving through SaaS platforms. DLP uses content analysis (regex patterns, keyword matching, exact data matching) and context (who, what, where, when) to classify and protect data.",
-      "explanation_wrong_common": "DLP is NOT a backup system (Option A) — backups preserve data availability; DLP prevents data from going where it shouldn't. DLP is not a firewall (Option C) — firewalls filter network traffic by rules; DLP inspects data content. DLP is not just encryption (Option D) — encryption is one control, but DLP's core function is detection and prevention of unauthorized data movement. A common exam trap: confusing DLP with backups or encryption. DLP is about monitoring and controlling data flow, not preserving or scrambling data."
+      "answer": "Preparation > Detection & Analysis > Containment, Eradication & Recovery > Post-incident activity",
+      "explanation_correct": "NIST SP 800-61 defines four phases: Preparation (build capability), Detection & Analysis (identify and triage), Containment/Eradication/Recovery (limit damage, remove threat, restore), and Post-incident activity (lessons learned). Preparation always comes first and underpins every other phase.",
+      "explanation_wrong": "Any order that puts Preparation later is wrong — you cannot detect or contain well without prior preparation. Eradication before containment is unsafe; the threat can spread while you clean up."
     },
     {
-      "card_id": "gc_377",
-      "topic": "Data Security and Privacy",
+      "card_id": "gc_397",
+      "topic": "Incident Response and Forensics",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is the difference between data in transit, data at rest, and data in use, and what security control is typically applied to each state?",
+      "question_text": "In digital forensics, what does establishing a 'chain of custody' primarily ensure?",
       "choices": [
-        "All three states require the same encryption method — AES-256",
-        "Data in transit (moving across networks) is protected by TLS/IPsec encryption; data at rest (stored on disk/database) is protected by full disk encryption (e.g., AES, BitLocker); data in use (being processed in memory) is protected by controls like secure enclaves, TPM, or homomorphic encryption",
-        "Data in transit is stored on SSDs; data at rest moves through networks; data in use is backed up to the cloud",
-        "Only data at rest needs encryption; data in transit and data in use are inherently secure"
+        "That evidence is accounted for at every transfer, preserving its integrity and admissibility in legal proceedings",
+        "That the evidence is encrypted at rest",
+        "That the forensic investigator is certified",
+        "That backups are taken before analysis"
       ],
-      "answer": "Data in transit (moving across networks) is protected by TLS/IPsec encryption; data at rest (stored on disk/database) is protected by full disk encryption (e.g., AES, BitLocker); data in use (being processed in memory) is protected by controls like secure enclaves, TPM, or homomorphic encryption",
-      "explanation_correct": "Data exists in three states, each requiring different protections: (1) Data in transit (data in motion) — data moving across networks (internet, LAN, wireless). Protected by transport encryption: TLS for web traffic, IPsec for VPNs, SSH for remote management. Prevents eavesdropping and MITM attacks. (2) Data at rest — data stored on physical media (HDDs, SSDs, databases, backups). Protected by encryption: full disk encryption (BitLocker, FileVault, LUKS), database encryption (TDE), or file-level encryption. Prevents data exposure if media is stolen or improperly disposed of. (3) Data in use — data being actively processed in RAM, CPU registers, or cache. This is the hardest state to protect because the data must be in plaintext to be processed. Controls: secure enclaves (Intel SGX, ARM TrustZone), TPM (Trusted Platform Module) for key storage, and emerging technologies like homomorphic encryption (process encrypted data without decrypting) and confidential computing.",
-      "explanation_wrong_common": "The most common error is thinking all three states use the same encryption — they don't, because the threat models differ. Data in transit faces network interception; data at rest faces physical theft; data in use faces memory scraping (e.g., by malware). Another misconception (Option D): data in transit and in use are NOT inherently secure — unencrypted network traffic can be sniffed, and data in memory can be scraped by malware. Each state needs specific, appropriate controls."
+      "answer": "That evidence is accounted for at every transfer, preserving its integrity and admissibility in legal proceedings",
+      "explanation_correct": "Chain of custody documents who handled the evidence, when, where, and why, at each handoff. Combined with hashing to prove integrity, it ensures evidence is untampered and legally admissible. Encryption and certification are good practice but are not the purpose of chain of custody.",
+      "explanation_wrong": "Encryption protects confidentiality, not provenance. Certification concerns the examiner, not the evidence. Backups are a precaution, not a substitute for documenting evidence handling."
     },
     {
-      "card_id": "gc_378",
-      "topic": "Data Security and Privacy",
+      "card_id": "gc_398",
+      "topic": "Incident Response and Forensics",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A healthcare organization stores patient records containing names, addresses, social security numbers, and medical histories. They need to share a dataset with a research partner for analysis while protecting patient privacy. Which technique allows sharing the data for analysis WITHOUT exposing individual patients' identities?",
+      "question_text": "A SOC analyst detects an active intrusion exfiltrating data. Which action should occur FIRST to limit damage while preserving forensic evidence and business operations?",
       "choices": [
-        "Encrypt the dataset with AES-256 and share the encryption key with the research partner",
-        "Apply data de-identification/anonymization — remove or pseudonymize direct identifiers (names, SSNs) and generalize indirect identifiers (dates, zip codes) to prevent re-identification of individuals",
-        "Share the full dataset but require the research partner to sign a non-disclosure agreement (NDA)",
-        "Compress the dataset with a password-protected ZIP file and email it to the researcher"
+        "Contain the incident (e.g., isolate affected hosts) while preserving volatile memory before powering off, per the IR plan",
+        "Immediately power off all affected servers to stop the attack",
+        "Wait for full forensic analysis before touching any system",
+        "Post details of the attack on social media to warn others"
       ],
-      "answer": "Apply data de-identification/anonymization — remove or pseudonymize direct identifiers (names, SSNs) and generalize indirect identifiers (dates, zip codes) to prevent re-identification of individuals",
-      "explanation_correct": "De-identification (anonymization) protects privacy by removing or transforming personally identifiable information before sharing. The process: (1) Remove direct identifiers — names, SSNs, email addresses, phone numbers. (2) Pseudonymize or generalize indirect identifiers — replace exact dates with year only, generalize zip codes to first 3 digits, aggregate ages into ranges. This prevents re-identification — the process of combining 'anonymized' data with external datasets to identify individuals. HIPAA's Safe Harbor method specifies 18 identifiers to remove. HIPAA's Expert Determination method requires a statistician to certify that re-identification risk is 'very small.' Encryption (Option A) is reversible — the partner could decrypt and see all PII. An NDA (Option C) is a legal control, not a technical one — it doesn't prevent accidental or intentional exposure. Proper anonymization allows the research partner to perform statistical analysis on patterns without accessing individual identities.",
-      "explanation_wrong_common": "Encryption (Option A) is the wrong tool here — the research partner needs to analyze the data, so they must decrypt it, exposing all PII. Encryption protects data in transit/at rest, not during analysis. An NDA (Option C) provides legal recourse but no technical protection — if the partner's systems are breached, PII is exposed. ZIP passwords (Option D) are trivially crackable and email is not secure. The key insight: when sharing data for analysis, you need anonymization/de-identification, not just encryption — the recipient must be able to use the data without seeing individual identities."
+      "answer": "Contain the incident (e.g., isolate affected systems) while preserving volatile memory before powering off, per the IR plan",
+      "explanation_correct": "Containment stops the bleeding — isolate hosts from the network — but evidence like RAM contents are volatile, so capture memory before shutdown. This balances limiting damage with preserving evidence, following the prepared IR plan.",
+      "explanation_wrong": "Powering off destroys volatile evidence and may trigger anti-forensic logic in malware. Waiting leaves data exfiltrating. Public disclosure before containment and legal review is inappropriate."
     },
     {
-      "card_id": "gc_379",
-      "topic": "Data Security and Privacy",
+      "card_id": "gc_399",
+      "topic": "Incident Response and Forensics",
       "difficulty": "medium",
       "question_type": "scenario_mcq",
-      "question_text": "A company's data classification policy defines four tiers: Public, Internal, Confidential, and Restricted. An employee copies a Confidential financial report onto a personal USB drive to work from home. The company has endpoint DLP installed. What should the DLP system do, and what additional policy control should be in place to prevent this?",
+      "question_text": "Why is volatile memory (RAM) typically collected BEFORE disk imaging during live forensic collection of a running suspect system?",
       "choices": [
-        "The DLP system should log the action but take no action; the employee should be trusted to keep the data safe at home",
-        "The DLP system should detect the Confidential data being copied to a removable device and either block the transfer or alert the security team; additionally, endpoint policy should disable or restrict USB mass storage for non-approved devices (device control)",
-        "The DLP system should encrypt the USB drive automatically and allow the transfer",
-        "The DLP system should format the USB drive to prevent any data from being stored"
+        "RAM holds process lists, network connections, encryption keys, and malware that vanish on power-off; once lost they cannot be recovered, so the order of volatility (most volatile first) governs collection",
+        "RAM is larger than disk and takes longer to image",
+        "Disk imaging is illegal without a warrant, while RAM is not",
+        "RAM collection does not require any tools"
       ],
-      "answer": "The DLP system should detect the Confidential data being copied to a removable device and either block the transfer or alert the security team; additionally, endpoint policy should disable or restrict USB mass storage for non-approved devices (device control)",
-      "explanation_correct": "Endpoint DLP monitors data movement on devices and can detect when classified data (Confidential financial reports) is being copied to removable media (USB drives). Depending on policy configuration, DLP can: (1) Block the transfer entirely (preventive mode), (2) Allow but alert the security team (detective mode), or (3) Require manager approval. Copying Confidential data to a personal USB drive is a policy violation — the data is leaving the organization's controlled environment, creating risk of loss, theft, or unauthorized access. The additional control — device control/USB restriction — prevents non-approved USB mass storage devices from being used at all. This can be implemented via Group Policy (Windows), MDM (mobile), or endpoint security platforms. Approved encrypted USB drives can be allowed via allowlisting specific device IDs. Together, DLP (content-aware) + device control (hardware-level) provide defense in depth for removable media.",
-      "explanation_wrong_common": "Simply logging without action (Option A) defeats the purpose of DLP — a Confidential report on a personal USB drive is a significant risk (USB drives are easily lost/stolen). Encrypting the USB (Option C) doesn't address the policy violation — the employee still has organizational data on personal, unmanaged media. Formatting the USB (Option D) is unnecessarily destructive and would affect legitimate data. The right approach combines DLP (detects and blocks based on data classification) with device control (restricts USB hardware at the endpoint level). Data classification policies must be enforced technically, not just on paper."
+      "answer": "RAM holds process lists, network connections, encryption keys, and malware that vanish on power-off; once lost they cannot be recovered, so the order of volatility (most volatile first) governs collection",
+      "explanation_correct": "Forensics follows the order of volatility — collect the most ephemeral data first. RAM contents (running processes, network state, encryption keys, in-memory malware) are lost the instant power is removed, so they are captured before non-volatile disk imaging.",
+      "explanation_wrong": "Disk is typically larger than RAM, but size is not the reason for ordering. Both RAM and disk collection can require legal authorization. RAM collection absolutely requires specialized tools (e.g., memory dumpers)."
     },
     {
-      "card_id": "gc_380",
-      "topic": "Data Security and Privacy",
+      "card_id": "gc_400",
+      "topic": "Incident Response and Forensics",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "An organization must implement a comprehensive data protection strategy covering: (1) Customer PII must be encrypted whenever stored. (2) PII must be masked when displayed to customer service representatives in the call center. (3) PII exported to a third-party analytics vendor must be anonymized. (4) All access to PII must be logged and attributable to specific individuals. (5) PII must be automatically deleted after 7 years per retention policy. Which set of controls collectively satisfies all five requirements?",
+      "question_text": "During a breach, an analyst wants to investigate and copies log files onto a personal USB drive, edits them in a text editor to 'clean up' timestamps, then hands the drive to legal. At trial the evidence is challenged. What is the core forensic failure and how should it have been handled?",
       "choices": [
-        "Install a firewall, use antivirus, enable logging, and create a backup schedule",
-        "Implement: database-level encryption (TDE) for requirement (1), dynamic data masking for (2), data anonymization/de-identification for (3), database audit logging with individual user accounts for (4), and automated data retention/deletion policies with scheduled purge jobs for (5)",
-        "Use full disk encryption on all servers and rely on the database application to handle masking, anonymization, logging, and deletion",
-        "Encrypt all PII with AES-256 and share the key with all employees who need access; delete old data manually when notified"
+        "Failure to preserve integrity: evidence was altered and provenance lost. Correct handling is to image originals with a write-blocker, compute and record hashes (before/after), maintain chain of custody, and work only on verified copies — never edit originals",
+        "The only failure was using a USB drive instead of a network share",
+        "The failure was investigating at all without a PhD in forensics",
+        "The failure was using a text editor instead of a spreadsheet"
       ],
-      "answer": "Implement: database-level encryption (TDE) for requirement (1), dynamic data masking for (2), data anonymization/de-identification for (3), database audit logging with individual user accounts for (4), and automated data retention/deletion policies with scheduled purge jobs for (5)",
-      "explanation_correct": "Each requirement needs a specific control: (1) Encryption at rest — Transparent Data Encryption (TDE) encrypts the database files at the storage level, protecting PII if the database files or backups are stolen. Alternatively, column-level encryption for specific PII fields. (2) Dynamic data masking — the database automatically masks sensitive fields (e.g., showing only last 4 digits of SSN: XXX-XX-1234) for specific roles/users in real time, without modifying the underlying data. Call center reps see masked data; authorized roles see full data. (3) Data anonymization — remove/pseudonymize identifiers before export so the analytics vendor cannot re-identify individuals. This is different from masking (which is reversible for authorized users) — anonymization is irreversible. (4) Audit logging with individual accountability — each user has a unique account (no shared accounts); the database logs every query accessing PII with user ID, timestamp, and action. This enables attribution and satisfies compliance requirements (GDPR, HIPAA). (5) Automated retention — scheduled jobs scan for records past the 7-year retention period and automatically delete/anonymize them, with audit logs of deletions. Manual deletion is unreliable and non-compliant.",
-      "explanation_wrong_common": "Option A (firewall + antivirus + logging + backups) addresses none of the five specific requirements — these are generic infrastructure controls, not data protection controls. Option C (full disk encryption + rely on the app) is insufficient — FDE doesn't provide field-level encryption, masking, or anonymization, and 'relying on the app' is vague and unenforceable. Option D (shared encryption key) is a major security failure — sharing keys with all employees means any breach exposes all PII, and manual deletion is unreliable. The critical insight: data protection requires a layered approach where each requirement maps to a specific, purpose-built control. Generic security controls (firewalls, antivirus) don't substitute for data-centric controls (masking, anonymization, retention automation)."
+      "answer": "Failure to preserve integrity: evidence was altered and provenance lost. Correct handling is to image originals with a write-blocker, compute and record hashes (before/after), maintain chain of custody, and work only on verified copies — never edit originals",
+      "explanation_correct": "Editing timestamps and storing on an unmanaged personal USB destroys integrity and provenance, rendering the evidence inadmissible. Proper practice: use a write-blocker to image originals, hash the image (record hashes before and after handling), keep a chain of custody, and analyze only verified copies while the originals remain untouched.",
+      "explanation_wrong": "The medium (USB vs network) is secondary — integrity and provenance are the real issues. Qualifications matter but do not fix tampered evidence. The tool choice is irrelevant if the data has already been altered."
     }
   ],
   "scheduling_updates": [
     {
-      "card_id": "gc_361",
-      "next_due_at": "2026-12-06T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_362",
-      "next_due_at": "2026-12-06T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_363",
+      "card_id": "gc_381",
       "next_due_at": "2026-12-07T00:00:00+08:00"
     },
     {
-      "card_id": "gc_364",
+      "card_id": "gc_382",
       "next_due_at": "2026-12-07T00:00:00+08:00"
     },
     {
-      "card_id": "gc_365",
+      "card_id": "gc_383",
       "next_due_at": "2026-12-08T00:00:00+08:00"
     },
     {
-      "card_id": "gc_366",
-      "next_due_at": "2026-12-06T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_367",
-      "next_due_at": "2026-12-06T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_368",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_369",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_370",
+      "card_id": "gc_384",
       "next_due_at": "2026-12-08T00:00:00+08:00"
     },
     {
-      "card_id": "gc_371",
-      "next_due_at": "2026-12-06T00:00:00+08:00"
+      "card_id": "gc_385",
+      "next_due_at": "2026-12-09T00:00:00+08:00"
     },
     {
-      "card_id": "gc_372",
-      "next_due_at": "2026-12-06T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_373",
+      "card_id": "gc_386",
       "next_due_at": "2026-12-07T00:00:00+08:00"
     },
     {
-      "card_id": "gc_374",
+      "card_id": "gc_387",
       "next_due_at": "2026-12-07T00:00:00+08:00"
     },
     {
-      "card_id": "gc_375",
+      "card_id": "gc_388",
       "next_due_at": "2026-12-08T00:00:00+08:00"
     },
     {
-      "card_id": "gc_376",
-      "next_due_at": "2026-12-06T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_377",
-      "next_due_at": "2026-12-06T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_378",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_379",
-      "next_due_at": "2026-12-07T00:00:00+08:00"
-    },
-    {
-      "card_id": "gc_380",
+      "card_id": "gc_389",
       "next_due_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_390",
+      "next_due_at": "2026-12-09T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_391",
+      "next_due_at": "2026-12-07T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_392",
+      "next_due_at": "2026-12-07T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_393",
+      "next_due_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_394",
+      "next_due_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_395",
+      "next_due_at": "2026-12-09T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_396",
+      "next_due_at": "2026-12-07T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_397",
+      "next_due_at": "2026-12-07T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_398",
+      "next_due_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_399",
+      "next_due_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "card_id": "gc_400",
+      "next_due_at": "2026-12-09T00:00:00+08:00"
     }
   ]
 }
