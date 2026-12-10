@@ -1,406 +1,406 @@
 {
   "cards": [
     {
-      "card_id": "gc_401",
-      "topic": "Security Controls",
-      "difficulty": "easy",
-      "question_type": "definition",
-      "question_text": "Which type of security control is a firewall rule that blocks port 3389 from the internet?",
-      "choices": [
-        "Technical control",
-        "Managerial control",
-        "Operational control",
-        "Physical control"
-      ],
-      "answer": "Technical control",
-      "explanation_correct": "A firewall rule is a technical (logical) control \u2014 it is implemented through hardware or software to enforce security. Technical controls operate at the system or network layer, unlike managerial controls (policies), operational controls (procedures/people), or physical controls (locks, fences).",
-      "explanation_wrong": "Managerial controls are policies and risk assessments. Operational controls involve people and day-to-day procedures (e.g., awareness training). Physical controls are tangible barriers like locks and guards. A firewall rule is software-based enforcement, making it technical."
-    },
-    {
-      "card_id": "gc_402",
-      "topic": "Security Controls",
-      "difficulty": "easy",
-      "question_type": "definition",
-      "question_text": "A security awareness training program for all employees is an example of which control type?",
-      "choices": [
-        "Operational control",
-        "Technical control",
-        "Physical control",
-        "Managerial control"
-      ],
-      "answer": "Operational control",
-      "explanation_correct": "Security awareness training is an operational control because it involves people and day-to-day processes. Operational controls are implemented by individuals rather than through technology (technical), policies (managerial), or physical barriers.",
-      "explanation_wrong": "Technical controls use hardware/software (firewalls, encryption). Managerial controls are strategic policies and plans. Physical controls are tangible barriers. Training relies on human behavior and procedures, placing it squarely in the operational category."
-    },
-    {
-      "card_id": "gc_403",
-      "topic": "Security Controls",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "An organization installs biometric door locks, writes an access policy, and deploys a SIEM to monitor logs. Which correctly maps these to control types?",
-      "choices": [
-        "Biometric = physical, Policy = managerial, SIEM = technical",
-        "Biometric = technical, Policy = operational, SIEM = managerial",
-        "Biometric = operational, Policy = technical, SIEM = physical",
-        "Biometric = managerial, Policy = physical, SIEM = operational"
-      ],
-      "answer": "Biometric = physical, Policy = managerial, SIEM = technical",
-      "explanation_correct": "Biometric door locks are physical controls (tangible access barriers). The access policy is a managerial control (strategic governance document). A SIEM is a technical control (software-based monitoring and analysis tool).",
-      "explanation_wrong": "Biometrics can have technical components but as a door lock they are primarily physical. Policies are always managerial, not operational. SIEMs are software tools, making them technical, not managerial or operational."
-    },
-    {
-      "card_id": "gc_404",
-      "topic": "Security Controls",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "A company classifies controls as preventive, detective, or corrective. A log review process discovers unauthorized access after it happens. Which control function does this represent?",
-      "choices": [
-        "Detective control",
-        "Preventive control",
-        "Corrective control",
-        "Compensating control"
-      ],
-      "answer": "Detective control",
-      "explanation_correct": "Log review that identifies unauthorized access after the fact is a detective control \u2014 it detects incidents that have already occurred. Preventive controls stop incidents before they happen; corrective controls restore systems after an incident; compensating controls provide alternative protection when primary controls aren't feasible.",
-      "explanation_wrong": "Preventive controls block incidents proactively (e.g., firewalls). Corrective controls fix damage post-incident (e.g., restoring from backup). Compensating controls are alternatives when primary controls can't be applied. Log review identifies after-the-fact, so it's detective."
-    },
-    {
-      "card_id": "gc_405",
-      "topic": "Security Controls",
-      "difficulty": "hard",
-      "question_type": "case_study",
-      "question_text": "A hospital cannot install antivirus on legacy medical devices running Windows XP. Instead, they isolate these devices on a dedicated VLAN with strict firewall rules and monitor all traffic with an IDS. What control strategy is being applied, and what is the VLAN/firewall's control classification?",
-      "choices": [
-        "Compensating control strategy; VLAN/firewall = technical preventive, IDS = technical detective",
-        "Corrective control strategy; VLAN/firewall = operational preventive, IDS = managerial detective",
-        "Preventive control strategy; VLAN/firewall = physical preventive, IDS = technical corrective",
-        "Deterrent control strategy; VLAN/firewall = technical corrective, IDS = operational preventive"
-      ],
-      "answer": "Compensating control strategy; VLAN/firewall = technical preventive, IDS = technical detective",
-      "explanation_correct": "Because the primary control (antivirus) cannot be installed, the organization uses compensating controls \u2014 alternative measures that provide equivalent risk reduction. The VLAN segmentation and firewall rules are technical preventive controls (they block unauthorized traffic). The IDS is a technical detective control (it monitors for suspicious activity). This layered approach compensates for the inability to patch the legacy systems.",
-      "explanation_wrong": "This is not corrective (no system restoration is happening), not purely preventive (IDS detects, not prevents), and not deterrent (it doesn't merely discourage). The VLAN/firewall are technical (software/network-based), not physical or operational. The IDS detects post-event, making it detective."
-    },
-    {
-      "card_id": "gc_406",
-      "topic": "CIA Triad",
-      "difficulty": "easy",
-      "question_type": "definition",
-      "question_text": "Which CIA triad principle ensures that data has not been altered or destroyed in an unauthorized manner?",
-      "choices": [
-        "Integrity",
-        "Confidentiality",
-        "Availability",
-        "Authentication"
-      ],
-      "answer": "Integrity",
-      "explanation_correct": "Integrity ensures that data remains accurate, complete, and unaltered by unauthorized parties. Hashing and digital signatures are common mechanisms to verify integrity. Confidentiality protects data from unauthorized access, and availability ensures systems are accessible when needed.",
-      "explanation_wrong": "Confidentiality prevents unauthorized disclosure (e.g., encryption). Availability ensures systems are up and accessible. Authentication verifies identity but is not part of the CIA triad itself. Only integrity specifically addresses unauthorized alteration."
-    },
-    {
-      "card_id": "gc_407",
-      "topic": "CIA Triad",
-      "difficulty": "easy",
-      "question_type": "definition",
-      "question_text": "A DDoS attack that floods a web server with traffic until it stops responding primarily violates which CIA triad principle?",
-      "choices": [
-        "Availability",
-        "Confidentiality",
-        "Integrity",
-        "Non-repudiation"
-      ],
-      "answer": "Availability",
-      "explanation_correct": "A DDoS attack overwhelms a system's resources, making it unavailable to legitimate users. This directly violates the availability principle of the CIA triad. The data may remain confidential and intact \u2014 the attack targets uptime and accessibility.",
-      "explanation_wrong": "Confidentiality is about preventing unauthorized access to data. Integrity is about preventing unauthorized modification. Non-repudiation is about proving origin. A DDoS doesn't steal or alter data \u2014 it denies service, making availability the violated principle."
-    },
-    {
-      "card_id": "gc_408",
-      "topic": "CIA Triad",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "A database administrator notices that salary records in the HR database have been modified without authorization. An audit trail shows the change was made by a compromised service account. Which CIA principle was violated, and what would have best prevented the unauthorized modification?",
-      "choices": [
-        "Integrity violated; file integrity monitoring (FIM) with hash verification would have detected/prevented it",
-        "Confidentiality violated; disk encryption would have prevented it",
-        "Availability violated; a backup system would have prevented it",
-        "Authentication violated; a stronger password policy would have prevented it"
-      ],
-      "answer": "Integrity violated; file integrity monitoring (FIM) with hash verification would have detected/prevented it",
-      "explanation_correct": "Unauthorized modification of data is a violation of integrity. File integrity monitoring (FIM) uses cryptographic hashes to detect changes \u2014 if the hash of the salary records changed, FIM would alert administrators immediately. While stronger authentication on the service account is also important, the CIA violation here is specifically integrity.",
-      "explanation_wrong": "Confidentiality was not violated (the data wasn't disclosed, it was modified). Availability was not violated (the system was still up). While authentication failures enabled the breach, the CIA principle violated is integrity. Disk encryption protects confidentiality, not integrity."
-    },
-    {
-      "card_id": "gc_409",
-      "topic": "CIA Triad",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "An organization encrypts all customer data at rest and in transit, implements automatic failover to a disaster recovery site, and uses digital signatures on all financial transactions. Which CIA principles are being addressed, respectively?",
-      "choices": [
-        "Confidentiality, Availability, Integrity",
-        "Integrity, Confidentiality, Availability",
-        "Availability, Integrity, Confidentiality",
-        "Confidentiality, Integrity, Availability"
-      ],
-      "answer": "Confidentiality, Availability, Integrity",
-      "explanation_correct": "Encryption protects confidentiality (prevents unauthorized access to data). Automatic failover to a DR site addresses availability (ensures systems remain accessible during outages). Digital signatures protect integrity (verify data hasn't been altered and prove the sender's identity).",
-      "explanation_wrong": "The order must match the controls listed: encryption \u2192 confidentiality, failover \u2192 availability, digital signatures \u2192 integrity. Any other ordering misattributes the control to the wrong principle."
-    },
-    {
-      "card_id": "gc_410",
-      "topic": "CIA Triad",
-      "difficulty": "hard",
-      "question_type": "case_study",
-      "question_text": "A financial services firm must balance all three CIA triad principles for a trading platform. Traders demand sub-millisecond latency (availability/performance), regulators require immutable audit logs (integrity), and client data must be encrypted (confidentiality). Encryption adds 2ms latency. Which approach BEST balances these competing requirements?",
-      "choices": [
-        "Encrypt data at rest only; use append-only log architecture for audit trails; prioritize network optimization for in-transit trading data",
-        "Encrypt everything in transit and at rest regardless of latency; accept the performance impact",
-        "Skip encryption for speed; rely only on network segmentation for confidentiality",
-        "Encrypt all data but disable audit logging to reduce latency to acceptable levels"
-      ],
-      "answer": "Encrypt data at rest only; use append-only log architecture for audit trails; prioritize network optimization for in-transit trading data",
-      "explanation_correct": "This approach balances all three principles: encrypting at rest protects confidentiality without adding in-transit latency; append-only logs (WORM \u2014 write once, read many) ensure integrity of audit trails without performance impact; network optimization (segmentation, dedicated low-latency links) maintains availability. Encrypting data in transit on a sub-millisecond trading platform would violate availability requirements, so at-rest encryption with network-level protection for transit is the pragmatic compromise.",
-      "explanation_wrong": "Encrypting everything regardless of latency would violate the sub-millisecond availability requirement. Skipping encryption entirely fails confidentiality obligations. Disabling audit logging fails regulatory integrity requirements. The balanced approach addresses each principle where it has the least negative impact on the others."
-    },
-    {
-      "card_id": "gc_411",
-      "topic": "AAA and Non-repudiation",
-      "difficulty": "easy",
-      "question_type": "definition",
-      "question_text": "What is the primary difference between authentication and authorization?",
-      "choices": [
-        "Authentication verifies identity; authorization determines what an authenticated user is allowed to do",
-        "Authentication determines permissions; authorization verifies identity",
-        "Authentication encrypts data; authorization decrypts data",
-        "Authentication logs activity; authorization enforces policies"
-      ],
-      "answer": "Authentication verifies identity; authorization determines what an authenticated user is allowed to do",
-      "explanation_correct": "Authentication answers 'Who are you?' by verifying identity (e.g., passwords, biometrics, tokens). Authorization answers 'What can you do?' by determining the permissions and access rights of an authenticated user (e.g., RBAC, ABAC). They are sequential: you must authenticate before authorization can be applied.",
-      "explanation_wrong": "The options that swap the definitions are reversed \u2014 authentication never determines permissions, and authorization never verifies identity. Authentication doesn't encrypt/decrypt data. While authorization enforces policies, authentication doesn't log activity (that's accountability/auditing)."
-    },
-    {
-      "card_id": "gc_412",
-      "topic": "AAA and Non-repudiation",
-      "difficulty": "easy",
-      "question_type": "definition",
-      "question_text": "Non-repudiation prevents a sender from denying they sent a message. Which mechanism provides the strongest non-repudiation?",
-      "choices": [
-        "Digital signatures using asymmetric cryptography",
-        "Symmetric encryption with a shared secret key",
-        "Password-based authentication",
-        "Network firewall rules"
-      ],
-      "answer": "Digital signatures using asymmetric cryptography",
-      "explanation_correct": "Digital signatures use the sender's private key to sign a message, and the recipient verifies it with the sender's public key. Since only the sender has the private key, they cannot deny having signed it. This provides strong non-repudiation. Symmetric encryption uses a shared key that both parties possess, so either could have created the message \u2014 no non-repudiation.",
-      "explanation_wrong": "Symmetric encryption provides confidentiality but not non-repudiation because both parties share the same key. Password authentication can be shared or stolen, weakening non-repudiation. Firewall rules control traffic flow and have nothing to do with proving message origin."
-    },
-    {
-      "card_id": "gc_413",
-      "topic": "AAA and Non-repudiation",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "A user logs into a system with username/password (something they know), then enters a code from their phone (something they have), then scans their fingerprint (something they are). What authentication concept is being demonstrated?",
-      "choices": [
-        "Multi-factor authentication (MFA) using three distinct factors",
-        "Single sign-on (SSO) across multiple systems",
-        "Role-based access control (RBAC)",
-        "Federated identity management"
-      ],
-      "answer": "Multi-factor authentication (MFA) using three distinct factors",
-      "explanation_correct": "This is MFA using all three authentication factors: knowledge (password), possession (phone/code), and inherence (fingerprint). MFA requires two or more different factor types \u2014 using multiple passwords would NOT be MFA because they're the same factor type. The three factors here are distinct, providing strong authentication.",
-      "explanation_wrong": "SSO is about accessing multiple systems with one login \u2014 not about multiple factors. RBAC is an authorization model, not authentication. Federated identity involves trusting external identity providers. Only MFA specifically describes using multiple factor types for authentication."
-    },
-    {
-      "card_id": "gc_414",
-      "topic": "AAA and Non-repudiation",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "An employee transfers money using a corporate banking portal. Later, they claim they did not authorize the transfer. The system logs show the employee's credentials were used, the IP matches their workstation, and the transaction was digitally signed with their certificate. Which concept proves the employee performed the transfer?",
-      "choices": [
-        "Non-repudiation, supported by the digital signature tied to the employee's private key",
-        "Authentication, because their password was used",
-        "Authorization, because they had permission to transfer money",
-        "Confidentiality, because the session was encrypted"
-      ],
-      "answer": "Non-repudiation, supported by the digital signature tied to the employee's private key",
-      "explanation_correct": "The digital signature, created with the employee's private key, provides non-repudiation \u2014 the employee cannot deny authoring the transaction because only they possess the private key used to sign it. While credentials and IP add accountability evidence, the digital signature is what legally and technically proves origin. Passwords alone can be shared/stolen, so they provide weaker non-repudiation.",
-      "explanation_wrong": "Authentication (password use) doesn't prove non-repudiation because passwords can be stolen or shared. Authorization (having permission) doesn't prove who performed the action. Confidentiality (encryption) protects data privacy but says nothing about who sent it. Only the digital signature provides strong non-repudiation."
-    },
-    {
-      "card_id": "gc_415",
-      "topic": "AAA and Non-repudiation",
-      "difficulty": "hard",
-      "question_type": "case_study",
-      "question_text": "A cloud application uses OAuth 2.0 for authentication, RBAC for authorization, and logs all user actions to a tamper-evident WORM storage. A user disputes having deleted critical records. The audit log shows the deletion occurred under their session token, but the user claims their token was stolen. Without digital signatures, what is the STRONGEST evidence and what control would have closed this gap?",
-      "choices": [
-        "Audit log + session token attribution provides accountability; requiring step-up MFA for destructive actions would have prevented token theft exploitation",
-        "The RBAC permissions prove the user did it; adding more roles would help",
-        "OAuth 2.0 itself guarantees non-repudiation; no additional control is needed",
-        "WORM storage proves the user's intent; encryption would close the gap"
-      ],
-      "answer": "Audit log + session token attribution provides accountability; requiring step-up MFA for destructive actions would have prevented token theft exploitation",
-      "explanation_correct": "The audit log tied to the user's session token provides accountability (the action was performed under their authenticated session), but NOT non-repudiation (the user can plausibly claim token theft). Step-up MFA for destructive actions (requiring an additional factor at the moment of deletion) would have made it far harder for a stolen token to be exploited, closing the accountability gap. Without digital signatures, you cannot achieve true non-repudiation \u2014 only accountability.",
-      "explanation_wrong": "RBAC permissions show what the user was ALLOWED to do, not that THEY did it. OAuth 2.0 provides delegated authorization, not non-repudiation. WORM storage preserves log integrity but doesn't prove user intent. Encryption protects confidentiality, not identity attribution. Step-up MFA is the correct control to mitigate stolen token risk."
-    },
-    {
-      "card_id": "gc_416",
+      "card_id": "gc_421",
       "topic": "Attack Types and Vulnerabilities",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "An attacker sends an email pretending to be from the IT department, asking a user to reset their password by clicking a link to a fake login page. What type of attack is this?",
+      "question_text": "What is the relationship between a vulnerability, a threat, and an exploit?",
       "choices": [
-        "Spear phishing",
+        "A vulnerability is a weakness; a threat is a potential danger that exploits it; an exploit is the method used to take advantage",
+        "A threat is a weakness; a vulnerability is the attack method; an exploit is the attacker",
+        "An exploit is a weakness; a vulnerability is the attacker; a threat is the patch",
+        "A vulnerability is the attacker; a threat is the patch; an exploit is the weakness"
+      ],
+      "answer": "A vulnerability is a weakness; a threat is a potential danger that exploits it; an exploit is the method used to take advantage",
+      "explanation_correct": "A vulnerability is a flaw or weakness in a system. A threat is any potential danger (person or event) that could exploit a vulnerability. An exploit is the specific technique or code used to take advantage of a vulnerability. Risk is the likelihood a threat exploits a vulnerability times the impact.",
+      "explanation_wrong": "The other options swap these definitions. A vulnerability is never the attacker, a threat is never a patch, and an exploit is never a weakness. Remember the chain: vulnerability (weakness) -> threat (danger) -> exploit (method)."
+    },
+    {
+      "card_id": "gc_422",
+      "topic": "Attack Types and Vulnerabilities",
+      "difficulty": "easy",
+      "question_type": "definition",
+      "question_text": "An attacker injects a malicious script into a product review field. When other users view the review, the script executes in their browsers and steals their session tokens. Which attack is this?",
+      "choices": [
+        "Stored (persistent) cross-site scripting (XSS)",
+        "Reflected (non-persistent) XSS",
         "SQL injection",
-        "DNS hijacking",
-        "Buffer overflow"
+        "Cross-site request forgery (CSRF)"
       ],
-      "answer": "Spear phishing",
-      "explanation_correct": "Spear phishing is a targeted social engineering attack where the attacker impersonates a trusted entity (like IT) to trick a specific user into revealing credentials or clicking malicious links. It targets specific individuals rather than mass email campaigns (which would be regular phishing). The fake login page is designed to harvest credentials.",
-      "explanation_wrong": "SQL injection exploits database query vulnerabilities, not human behavior. DNS hijacking redirects DNS queries to malicious servers. Buffer overflow exploits memory allocation flaws. This scenario involves deceiving a human via email, which is social engineering \u2014 specifically spear phishing when targeted."
+      "answer": "Stored (persistent) cross-site scripting (XSS)",
+      "explanation_correct": "Stored/persistent XSS occurs when malicious input is saved on the server (e.g., in a review, comment, or profile field) and served to other users, executing in their browsers. Because it persists on the server, every visitor is affected. The key difference from reflected XSS is that the payload is stored, not embedded in a link the victim clicks.",
+      "explanation_wrong": "Reflected XSS requires the victim to click a crafted link and is not stored on the server. SQL injection targets the database, not the browser. CSRF tricks an authenticated user's browser into making unwanted requests, not executing scripts. Storing the payload in a review makes this stored XSS."
     },
     {
-      "card_id": "gc_417",
+      "card_id": "gc_423",
       "topic": "Attack Types and Vulnerabilities",
       "difficulty": "easy",
       "question_type": "definition",
-      "question_text": "What is a zero-day vulnerability?",
+      "question_text": "A user is logged into their bank website. They visit a malicious page that contains a hidden form which silently submits a fund transfer to the bank using the user's active session cookie. What attack is this?",
       "choices": [
-        "A flaw that is unknown to the vendor and for which no patch exists yet",
-        "A vulnerability that was patched zero days ago",
-        "A vulnerability that can only be exploited on day zero of a system deployment",
-        "A vulnerability with a CVSS score of zero"
-      ],
-      "answer": "A flaw that is unknown to the vendor and for which no patch exists yet",
-      "explanation_correct": "A zero-day vulnerability is a security flaw that is unknown to the software vendor or for which no patch has been released. The term 'zero-day' refers to the fact that developers have had zero days to fix it. These are highly dangerous because no defensive patch is available, making mitigation rely on compensating controls.",
-      "explanation_wrong": "It does not mean the patch was released zero days ago \u2014 it means NO patch exists. It's not specific to system deployment day. A CVSS score of zero would mean no vulnerability at all. Zero-day specifically refers to the vendor's lack of awareness and the absence of a fix."
-    },
-    {
-      "card_id": "gc_418",
-      "topic": "Attack Types and Vulnerabilities",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "A web application allows users to search for products. An attacker enters `' OR 1=1; DROP TABLE users; --` in the search field. The application executes this as a database query. What attack occurred and what is the BEST mitigation?",
-      "choices": [
-        "SQL injection; use parameterized queries (prepared statements) with input validation",
-        "Cross-site scripting (XSS); use output encoding and CSP headers",
-        "Buffer overflow; use bounds checking and ASLR",
-        "Directory traversal; use path canonicalization and chroot"
-      ],
-      "answer": "SQL injection; use parameterized queries (prepared statements) with input validation",
-      "explanation_correct": "The input `' OR 1=1; DROP TABLE users; --` is a classic SQL injection payload. It manipulates the SQL query to bypass authentication (OR 1=1) and execute a destructive command (DROP TABLE). Parameterized queries (prepared statements) treat user input as data, not executable code, preventing injection. Input validation adds defense-in-depth by rejecting unexpected characters.",
-      "explanation_wrong": "XSS involves injecting scripts into web pages viewed by other users, not database commands. Buffer overflow exploits memory, not databases. Directory traversal accesses files outside the web root. The payload is clearly SQL syntax targeting the database, making SQL injection the correct classification."
-    },
-    {
-      "card_id": "gc_419",
-      "topic": "Attack Types and Vulnerabilities",
-      "difficulty": "medium",
-      "question_type": "scenario_mcq",
-      "question_text": "An attacker intercepts network traffic between a user and a banking website, capturing session cookies to impersonate the user. The site uses HTTPS, but the attacker downgraded the connection to HTTP by stripping the encryption. What attack is this?",
-      "choices": [
-        "SSL stripping (downgrade attack)",
-        "DNS cache poisoning",
-        "ARP spoofing",
+        "Cross-site request forgery (CSRF)",
+        "Cross-site scripting (XSS)",
+        "Session hijacking",
         "Replay attack"
       ],
-      "answer": "SSL stripping (downgrade attack)",
-      "explanation_correct": "SSL stripping is a downgrade attack where the attacker intercepts the initial HTTP-to-HTTPS redirect and keeps the connection on unencrypted HTTP, allowing them to capture session cookies. The user sees what appears to be the legitimate site but the traffic is unencrypted. HSTS (HTTP Strict Transport Security) prevents this by forcing browsers to always use HTTPS.",
-      "explanation_wrong": "DNS cache poisoning redirects users to malicious IP addresses \u2014 it doesn't strip encryption. ARP spoofing is a local network attack that redirects traffic at the data link layer. A replay attack resends captured valid transmissions. SSL stripping specifically targets the protocol downgrade from HTTPS to HTTP."
+      "answer": "Cross-site request forgery (CSRF)",
+      "explanation_correct": "CSRF exploits the trust a site has in a user's browser. Because the browser automatically attaches the user's session cookie to requests, a malicious page can submit forged requests that the bank treats as legitimate. Anti-CSRF tokens and SameSite cookie attributes mitigate this. Unlike XSS, no script is injected into the trusted site itself.",
+      "explanation_wrong": "XSS injects scripts into the trusted site; CSRF does not. Session hijacking steals the session token to impersonate the user directly. A replay attack resends a captured valid transmission. CSRF works by leveraging the existing authenticated session via the victim's browser without stealing the token."
     },
     {
-      "card_id": "gc_420",
+      "card_id": "gc_424",
       "topic": "Attack Types and Vulnerabilities",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "A standard user account is able to access an admin configuration panel due to a bug that fails to check the user's role. Separately, an attacker compromises another standard user and from there accesses a third standard user's data. Which escalation types are these?",
+      "choices": [
+        "First = vertical privilege escalation; second = horizontal privilege escalation",
+        "First = horizontal privilege escalation; second = vertical privilege escalation",
+        "Both are vertical privilege escalation",
+        "Both are horizontal privilege escalation"
+      ],
+      "answer": "First = vertical privilege escalation; second = horizontal privilege escalation",
+      "explanation_correct": "Vertical privilege escalation is gaining access to a higher privilege level than authorized (standard user -> admin). Horizontal privilege escalation is accessing resources of peers at the same privilege level (one standard user -> another standard user's data). The first case moves up; the second moves sideways.",
+      "explanation_wrong": "Swapping them reverses the definitions. Moving to an admin role is vertical (up the hierarchy), not horizontal. Accessing another same-level user's data is horizontal, not vertical. The direction of access determines the classification."
+    },
+    {
+      "card_id": "gc_425",
+      "topic": "Attack Types and Vulnerabilities",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "A web application writes a temporary file that two processes can both read and write. An attacker times their request so that they modify the file between the application's check of its contents and its use of those contents, causing the app to act on attacker-controlled data. What vulnerability class is this?",
+      "choices": [
+        "Race condition (TOCTOU - time-of-check to time-of-use)",
+        "Buffer overflow",
+        "Cross-site request forgery",
+        "Injection flaw"
+      ],
+      "answer": "Race condition (TOCTOU - time-of-check to time-of-use)",
+      "explanation_correct": "A TOCTOU race condition exploits the gap between when a program checks a condition and when it acts on it. The attacker changes the state in that window so the program uses altered data. Mutexes/locks and atomic operations prevent concurrent modification. The check-then-use timing is the hallmark of TOCTOU.",
+      "explanation_wrong": "A buffer overflow writes past memory boundaries, unrelated to file-check timing. CSRF exploits an authenticated browser session. Injection flaws embed code into interpreters. The check-then-use timing window uniquely identifies a TOCTOU race condition."
+    },
+    {
+      "card_id": "gc_426",
+      "topic": "Attack Types and Vulnerabilities",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "An attacker on the same Wi-Fi network as a victim positions themselves between the victim and the gateway, intercepting and optionally altering traffic in both directions. The victim believes they are communicating directly with the server. What attack is this?",
+      "choices": [
+        "On-path (man-in-the-middle) attack",
+        "DNS cache poisoning",
+        "Distributed denial of service",
+        "Password spraying"
+      ],
+      "answer": "On-path (man-in-the-middle) attack",
+      "explanation_correct": "An on-path (formerly man-in-the-middle) attack places the attacker between two parties who believe they are talking directly to each other. The attacker can intercept, read, and modify traffic. ARP spoofing and rogue access points are common techniques. TLS/certificate validation and HSTS defend against it.",
+      "explanation_wrong": "DNS cache poisoning redirects name resolution to malicious IPs, not traffic interception between two parties. DDoS overwhelms availability. Password spraying tries a few passwords against many accounts. The relay/intercept positioning identifies an on-path attack."
+    },
+    {
+      "card_id": "gc_427",
+      "topic": "Attack Types and Vulnerabilities",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "An organization's build pipeline pulls a popular open-source logging library. Attackers compromise the library's maintainer account and publish a malicious version that exfiltrates environment variables when the organization's app runs. What attack category is this?",
+      "choices": [
+        "Supply chain attack",
+        "Spear phishing",
+        "Zero-day exploit",
+        "Insider threat"
+      ],
+      "answer": "Supply chain attack",
+      "explanation_correct": "A supply chain attack targets a trusted third-party component (library, tool, update channel, vendor) the victim depends on. By compromising the upstream supplier, the attacker reaches downstream targets who trust the component. Software composition analysis, dependency pinning, and code signing mitigate this. The 2020 SolarWinds incident is a famous example.",
+      "explanation_wrong": "Spear phishing targets individuals via deceptive emails. A zero-day exploit uses an unknown unpatched flaw. An insider threat comes from someone with internal access. Compromising a trusted upstream dependency to reach downstream victims is a supply chain attack."
+    },
+    {
+      "card_id": "gc_428",
+      "topic": "Security Controls",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "A company deploys the following: security cameras, an automated patch management system, an incident response plan, and a honeypot. Which mapping of each item to its control FUNCTION is correct?",
+      "choices": [
+        "Cameras = detective; patching = corrective; IR plan = corrective; honeypot = deterrent",
+        "Cameras = preventive; patching = detective; IR plan = preventive; honeypot = corrective",
+        "Cameras = corrective; patching = deterrent; IR plan = detective; honeypot = preventive",
+        "Cameras = deterrent; patching = detective; IR plan = deterrent; honeypot = corrective"
+      ],
+      "answer": "Cameras = detective; patching = corrective; IR plan = corrective; honeypot = deterrent",
+      "explanation_correct": "Cameras detect and record activity (detective). Patching fixes vulnerabilities after discovery (corrective). An incident response plan restores operations and lessons-learned after an incident (corrective, though it also has preventive aspects for future incidents). A honeypot lures attackers away from real assets and discourages casual probing (deterrent), while also providing detective value.",
+      "explanation_wrong": "Cameras do not prevent access by themselves (they observe = detective). Patching is not detective (it fixes = corrective). An IR plan is not preventive for the current incident. A honeypot's primary classification in this list is deterrent. Match each control to what it actually does in the incident lifecycle."
+    },
+    {
+      "card_id": "gc_429",
+      "topic": "Security Controls",
       "difficulty": "hard",
       "question_type": "case_study",
-      "question_text": "An organization faces multiple simultaneous attacks: a phishing campaign harvesting credentials, a zero-day exploit in their VPN appliance, and an insider threat exfiltrating data via cloud storage. They have limited resources. Which mitigation strategy provides the broadest protection across all three threats?",
+      "question_text": "A retail company wants defense-in-depth for a web application handling payments. They already have a WAF and TLS. Regulators also require logging. With a limited budget, which additional control set provides the BEST layered coverage across preventive, detective, and corrective functions without redundancy?",
       "choices": [
-        "Deploy conditional access with MFA on all external entry points; implement network segmentation to limit lateral movement from the VPN; enable DLP and cloud access monitoring for the insider threat",
-        "Patch the VPN appliance immediately; the zero-day is the most critical threat",
-        "Block all external email attachments; this stops the phishing campaign",
-        "Implement full disk encryption on all endpoints; this protects against data exfiltration"
+        "Add RBAC with least privilege (preventive), a SIEM with alerting on WAF logs (detective), and an automated backup + tested restore procedure (corrective)",
+        "Add another WAF from a different vendor (preventive), encrypted backups (corrective), and an extra firewall (preventive)",
+        "Add only an IDS (detective) and rely on the existing WAF for prevention and the team for correction",
+        "Add physical locks on the server room (preventive), CCTV (detective), and spare servers (corrective)"
       ],
-      "answer": "Deploy conditional access with MFA on all external entry points; implement network segmentation to limit lateral movement from the VPN; implement DLP and cloud access monitoring for the insider threat",
-      "explanation_correct": "This multi-layered approach addresses all three threats: MFA/conditional access neutralizes harvested credentials from phishing (attackers can't use stolen passwords without the second factor); network segmentation contains the VPN zero-day by limiting what a compromised VPN session can access; DLP and cloud monitoring detect and block the insider's data exfiltration. This is defense-in-depth \u2014 no single control addresses all threats, so the strategy must be layered.",
-      "explanation_wrong": "Patching the VPN is important but a zero-day by definition has no patch yet \u2014 and it only addresses one of three threats. Blocking email attachments is too narrow (phishing uses links too, not just attachments). Full disk encryption protects data at rest on stolen devices but doesn't prevent network-based exfiltration or credential theft. Only the layered approach addresses all three vectors."
+      "answer": "Add RBAC with least privilege (preventive), a SIEM with alerting on WAF logs (detective), and an automated backup + tested restore procedure (corrective)",
+      "explanation_correct": "Defense-in-depth layers different control types at different points. RBAC with least privilege is a preventive control limiting what compromised accounts can do. A SIEM analyzing WAF logs is a detective control surfacing attacks in real time. Tested backups and restores are corrective controls enabling recovery. This covers all three functions without duplicating the existing WAF/TLS. Untested restores are worthless, so testing the restore is essential.",
+      "explanation_wrong": "A second WAF duplicates an existing preventive control rather than adding depth. An IDS-only approach has no preventive or corrective depth. Physical controls do not protect a web application from network/application-layer attacks. The chosen set spans preventive, detective, and corrective at the right layers."
+    },
+    {
+      "card_id": "gc_430",
+      "topic": "Security Controls",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "An organization implements the following: a written data classification policy, full-disk encryption on laptops, and badge readers on the data center door. Which maps each to its correct control CATEGORY?",
+      "choices": [
+        "Policy = managerial (administrative); encryption = technical (logical); badge readers = physical",
+        "Policy = technical; encryption = physical; badge readers = managerial",
+        "Policy = operational; encryption = managerial; badge readers = technical",
+        "Policy = physical; encryption = operational; badge readers = technical"
+      ],
+      "answer": "Policy = managerial (administrative); encryption = technical (logical); badge readers = physical",
+      "explanation_correct": "Managerial/administrative controls are policies, plans, and governance (a data classification policy). Technical/logical controls are implemented via hardware or software (encryption). Physical controls are tangible barriers and devices (badge readers). These are the three standard control categories, each addressing risk through a different mechanism.",
+      "explanation_wrong": "A policy is never technical or physical. Encryption is software/hardware-based, so it is technical, not physical or managerial. Badge readers are tangible access devices, so physical, not managerial or technical. Match the mechanism to its category."
+    },
+    {
+      "card_id": "gc_431",
+      "topic": "Security Controls",
+      "difficulty": "hard",
+      "question_type": "case_study",
+      "question_text": "A manufacturing plant runs legacy PLCs that cannot be patched or have endpoint protection installed. The plant manager wants to 'eliminate' the risk. The security team proposes network segmentation, an industrial firewall, continuous monitoring, and a documented exception approved by leadership. Which statement BEST characterizes this approach?",
+      "choices": [
+        "Risk cannot be eliminated; the team is applying compensating controls to reduce residual risk to an acceptable level, with leadership formally accepting the residual risk",
+        "The team has eliminated the risk through segmentation and is fully compliant",
+        "Firewalling legacy PLCs is a preventive control that removes the vulnerability entirely",
+        "The documented exception is unnecessary because monitoring alone mitigates the risk"
+      ],
+      "answer": "Risk cannot be eliminated; the team is applying compensating controls to reduce residual risk to an acceptable level, with leadership formally accepting the residual risk",
+      "explanation_correct": "Because the PLCs cannot be patched, the underlying vulnerability remains; risk cannot be eliminated, only reduced. Segmentation, firewalls, and monitoring are compensating controls that lower the likelihood and impact. The documented exception is risk acceptance by leadership. Residual risk is what remains after controls are applied, and someone must formally own it.",
+      "explanation_wrong": "Risk elimination is impossible when the vulnerability persists. Segmentation reduces, not removes, exposure. A firewall limits exploitation paths but does not patch the PLC vulnerability. Monitoring detects but does not eliminate risk. The formal exception is precisely the mechanism for accepting residual risk."
+    },
+    {
+      "card_id": "gc_432",
+      "topic": "Security Controls",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "After a ransomware incident, a company restores systems from offline backups and patches the exploited vulnerability. During the incident, their EDR alerted on the malicious activity within minutes. Which correctly identifies the controls by function DURING and AFTER the incident?",
+      "choices": [
+        "EDR alert = detective; restoring from backup = corrective; patching = corrective (preventive for future)",
+        "EDR alert = preventive; restoring from backup = detective; patching = deterrent",
+        "EDR alert = corrective; restoring from backup = preventive; patching = detective",
+        "EDR alert = deterrent; restoring from backup = managerial; patching = physical"
+      ],
+      "answer": "EDR alert = detective; restoring from backup = corrective; patching = corrective (preventive for future)",
+      "explanation_correct": "The EDR alerting on malicious activity is a detective control (it identifies an incident in progress). Restoring systems from backups is a corrective control (it restores service after damage). Patching the exploited vulnerability is corrective for the current incident and preventive against the same exploit recurring. Function is determined by the control's effect in the incident lifecycle.",
+      "explanation_wrong": "EDR detecting an attack is not preventive (it does not stop the initial action, it detects it). Restoring from backup is not detective. Patching is not deterrent. Function follows the role each control plays: detect, correct, or prevent."
+    },
+    {
+      "card_id": "gc_433",
+      "topic": "CIA Triad",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "An attacker gains access to a company's customer database and copies the records to an external server, but does not modify or delete any data. The database remains fully operational. Which CIA triad principle was violated?",
+      "choices": [
+        "Confidentiality only",
+        "Integrity only",
+        "Availability only",
+        "Both integrity and availability"
+      ],
+      "answer": "Confidentiality only",
+      "explanation_correct": "Copying data without authorization is a confidentiality breach: the data was disclosed to an unauthorized party. Because the data was not altered or destroyed, integrity was not violated. Because the database remained operational, availability was not affected. Only confidentiality was compromised.",
+      "explanation_wrong": "Integrity requires data not be altered; the data was unchanged, so integrity holds. Availability requires systems remain accessible; they did. The unauthorized disclosure (exfiltration) is exclusively a confidentiality violation."
+    },
+    {
+      "card_id": "gc_434",
+      "topic": "CIA Triad",
+      "difficulty": "hard",
+      "question_type": "case_study",
+      "question_text": "A hospital deploys networked infusion pumps that deliver medication. Patient safety demands the pumps respond instantly to clinician commands (availability). Dosage instructions must never be altered in transit (integrity). Patient identity and dosage data must be protected from eavesdropping (confidentiality). Adding strong encryption to every command introduces a 500ms delay that clinicians say is unsafe. Which design BEST balances all three principles?",
+      "choices": [
+        "Use lightweight authenticated encryption (e.g., AES-GCM with hardware acceleration) to provide confidentiality and integrity with minimal latency; segment the pump network and add redundant controllers for availability",
+        "Remove encryption entirely to guarantee availability and accept the confidentiality/integrity risk",
+        "Encrypt everything with the strongest possible algorithm regardless of latency and tell clinicians to wait",
+        "Encrypt only patient identity fields, leave dosage commands unauthenticated, and rely on physical security of the network"
+      ],
+      "answer": "Use lightweight authenticated encryption (e.g., AES-GCM with hardware acceleration) to provide confidentiality and integrity with minimal latency; segment the pump network and add redundant controllers for availability",
+      "explanation_correct": "AES-GCM provides both confidentiality and integrity (authenticated encryption) in a single, fast operation, and hardware acceleration keeps latency low enough for safety. Network segmentation reduces the attack surface (supports availability and confidentiality), and redundant controllers ensure availability if one fails. This satisfies all three principles without sacrificing safety. Removing or weakening encryption fails confidentiality/integrity.",
+      "explanation_wrong": "Removing encryption fails confidentiality and integrity. Forcing high latency endangers patients (violates availability). Encrypting only identity fields leaves dosage commands unauthenticated, failing integrity. The balanced approach uses efficient authenticated encryption plus architectural availability controls."
+    },
+    {
+      "card_id": "gc_435",
+      "topic": "CIA Triad",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "Match each mechanism to the CIA triad principle it PRIMARILY supports: disk encryption, SHA-256 hashing of a file, and a geographic load balancer distributing traffic across data centers.",
+      "choices": [
+        "Encryption = confidentiality; hashing = integrity; load balancer = availability",
+        "Encryption = integrity; hashing = availability; load balancer = confidentiality",
+        "Encryption = availability; hashing = confidentiality; load balancer = integrity",
+        "Encryption = confidentiality; hashing = availability; load balancer = integrity"
+      ],
+      "answer": "Encryption = confidentiality; hashing = integrity; load balancer = availability",
+      "explanation_correct": "Encryption prevents unauthorized access to data (confidentiality). Cryptographic hashing detects unauthorized changes by comparing hash values (integrity). A geographic load balancer distributes traffic so that if one site fails, others serve users (availability). Each mechanism maps cleanly to one CIA principle.",
+      "explanation_wrong": "Encryption does not ensure integrity by itself (unless authenticated encryption is used). Hashing does not provide availability or confidentiality. A load balancer does not provide confidentiality or integrity. The mappings are confidentiality, integrity, and availability respectively."
+    },
+    {
+      "card_id": "gc_436",
+      "topic": "CIA Triad",
+      "difficulty": "hard",
+      "question_type": "case_study",
+      "question_text": "A government intelligence agency stores classified reports. They mandate the strongest possible confidentiality: air-gapped storage with no network connectivity. However, analysts complain they cannot access reports quickly during time-sensitive operations, and there is no automated integrity check because the system is offline. Which CIA trade-off does this BEST illustrate?",
+      "choices": [
+        "Maximizing confidentiality by air-gapping degrades availability (slow access) and weakens integrity assurance (no automated FIM/hash verification across the gap)",
+        "Air-gapping improves all three principles equally",
+        "Air-gapping improves availability because the system is isolated from network attacks",
+        "The trade-off is purely a cost issue, not a CIA trade-off"
+      ],
+      "answer": "Maximizing confidentiality by air-gapping degrades availability (slow access) and weakens integrity assurance (no automated FIM/hash verification across the gap)",
+      "explanation_correct": "Security decisions often involve CIA trade-offs. Air-gapping maximizes confidentiality by removing network attack paths, but it slows analyst access (availability cost) and prevents automated integrity monitoring tools (FIM, hash verification) from running across the gap, weakening integrity assurance. The correct response acknowledges that strengthening one principle can weaken others.",
+      "explanation_wrong": "Air-gapping does not improve availability; it restricts access. It does not improve integrity when automated checks cannot run. This is a genuine CIA trade-off, not merely cost. Strengthening confidentiality here costs availability and integrity assurance."
+    },
+    {
+      "card_id": "gc_437",
+      "topic": "AAA and Non-repudiation",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "A user authenticates with a password, then a one-time code from an authenticator app, then a hardware security key press. Later, an auditor asks whether this is MFA and how many factors are used. Which is correct?",
+      "choices": [
+        "Yes, MFA using three factors: knowledge (password), possession (authenticator app on phone), possession/inherence hybrid (hardware key is a possession factor; if it requires a biometric touch it adds inherence)",
+        "No, this is single-factor because they are all on the same device",
+        "Yes, three inherence factors",
+        "No, MFA requires exactly two factors, never three"
+      ],
+      "answer": "Yes, MFA using three factors: knowledge (password), possession (authenticator app on phone), possession/inherence hybrid (hardware key is a possession factor; if it requires a biometric touch it adds inherence)",
+      "explanation_correct": "MFA uses two or more different factor types. A password is knowledge, an authenticator app on a phone is possession, and a hardware security key is possession (if it requires a biometric like a fingerprint to activate, it also involves inherence). Three distinct factor types is valid MFA. MFA does not cap at two factors.",
+      "explanation_wrong": "These are not all the same factor type or device (the key is separate). They are not all inherence. MFA allows more than two factors. The classification depends on factor TYPE (knowledge/possession/inherence), not device count."
+    },
+    {
+      "card_id": "gc_438",
+      "topic": "AAA and Non-repudiation",
+      "difficulty": "hard",
+      "question_type": "case_study",
+      "question_text": "A SaaS app logs every action with the user's ID and timestamp in a database the user cannot directly alter. A user disputes having approved a large invoice, claiming their session was hijacked. There are no digital signatures. Which statement is MOST accurate about what the logs prove and what they do NOT prove?",
+      "choices": [
+        "The logs prove accountability (the action happened under the user's authenticated session) but NOT non-repudiation (the user can plausibly deny it was them personally, e.g., session hijacking)",
+        "The logs prove non-repudiation because the user ID is recorded",
+        "The logs prove nothing because they can be tampered with",
+        "The logs prove authentication occurred, which is identical to non-repudiation"
+      ],
+      "answer": "The logs prove accountability (the action happened under the user's authenticated session) but NOT non-repudiation (the user can plausibly deny it was them personally, e.g., session hijacking)",
+      "explanation_correct": "Accountability means actions can be traced to an authenticated identity (the log ties the action to the user's session). Non-repudiation is stronger: it proves a specific person performed the action in a way they cannot deny, typically via digital signatures tied to their private key. Without signatures, a session can be hijacked, so the user can plausibly deny personal involvement. Accountability is not non-repudiation.",
+      "explanation_wrong": "A user ID in a log is accountability, not non-repudiation. The logs are not worthless (they establish accountability if integrity-protected). Authentication and non-repudiation are distinct: authentication proves identity at login, non-repudiation proves authorship of a specific action. The distinction matters legally."
+    },
+    {
+      "card_id": "gc_439",
+      "topic": "AAA and Non-repudiation",
+      "difficulty": "medium",
+      "question_type": "scenario_mcq",
+      "question_text": "A military system classifies documents as Secret and Top Secret and permits access only to users whose clearance label dominates the document's label. Each document is owned by a central authority that decides who may read it. Which access control model is this?",
+      "choices": [
+        "Mandatory Access Control (MAC)",
+        "Discretionary Access Control (DAC)",
+        "Role-Based Access Control (RBAC)",
+        "Attribute-Based Access Control (ABAC)"
+      ],
+      "answer": "Mandatory Access Control (MAC)",
+      "explanation_correct": "MAC enforces access based on security labels (clearances and classifications) assigned by a central authority; users cannot change labels or share access at their discretion. Access is granted only when the subject's clearance dominates the object's label. This is used in military and high-assurance environments. DAC lets owners decide access; RBAC uses roles; ABAC uses attributes/policies.",
+      "explanation_wrong": "DAC allows the object owner to decide who gets access (the opposite of central label control). RBAC assigns permissions by role, not clearance label. ABAC evaluates attributes in policies, not strict label dominance. The clearance-vs-classification label dominance is the signature of MAC."
+    },
+    {
+      "card_id": "gc_440",
+      "topic": "AAA and Non-repudiation",
+      "difficulty": "hard",
+      "question_type": "case_study",
+      "question_text": "A company uses OAuth 2.0 with a third-party identity provider (IdP) for single sign-on, RBAC for app permissions, and writes audit logs. A user disputes a record deletion, claiming the IdP was compromised and an attacker obtained their token. The company has no digital signatures on app actions. Which combination BEST describes the gap and the corrective control?",
+      "choices": [
+        "Federated/SSO with bearer tokens provides authentication but not non-repudiation; add per-action digital signatures (or step-up re-authentication) for destructive actions to close the gap",
+        "OAuth 2.0 already provides non-repudiation, so no change is needed",
+        "RBAC prevents all unauthorized deletions, so the dispute is invalid",
+        "Move to MAC to guarantee non-repudiation of every action"
+      ],
+      "answer": "Federated/SSO with bearer tokens provides authentication but not non-repudiation; add per-action digital signatures (or step-up re-authentication) for destructive actions to close the gap",
+      "explanation_correct": "OAuth 2.0/SSO with bearer tokens authenticates the session but anyone holding the token can act as the user, so there is no non-repudiation (the user can claim token theft). Per-action digital signatures (tied to the user's private key) or step-up re-authentication (another factor at the moment of deletion) bind the destructive action more strongly to the individual. RBAC controls what is allowed, not who did it. MAC does not provide non-repudiation.",
+      "explanation_wrong": "OAuth 2.0 is delegated authorization, not non-repudiation. RBAC authorizes but does not attribute authorship. MAC enforces label-based access, not proof of authorship. Only signatures or step-up auth bind a specific destructive action to a specific person, closing the non-repudiation gap."
     }
   ],
   "scheduling_updates": [
     {
-      "card_id": "gc_401",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_421",
+      "next_due_at": "2026-12-11T13:00:00Z"
     },
     {
-      "card_id": "gc_402",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_422",
+      "next_due_at": "2026-12-11T13:00:00Z"
     },
     {
-      "card_id": "gc_403",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_423",
+      "next_due_at": "2026-12-11T13:00:00Z"
     },
     {
-      "card_id": "gc_404",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_424",
+      "next_due_at": "2026-12-11T13:00:00Z"
     },
     {
-      "card_id": "gc_405",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_425",
+      "next_due_at": "2026-12-11T13:00:00Z"
     },
     {
-      "card_id": "gc_406",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_426",
+      "next_due_at": "2026-12-11T13:00:00Z"
     },
     {
-      "card_id": "gc_407",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_427",
+      "next_due_at": "2026-12-11T13:00:00Z"
     },
     {
-      "card_id": "gc_408",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_428",
+      "next_due_at": "2026-12-12T13:00:00Z"
     },
     {
-      "card_id": "gc_409",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_429",
+      "next_due_at": "2026-12-13T13:00:00Z"
     },
     {
-      "card_id": "gc_410",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_430",
+      "next_due_at": "2026-12-12T13:00:00Z"
     },
     {
-      "card_id": "gc_411",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_431",
+      "next_due_at": "2026-12-13T13:00:00Z"
     },
     {
-      "card_id": "gc_412",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_432",
+      "next_due_at": "2026-12-12T13:00:00Z"
     },
     {
-      "card_id": "gc_413",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_433",
+      "next_due_at": "2026-12-12T13:00:00Z"
     },
     {
-      "card_id": "gc_414",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_434",
+      "next_due_at": "2026-12-13T13:00:00Z"
     },
     {
-      "card_id": "gc_415",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_435",
+      "next_due_at": "2026-12-12T13:00:00Z"
     },
     {
-      "card_id": "gc_416",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_436",
+      "next_due_at": "2026-12-13T13:00:00Z"
     },
     {
-      "card_id": "gc_417",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_437",
+      "next_due_at": "2026-12-12T13:00:00Z"
     },
     {
-      "card_id": "gc_418",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_438",
+      "next_due_at": "2026-12-13T13:00:00Z"
     },
     {
-      "card_id": "gc_419",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_439",
+      "next_due_at": "2026-12-12T13:00:00Z"
     },
     {
-      "card_id": "gc_420",
-      "next_due_at": "2026-12-08T08:00:00Z"
+      "card_id": "gc_440",
+      "next_due_at": "2026-12-13T13:00:00Z"
     }
   ]
 }
